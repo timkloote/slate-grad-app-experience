@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Module gallery | Northeastern Graduate Applicant Experience</title>
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="css/module-evaluation.css">
+    <link rel="stylesheet" href="css/module-gallery.css">
+    <script defer src="js/module-catalog.js"></script>
+    <script defer src="js/module-evaluation-data.js"></script>
+    <script defer src="js/module-gallery.js"></script>
+    <script defer src="js/slate-module-gaps.js"></script>
+    <script defer src="js/slate-module-gap-list.js"></script>
+  </head>
+  <body class="evaluation">
+    <header class="bar">
+      <div class="wrap">
+        <strong>Northeastern Graduate Applicant Experience</strong>
+        <a href="module-evaluation.html">Module evaluation</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Module gallery</h1>
+      <p class="evaluation-intro">Review each wireframe module on its own. These previews use sample applicant content.</p>
+      <p class="evaluation-gap-link"><a href="#slate-module-gaps">Recommended additions and full Sandbox gap list</a></p>
+      <p class="evaluation-gap-link"><a href="sandbox-personas.html">Sandbox impersonation personas</a></p>
+      <div class="gallery-layout">
+        <nav aria-label="Wireframe modules"><ul id="gallery-modules"></ul></nav>
+        <section class="gallery-detail" aria-labelledby="gallery-title">
+          <h2 id="gallery-title"></h2>
+          <div class="gallery-state" hidden>
+            <label for="gallery-state">Preview state</label>
+            <select id="gallery-state"></select>
+          </div>
+          <iframe id="gallery-preview" title="Wireframe module preview"></iframe>
+          <dl class="gallery-questions">
+            <div><dt>Proposed visibility</dt><dd id="gallery-visibility"></dd></div>
+            <div><dt>Content and data</dt><dd id="gallery-data"></dd></div>
+            <div id="gallery-question">
+              <dt>Questions for the team</dt><dd></dd>
+            </div>
+          </dl>
+          <p><a id="gallery-evaluation" href="module-evaluation.html">See full module evaluation</a></p>
+        </section>
+      </div>
+      <section id="slate-module-gaps" aria-labelledby="slate-gaps-heading">
+        <h2 id="slate-gaps-heading">2026 Sandbox modules without a redesign counterpart</h2>
+        <p id="slate-gaps-summary"></p>
+
+        <div class="gallery-priorities">
+          <h3>Recommended workflows to carry forward</h3>
+          <p>First-pass recommendations for the team to validate. A workflow can appear as a task in the overview and open an existing Slate page for the action.</p>
+          <ul>
+            <li><strong>Upload Materials and document follow-up.</strong> Give the wireframe link an explicit destination for the selected application. Keep missing-material notices and related transcript or test-score inquiries reachable. Verify a separate destination for documents requested through credential evaluation.</li>
+            <li><strong>Missing SSN and other required information.</strong> Surface a task only for applicants who meet the existing rule. Use the authorized Slate form for collection, and keep the sensitive value out of the overview.</li>
+            <li><strong>Application payments, offers, and enrollment.</strong> Preserve applicable payment-due and deposit actions, offer reply forms, enrollment agreements, and next steps to enrollment. Confirm when each appears and what applicants see after completing it.</li>
+            <li><strong>International and campus-specific requirements.</strong> Preserve applicable financial status forms, Canada PAL and study permit workflows, and credential evaluation follow-up. Verify the campus, program, and evaluation conditions that trigger each item.</li>
+            <li><strong>Manage an application and handle exceptions.</strong> Keep account or application updates, withdrawal, and eligible offer-decline actions discoverable. Verify how revised or rescinded decisions and applicant-facing holds appear for the affected application.</li>
+          </ul>
+        </div>
+
+        <div class="gallery-priorities" id="retirement-candidates">
+          <h3>Recommended candidates to retire or consolidate</h3>
+          <p>Review these with module owners before changing anything in Slate.</p>
+          <ul>
+            <li><strong>Retire dated notices after confirming their audience has cleared.</strong> Start with Fall 25 International Pay Deposit Early Notification and SOL Admit Registrations (SOL FlexJD Admit LSAC 24-25). Confirm the applicable cohorts and check whether any current message or registration link supersedes them.</li>
+            <li><strong>Retire temporary maintenance content when the underlying issue is resolved.</strong> Review the FCE Updates - Temp Message view. Check the notice and uploader separately so any still-needed document submission route stays available.</li>
+            <li><strong>Replace standalone layout parts with shared styling.</strong> The FCE Horizontal Line parts can become spacing or dividers in the new layout. Check for script or selector dependencies before removing their Slate parts.</li>
+            <li><strong>Consolidate duplicate presentations where their rules match.</strong> Review the two Pay Deposit CTA parts and the London pre- and post-offer photo sections. Carry forward any distinct eligibility rules, deadlines, messaging, destinations, or image requirements within a shared component.</li>
+          </ul>
+        </div>
+
+        <h3>Full gap list by Slate view</h3>
+        <p>The comparison uses the captured clone mappings and audit statuses. It includes supporting parts and variants alongside applicant workflows. Confirm current status and visibility in Slate before deciding what carries forward.</p>
+        <div id="slate-gaps-list"></div>
+      </section>
+    </main>
+  </body>
+</html>

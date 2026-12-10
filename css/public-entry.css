@@ -1,0 +1,44 @@
+/* Apply page: shared two-column grid, natural row heights and consistent gutters. */
+.entrygrid, .environment > .columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.entrygrid > section, .entrygrid > .media, .environment > .columns > * {
+  min-width: 0;
+}
+
+.entrygrid > .media {
+  aspect-ratio: auto;
+  min-height: 0;
+  margin-top: 0;
+  align-self: stretch;
+}
+
+.environment > .columns {
+  margin-top: 14px !important;
+}
+
+.environment > .columns .support {
+  margin-top: 0;
+}
+
+.environment > .columns > .content {
+  padding: 17px 18px;
+}
+
+@media (max-width: 600px) {
+  .entrygrid, .environment > .columns {
+    grid-template-columns: 1fr;
+  }
+  .entrygrid > .media {
+    min-height: 180px;
+  }
+  .utilities {
+    flex-wrap: wrap;
+  }
+  .links {
+    flex-wrap: wrap;
+  }
+}

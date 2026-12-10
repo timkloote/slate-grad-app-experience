@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Module evaluation | Northeastern Graduate Applicant Experience</title>
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="css/module-evaluation.css">
+    <script defer src="js/module-catalog.js"></script>
+    <script defer src="js/module-evaluation-data.js"></script>
+    <script defer src="js/slate-module-gaps.js"></script>
+    <script defer src="js/slate-module-gap-list.js"></script>
+    <script defer src="js/module-evaluation.js"></script>
+  </head>
+  <body class="evaluation">
+    <header class="bar">
+      <div class="wrap">
+        <strong>Northeastern Graduate Applicant Experience</strong>
+        <a href="signed-in-all-modules.html#module-review">Open prototype</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Module evaluation</h1>
+      <p class="evaluation-intro">First pass on what each module needs from Slate and when it should appear. The existing module files show template logic. Exact portal-part filters and query definitions still need confirmation in Slate.</p>
+      <p class="evaluation-gap-link"><a href="module-gallery.html">Module gallery</a></p>
+      <p class="evaluation-gap-link"><a href="team-questions.html">Team questions</a></p>
+      <p class="evaluation-gap-link"><a href="#slate-module-gaps">See Slate modules without a redesign counterpart</a></p>
+      <div class="evaluation-controls">
+        <label>Search modules
+          <input type="search" id="evaluation-search" placeholder="Module, export, or question">
+        </label>
+        <label>Applicant context
+          <select id="evaluation-scope">
+            <option value="">All contexts</option>
+            <option value="public">Public entry</option>
+            <option value="signed-in">Signed-in applicant</option>
+            <option value="shared">Shared across both</option>
+          </select>
+        </label>
+      </div>
+      <p id="evaluation-count" role="status"></p>
+      <div id="evaluation-list"></div>
+      <section id="slate-module-gaps" aria-labelledby="slate-gaps-heading">
+        <h2 id="slate-gaps-heading">2026 Sandbox modules without a redesign counterpart</h2>
+        <p id="slate-gaps-summary"></p>
+        <p>First-pass comparison using the cloned portal exports and the active statuses in the Slate inventory. Includes distinct workflows, variants, and supporting parts even when the redesign covers a related module. Confirm current status and exact filters in Slate.</p>
+        <div id="slate-gaps-list"></div>
+      </section>
+      <template id="evaluation-card">
+        <article>
+          <header>
+            <h2></h2>
+            <code></code>
+          </header>
+          <dl>
+            <div class="evaluation-visibility">
+              <dt>Proposed visibility</dt>
+              <dd data-field="show"></dd>
+            </div>
+            <div class="evaluation-data">
+              <dt>Content and data</dt>
+              <dd data-field="data"></dd>
+            </div>
+            <div class="evaluation-questions">
+              <dt>Questions for the team</dt>
+              <dd data-field="question"></dd>
+            </div>
+            <div class="evaluation-references" hidden>
+              <dt>Existing Slate references</dt>
+              <dd></dd>
+            </div>
+          </dl>
+        </article>
+      </template>
+    </main>
+  </body>
+</html>

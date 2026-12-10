@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sandbox impersonation personas | Northeastern Graduate Applicant Experience</title>
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="css/module-evaluation.css">
+  </head>
+  <body class="evaluation">
+    <header class="bar">
+      <div class="wrap">
+        <strong>Northeastern Graduate Applicant Experience</strong>
+        <a href="team-questions.html#impersonation-testing">Team questions</a>
+      </div>
+    </header>
+    <main class="wrap team-questions">
+      <h1>Sandbox impersonation personas</h1>
+      <p class="evaluation-intro">Request for the Slate team. Provide synthetic Sandbox records we can impersonate to validate each wireframe scenario and check which modules appear, what they show, and where their actions lead.</p>
+
+      <div id="evaluation-list">
+        <article>
+          <h2>What to send for each persona</h2>
+          <ul>
+            <li>A Sandbox person reference and the relevant application references, with a working impersonation entry point or navigation steps and the access required.</li>
+            <li>The program, campus, round, application status, decision release state, and any flags or records that drive the expected result, such as checklist items, credential evaluation, payment, or enrollment.</li>
+            <li>The expected modules, active Journey milestone, and action destinations. Flag any case where the wireframe expectation differs from today’s Slate behavior.</li>
+            <li>Instructions to reset or advance records for repeatable checks, especially when viewing a decision or submitting a form changes its state.</li>
+          </ul>
+          <p>Keep record references in the team’s approved internal location. The descriptions below are requests for test data. The program and campus names come from the mockups.</p>
+        </article>
+
+        <article>
+          <h2>Core personas and checks</h2>
+          <p>Start with these cases to cover every applicant-facing mockup. Individual application records can be reused in a multi-application persona where that still lets us test the single-application experience separately.</p>
+          <ol class="persona-cases">
+            <li><strong>Signed in, zero applications.</strong> An account with no drafts or submitted applications. Verify Welcome, Start an application, and the getting-started checklist. The application selector, application details, Journey, and decision modules should stay hidden. <a href="no-applications.html">No applications mockup</a></li>
+            <li><strong>One draft, never submitted.</strong> Use MPS in Analytics, Boston, with an application the applicant can resume. Verify Journey highlights Started, the action resumes the correct draft, and the first-start card is hidden. Verify which checklist items appear before submission. <a href="module-gallery.html#application-journey">Journey previews</a></li>
+            <li><strong>One submitted application, materials pending.</strong> Use MS in Computer Science – Align, Boston. Include at least one received item and one outstanding item, with no released decision. Verify Submitted, the checklist statuses, the destination for Upload Materials, and the absence of decision content. <a href="application-in-progress.html">Application in progress mockup</a></li>
+            <li><strong>Under review, credential evaluation applies.</strong> Use MS in Information Systems, Toronto, with an active evaluation. Verify Review, the evaluation stage and eligible requirements link, and that the links and tasks belong to that application. Provide a comparable application without evaluation so we can verify the module is hidden. <a href="module-gallery.html#credential-evaluation">Credential evaluation preview</a></li>
+            <li><strong>Three applications, different stages.</strong> One person has the submitted Align application, the Toronto Information Systems application under review, and an MBA in Boston with a released conditional offer. Switch between all three. Verify that details, Journey, checklist, evaluation, and offer each update together, and that actions use the selected application. <a href="multiple-applications.html">Multiple applications mockup</a></li>
+            <li><strong>Five applications, including a draft and a decision.</strong> Use the same three types as above, plus an MPS in Analytics draft and an MS in Artificial Intelligence application with a released decision letter. Verify that all five are reachable, including any beyond the initial cards. Test return navigation, the selected card, and the context of actions after switching. <a href="application-overflow.html">Application overflow mockup</a></li>
+            <li><strong>One released admission offer.</strong> Use a Boston MBA with a released offer and an eligible response action. Verify Decision, the letter and applicable award, and the checklist and enrollment actions. Include the expected result before and after a reply or deposit if those actions carry forward. <a href="admission-offer.html">Admission offer mockup</a></li>
+            <li><strong>Released decision with alternate program.</strong> Use the Boston Align case with a released decision and a specific alternate-program recommendation. Verify the decision and recommendation appear together, the journey ends at Decision as shown in the mockup, and the recommended-program action opens the intended destination. Pair it with an equivalent released decision without a recommendation. <a href="alternate-program.html">Alternate program mockup</a></li>
+          </ol>
+          <p><strong>Public entry check.</strong> Open the <a href="index.html">public entry mockup</a> while signed out. In Sandbox, verify account creation and sign-in return destinations. No impersonation record is needed for the signed-out portion.</p>
+        </article>
+
+        <article>
+          <h2>Additional records or resettable states</h2>
+          <ul>
+            <li><strong>Decision visibility and letter state.</strong> Use the same decision type once recorded but unreleased and once released. Include unread and already-read letters. Confirm no early decision disclosure, the active Journey milestone, and the appropriate letter link. Add a rescinded or superseded decision if that workflow carries forward.</li>
+            <li><strong>Credential evaluation branches.</strong> Provide evaluation in progress, additional documents requested, and evaluation completed, plus the ineligible control above. Verify the stage, requested documents, upload destination, and completed or hidden behavior.</li>
+            <li><strong>Post-offer Journey.</strong> Provide an admitted applicant with an unaccepted offer, an enrolled applicant, and a registered applicant. Confirm which Slate events advance Enroll and Registered. Those two gallery states are illustrative until validated. Include denied, withdrawn, or deferred records where the team confirms separate Journey rules.</li>
+            <li><strong>Missing SSN and Upload Materials.</strong> Provide an applicant for whom the Missing SSN form is required and a comparable applicant for whom it is hidden. Provide one application eligible to upload a missing item and one where upload is unavailable. Check that tasks and links respect both applicant eligibility and the selected application.</li>
+            <li><strong>Other workflows retained at launch.</strong> After scope is agreed, add eligible and ineligible examples for payment due, deposit, offer reply, withdrawal, and each retained campus-specific form. Ask the module owner to specify the expected outcome. <a href="module-gallery.html#slate-module-gaps">Recommended workflows and Sandbox gap list</a></li>
+          </ul>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

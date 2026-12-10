@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Team questions | Northeastern Graduate Applicant Experience</title>
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="css/module-evaluation.css">
+  </head>
+  <body class="evaluation">
+    <header class="bar">
+      <div class="wrap">
+        <strong>Northeastern Graduate Applicant Experience</strong>
+        <a href="module-evaluation.html">Module evaluation</a>
+      </div>
+    </header>
+    <main class="wrap team-questions">
+      <h1>Team questions</h1>
+      <p class="evaluation-intro">The past three months focused on auditing, cleaning up, and restyling the existing Slate portal. The proposed applicant experience introduces a new overview and changes how applicants reach existing workflows. The cleanup gives us a baseline for that work. We still need to agree on which workflows carry forward and verify how they work in Slate.</p>
+
+      <div id="evaluation-list">
+        <article id="launch">
+          <h2>January 31 feasibility</h2>
+          <p>Based on what we know today, I don’t expect the full redesigned experience to be ready by January 31, 2027. A reliable date depends on agreeing on scope, verifying the Slate implementation, and estimating the build and testing work.</p>
+          <p>We can make good progress by January 31. As we work through the existing workflows in Slate, we may identify additions, uncover implementation details, and need more time to test the applicant scenarios.</p>
+        </article>
+
+        <article id="existing-portal">
+          <h2>Decisions for Kris and Cat</h2>
+          <p><strong>Does the wireframe account for everything applicants still need to do?</strong> The Sandbox comparison flagged 113 parts without a direct counterpart in the wireframe, including supporting parts and variants. We need to confirm which applicant workflows those parts support and where each required workflow lives in the new experience.</p>
+          <ul>
+            <li><strong>Where does Upload Materials go?</strong> It’s a module with an upload action in the current portal and a navigation link in the wireframe. Should the link open the existing Slate upload page for the selected application, or does the redesign need a new upload screen? Who confirms when the link appears and which materials applicants can submit there?</li>
+            <li>How should new requests for the current portal be reviewed against the redesign? Jared added Jill’s messaging block to both the active portal and Sandbox. Who decides whether it also belongs in the redesign and confirms which applicants should see it?</li>
+          </ul>
+          <p><a href="module-evaluation.html#slate-module-gaps">Review the Sandbox comparison</a></p>
+        </article>
+
+        <article id="slate-implementation">
+          <h2>Questions for Jared and the Slate team</h2>
+          <ul>
+            <li>Can the signed-in overview support applicants with no application, a draft, or multiple applications while loading the right checklist, decision, and actions for the selected application? Which workflows need to stay in an existing Slate view?</li>
+            <li>Which existing queries, visibility rules, and widgets can we reuse for the agreed scope? What still needs to be confirmed or built in Sandbox, and who will own that work?</li>
+          </ul>
+          <p><a href="module-evaluation.html">Review the module-specific questions</a></p>
+        </article>
+
+        <article id="impersonation-testing">
+          <h2>Sandbox impersonation and test coverage</h2>
+          <p>We need Sandbox records and impersonation access to validate each new module against the applicant states it will encounter. The <a href="module-evaluation.html#application-journey">Applicant Journey</a> is a good first test because it depends on the selected application and the progression rules Slate actually uses.</p>
+          <ul>
+            <li>Can the Slate team provide a complete scenario roster with an impersonation-ready Sandbox record, setup instructions for any state transitions, and expected module behavior for each case?</li>
+            <li>For Applicant Journey, can we cover no application, draft, submitted with materials pending, under review, decision unreleased and released, and enrollment through registration? Include applicable exceptions such as denied, withdrawn, deferred, and alternate-program outcomes, plus multiple applications at different stages.</li>
+            <li>Who will fill gaps in test records and confirm the expected result for each case, including which step is highlighted, where the journey ends, and when the module should be hidden?</li>
+          </ul>
+          <p><a href="sandbox-personas.html">Open the Sandbox persona request and expected checks</a></p>
+        </article>
+
+        <article id="release-readiness">
+          <h2>Decision for the full team</h2>
+          <ul>
+            <li>Once scope and Slate feasibility are confirmed, who owns implementation, applicant testing, and release sign-off? When can those owners give the team a schedule based on the work that remains?</li>
+          </ul>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+.ask-ai-launcher {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  z-index: 1000;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: #333;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  padding: 0;
+  cursor: pointer;
+}
+
+.ask-ai-launcher:focus-visible {
+  outline: 3px solid #777;
+  outline-offset: 3px;
+}
+
+.ask-ai-launcher svg {
+  width: 29px;
+  height: 29px;
+}
+
+.ask-ai-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 84px;
+  width: min(300px, 100vw - 32px);
+  z-index: 1001;
+  background: #fff;
+  border: 1px solid #aaa;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1333333333);
+}
+
+.ask-ai-panel[hidden] {
+  display: none;
+}
+
+.ask-ai-panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.ask-ai-panel button {
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.ask-ai-panel p {
+  font-size: 14px;
+}
+
+@media (max-width: 1335px) {
+  body > .wrap, body > main.wrap {
+    padding-right: 76px;
+  }
+}
+
+.ask-ai-panel {
+  overflow: auto;
+}

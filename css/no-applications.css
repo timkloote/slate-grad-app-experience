@@ -1,0 +1,11 @@
+.entrygrid {
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.entrygrid > .media.photo {
+  margin-top: 0;
+  aspect-ratio: auto;
+  min-height: 0;
+  align-self: stretch;
+}

@@ -1,0 +1,119 @@
+.gallery-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.gallery-layout nav,
+.gallery-detail {
+  padding: 14px;
+  border: 1px solid #d0d0cd;
+  border-radius: 6px;
+  background: white;
+}
+
+#gallery-modules {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#gallery-modules a {
+  display: block;
+  padding: 5px 8px;
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+#gallery-modules a:hover,
+#gallery-modules a[aria-current] {
+  background: #e7f1fa;
+}
+
+#gallery-modules a[aria-current] {
+  font-weight: bold;
+}
+
+#gallery-preview {
+  display: block;
+  width: 100%;
+  min-height: 70px;
+  margin-top: 10px;
+  border: 1px solid #d0d0cd;
+  border-radius: 4px;
+}
+
+.gallery-questions dt {
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+.gallery-questions dd {
+  margin: 3px 0 0;
+}
+
+.module-isolate {
+  display: flow-root;
+  padding: 14px;
+}
+
+.module-isolate > [data-review-module="account-access"],
+.module-isolate > [data-review-module="start-application"] {
+  padding: 18px;
+  background: #f6f5f2;
+}
+
+.module-isolate .ask-ai-launcher,
+.module-isolate .ask-ai-panel {
+  position: static;
+  margin: 0 0 12px;
+}
+
+@media (max-width: 680px) {
+  .gallery-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery-layout nav {
+    max-height: 165px;
+    overflow-y: auto;
+  }
+}
+
+.gallery-priorities {
+  margin: 16px 0 20px;
+  padding: 16px;
+  border: 1px solid #d0d0cd;
+  border-radius: 6px;
+  background: white;
+}
+
+.gallery-priorities ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+
+.gallery-priorities li + li {
+  margin-top: 8px;
+}
+
+.gallery-state {
+  margin-top: 12px;
+}
+
+.gallery-state label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.gallery-state select {
+  max-width: 100%;
+  padding: 6px 8px;
+  font: inherit;
+}

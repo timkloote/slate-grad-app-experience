@@ -1,0 +1,167 @@
+.evaluation {
+  background: #f5f5f3;
+}
+
+.evaluation .bar a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.evaluation main {
+  padding-top: 32px;
+  padding-bottom: 40px;
+}
+
+.evaluation-intro {
+  max-width: 68ch;
+  margin-top: 8px;
+  color: #454545;
+}
+
+.evaluation-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.evaluation-controls label {
+  display: grid;
+  gap: 4px;
+  font-weight: bold;
+}
+
+.evaluation-controls input,
+.evaluation-controls select {
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background: white;
+  font: inherit;
+  font-weight: normal;
+}
+
+#evaluation-count {
+  margin-top: 12px;
+  color: #454545;
+}
+
+#evaluation-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+#evaluation-list article {
+  padding: 16px;
+  border: 1px solid #d0d0cd;
+  border-radius: 6px;
+  background: white;
+  overflow-wrap: anywhere;
+}
+
+#evaluation-list h2 {
+  font-size: 20px;
+  letter-spacing: normal;
+}
+
+#evaluation-list code {
+  color: #4c4c4c;
+}
+
+#evaluation-list dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+#evaluation-list dl > div {
+  padding: 10px 12px;
+  border-radius: 4px;
+}
+
+.evaluation-visibility {
+  background: #e7f1fa;
+}
+
+.evaluation-data {
+  background: #e7f3eb;
+}
+
+.evaluation-questions {
+  background: #fff0d8;
+}
+
+.evaluation-references {
+  background: #f1eafa;
+}
+
+#evaluation-list dt {
+  font-weight: bold;
+}
+
+#evaluation-list dd {
+  margin: 3px 0 0;
+}
+
+.evaluation-references ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.evaluation-gap-link {
+  margin-top: 10px;
+}
+
+#slate-module-gaps {
+  margin-top: 34px;
+}
+
+#slate-module-gaps p {
+  max-width: 75ch;
+  margin-top: 8px;
+}
+
+#slate-gaps-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+#slate-gaps-list details {
+  padding: 12px 16px;
+  border: 1px solid #d0d0cd;
+  border-radius: 6px;
+  background: white;
+}
+
+#slate-gaps-list summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#slate-gaps-list li {
+  padding: 3px 0;
+}
+
+.team-questions article h2 + p,
+.team-questions article p + p {
+  margin-top: 8px;
+}
+
+.team-questions a {
+  text-underline-offset: 3px;
+}
+
+.team-questions article ul,
+.team-questions .persona-cases {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.team-questions article li + li {
+  margin-top: 8px;
+}
