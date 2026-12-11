@@ -152,11 +152,42 @@
     </div>`;
   }
 
+  function workflowPlacements(...ids) {
+    return ids.filter(Boolean).flatMap(id => {
+      const [workflow, description, data, verify, sources] = recommendedWorkflows[id];
+      return sources.map(([view, order, name, type, partId, part]) => `
+        <section class="workflow-placeholder" data-review-module="${partId}">
+          <p class="eyebrow">2026 Sandbox module placement</p>
+          <h3>${view} · ${order}. ${name}</h3>
+          <p class="workflow-class-names">
+            <code>${partId}</code>
+            ${part.classes ? `<code>${part.classes}</code>` : ''}
+          </p>
+          <details class="workflow-evidence">
+            <summary>Inspect this Slate module</summary>
+            <dl>
+              <dt>Slate class names</dt><dd>${part.classes ? `<code>${part.classes}</code>` : 'None recorded'}</dd>
+              <dt>Original classes</dt><dd>${part.originalClasses ? `<code>${part.originalClasses}</code>` : 'None recorded'}</dd>
+              <dt>Module type</dt><dd>${type}</dd>
+              ${part.cloneId ? `<dt>Sandbox clone ID</dt><dd><code>${part.cloneId}</code></dd>` : ''}
+              <dt>Export in slate-modules</dt><dd><code>${part.source}</code></dd>
+              <dt>Workflow</dt><dd>${workflow}</dd>
+              <dt>Carry forward</dt><dd>${description}</dd>
+              <dt>Workflow data needed</dt><dd>${data}</dd>
+              <dt>Verify in Slate</dt><dd>${verify}</dd>
+            </dl>
+          </details>
+        </section>`);
+    }).join('');
+  }
+
   function render() {
     const app = apps[active];
     const milestones = ['Started', 'Submitted', 'Review', 'Decision'];
     const navigation = ['My application'];
     const showEvaluation = showAllModules || app.international;
+    const showOfferWorkflows = showAllModules || app.admit;
+    const showApplicationTasks = showAllModules || !app.decision;
     if (showAllModules || !app.redirect) {
       milestones.push('Enroll', 'Registered');
       navigation.push('Upload Materials', 'Costs & funding', 'My enrollment');
@@ -190,6 +221,7 @@
           <span class="selected">Overview</span>
           ${navigation.map(label => `<span>${label}</span>`).join('')}
         </nav>
+        ${workflowPlacements('manage')}
         <hr class="rule">
         <section class="support">
           <div class="eyebrow">CONNECT WITH US</div>
@@ -205,6 +237,11 @@
           <h2 class="tracktitle" id="decision-examples-heading">Decision and offer examples</h2>
           ${decisionExamples}
         </div>` : app.decision || ''}
+        ${workflowPlacements(
+          showOfferWorkflows && 'postAdmitMessage',
+          showOfferWorkflows && 'reply',
+          (showAllModules || app.decision) && 'decisionChange',
+        )}
         <div class="work${showEvaluation ? ' international' : ''}">
           ${checklist(app)}
           ${showEvaluation ? `<section class="fce">
@@ -214,6 +251,16 @@
             <p class="small"><u>View international requirements</u></p>
           </section>` : ''}
         </div>
+        ${workflowPlacements(
+          (showAllModules || !app.redirect) && 'materials',
+          showApplicationTasks && 'missingInfo',
+          showApplicationTasks && 'payment',
+          (showAllModules || (showApplicationTasks && app.stage > 0)) && 'hold',
+          showEvaluation && 'credentialDocuments',
+          (showEvaluation || showOfferWorkflows) && 'financialStatus',
+          (showAllModules || app.campus === 'Toronto') && 'canadaRequirements',
+          showOfferWorkflows && 'enrollment',
+        )}
         ${showAllModules || !app.redirect ? community(app) : ''}
       </div>
     </div>`;

@@ -2,11 +2,6 @@
   background: #f5f5f3;
 }
 
-.evaluation .bar a {
-  color: inherit;
-  text-underline-offset: 3px;
-}
-
 .evaluation main {
   padding-top: 32px;
   padding-bottom: 40px;
@@ -147,21 +142,45 @@
   padding: 3px 0;
 }
 
-.team-questions article h2 + p,
-.team-questions article p + p {
-  margin-top: 8px;
+.team-questions {
+  background: #fff;
+  line-height: 1.65;
 }
 
-.team-questions a {
-  text-underline-offset: 3px;
+.team-questions .team-questions-intro {
+  max-width: none;
 }
 
-.team-questions article ul,
-.team-questions .persona-cases {
-  margin: 10px 0;
-  padding-left: 20px;
+.review-document-sections {
+  margin-top: clamp(24px, 4vw, 44px);
 }
 
-.team-questions article li + li {
-  margin-top: 8px;
+.review-document-sections article {
+  padding-block: clamp(20px, 3.5vw, 36px);
+  border-top: 1px solid #d0d0cd;
+  overflow-wrap: anywhere;
+}
+
+.review-document-sections article:last-child {
+  border-bottom: 1px solid #d0d0cd;
+}
+
+.review-document-sections h2 {
+  margin-bottom: 12px;
+  font-size: clamp(21px, 2.5vw, 26px);
+  line-height: 1.2;
+}
+
+.review-document-sections article > * + * {
+  margin-top: 14px;
+}
+
+.review-document-sections article > ul,
+.review-document-sections article > ol {
+  margin-bottom: 0;
+  padding-left: 24px;
+}
+
+.review-document-sections li + li {
+  margin-top: 10px;
 }
