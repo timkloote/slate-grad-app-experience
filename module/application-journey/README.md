@@ -2,6 +2,8 @@
 
 [Preview](preview.html) the selected application’s milestones. Use [staging HTML](../dist/staging/application-journey.html) or [production HTML](../dist/production/application-journey.html) with the [shared CSS and JS](../README.md). Staging includes a labeled Review example until valid exports are available. Production hides the journey without valid data. Set journey_path to none to explicitly hide it in either environment.
 
+When refreshing Sandbox, replace the whole staging HTML and update both shared asset references together. The staging section uses `nu-journey-preview` so an older cached production initializer cannot hide its sample. If the sample remains visible with valid exports, verify the loaded JS version. If the entire part is absent, check Slate part visibility and whether the selected record returns `none`.
+
 ## Slate part classes
 
 - `application-journey col-12` spans the content row between column groups.

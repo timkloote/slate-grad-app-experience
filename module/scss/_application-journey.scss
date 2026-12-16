@@ -1,5 +1,5 @@
 // Reuse the FCE marker, connector and check animations without changing FCE.
-.nu-journey {
+:is(.nu-journey, .nu-journey-preview) {
   --tracker-ink: #191919;
   --tracker-done: #191919;
   --tracker-current: #bb1429;
@@ -62,11 +62,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nu-journey .fce-tracker__step {
+  :is(.nu-journey, .nu-journey-preview) .fce-tracker__step {
     &, &::after, .fce-tracker__node { animation: none !important; transition: none; }
   }
 }
-.nu-journey .journey-sample {
+:is(.nu-journey, .nu-journey-preview) .journey-sample {
   margin: 0 0 1rem;
   padding: .75rem;
   background: #fff3d6;

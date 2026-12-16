@@ -9,7 +9,9 @@ function stagingJourney(source) {
     const state = i < 2 ? 'complete' : i === 2 ? 'current' : 'upcoming';
     return `<li class="fce-tracker__step is-${state}"${i === 2 ? ' aria-current="step"' : ''}><span class="fce-tracker__node" aria-hidden="true"></span><span class="fce-tracker__label">${label}</span></li>`;
   }).join('\n        ');
-  return source.replace('hidden="hidden"', 'data-preview="true"')
+  // Earlier cached bundles hide .nu-journey whenever the exports are blank.
+  return source.replace('class="nu-journey"', 'class="nu-journey-preview"')
+    .replace('hidden="hidden"', 'data-preview="true"')
     .replace('<div class="journey-heading">', '<p class="journey-sample">Staging example only. Review is sample progress. Check the journey exports and shared script.</p>\n      <div class="journey-heading">')
     .replace('class="journey-count"></span>', 'class="journey-count">Step 3 of 6</span>')
     .replace('</ol>', '\n        ' + example + '\n      </ol>');

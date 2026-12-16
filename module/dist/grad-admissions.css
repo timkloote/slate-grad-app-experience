@@ -3055,7 +3055,7 @@ footer ul {
   cursor: grabbing;
 }
 
-.nu-journey {
+:is(.nu-journey, .nu-journey-preview) {
   --tracker-ink: #191919;
   --tracker-done: #191919;
   --tracker-current: #bb1429;
@@ -3067,10 +3067,10 @@ footer ul {
   border: 1px solid #dededb;
   padding: clamp(1rem, 2vw, 1.75rem);
 }
-.nu-journey[hidden] {
+:is(.nu-journey, .nu-journey-preview)[hidden] {
   display: none;
 }
-.nu-journey .journey-heading {
+:is(.nu-journey, .nu-journey-preview) .journey-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3080,12 +3080,12 @@ footer ul {
   padding-bottom: 1rem;
   border-bottom: 1px solid #e4e3df;
 }
-.nu-journey .journey-heading h2 {
+:is(.nu-journey, .nu-journey-preview) .journey-heading h2 {
   margin: 0;
   color: #191919;
   font: 500 clamp(1.35rem, 3cqi, 1.75rem)/1.2 "Noe Display", Georgia, serif;
 }
-.nu-journey .journey-count {
+:is(.nu-journey, .nu-journey-preview) .journey-count {
   padding: 0.35rem 0.7rem;
   border-radius: 2rem;
   background: #fbecef;
@@ -3093,91 +3093,91 @@ footer ul {
   font: 700 0.75rem/1.4 system-ui, sans-serif;
   white-space: nowrap;
 }
-.nu-journey .fce-tracker__steps {
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__steps {
   padding: 0;
   margin: 0;
   list-style: none;
 }
-.nu-journey .fce-tracker__step {
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step {
   margin: 0;
   overflow-wrap: anywhere;
   padding-inline: 0.2rem;
   padding-bottom: 0;
 }
-.nu-journey .fce-tracker__step:nth-child(1) {
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step:nth-child(1) {
   z-index: 6;
   --connector-delay: 60ms;
   --node-delay: 0ms;
 }
-.nu-journey .fce-tracker__step:nth-child(2) {
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step:nth-child(2) {
   z-index: 5;
   --connector-delay: 60ms;
   --node-delay: 180ms;
 }
-.nu-journey .fce-tracker__step:nth-child(3) {
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step:nth-child(3) {
   z-index: 4;
   --connector-delay: 240ms;
   --node-delay: 360ms;
 }
-.nu-journey .fce-tracker__step:nth-child(4) {
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step:nth-child(4) {
   z-index: 3;
   --connector-delay: 420ms;
   --node-delay: 540ms;
 }
-.nu-journey .fce-tracker__step:nth-child(5) {
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step:nth-child(5) {
   z-index: 2;
   --connector-delay: 600ms;
   --node-delay: 720ms;
 }
-.nu-journey .fce-tracker__step:nth-child(6) {
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step:nth-child(6) {
   z-index: 1;
   --connector-delay: 780ms;
   --node-delay: 900ms;
 }
-.nu-journey .fce-tracker__step:not(:first-child)::after {
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step:not(:first-child)::after {
   animation-duration: 200ms;
 }
-.nu-journey .is-current .fce-tracker__node {
+:is(.nu-journey, .nu-journey-preview) .is-current .fce-tracker__node {
   animation-iteration-count: 1, 1;
 }
-.nu-journey .is-current .fce-tracker__label {
+:is(.nu-journey, .nu-journey-preview) .is-current .fce-tracker__label {
   font-weight: 750;
 }
-.nu-journey .is-current .fce-tracker__label::after {
+:is(.nu-journey, .nu-journey-preview) .is-current .fce-tracker__label::after {
   content: none;
 }
 @container (max-width: 580px) {
-  .nu-journey .fce-tracker__step {
+  :is(.nu-journey, .nu-journey-preview) .fce-tracker__step {
     align-items: center;
     padding: 0 0 1.25rem;
     min-height: 0;
   }
-  .nu-journey .fce-tracker__step:last-child {
+  :is(.nu-journey, .nu-journey-preview) .fce-tracker__step:last-child {
     padding-bottom: 0;
   }
-  .nu-journey .fce-tracker__step:not(:first-child)::after {
+  :is(.nu-journey, .nu-journey-preview) .fce-tracker__step:not(:first-child)::after {
     top: -1.25rem;
     height: 1.25rem;
   }
-  .nu-journey .fce-tracker__label {
+  :is(.nu-journey, .nu-journey-preview) .fce-tracker__label {
     padding-top: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nu-journey .fce-tracker__step, .nu-journey .fce-tracker__step::after, .nu-journey .fce-tracker__step .fce-tracker__node {
+  :is(.nu-journey, .nu-journey-preview) .fce-tracker__step, :is(.nu-journey, .nu-journey-preview) .fce-tracker__step::after, :is(.nu-journey, .nu-journey-preview) .fce-tracker__step .fce-tracker__node {
     animation: none !important;
     transition: none;
   }
 }
-.nu-journey .journey-sample {
+:is(.nu-journey, .nu-journey-preview) .journey-sample {
   margin: 0 0 1rem;
   padding: 0.75rem;
   background: #fff3d6;
   color: #573b00;
   font: 600 0.875rem/1.45 system-ui, sans-serif;
 }
-.nu-journey .journey-sample[hidden] {
+:is(.nu-journey, .nu-journey-preview) .journey-sample[hidden] {
   display: none;
 }
 
