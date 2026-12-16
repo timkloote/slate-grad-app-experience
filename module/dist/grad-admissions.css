@@ -2845,6 +2845,10 @@ footer ul {
   opacity: 0.4;
   cursor: default;
 }
+.nu-selector .apps-preview-note {
+  font-size: 0.875rem;
+  color: #555;
+}
 .nu-selector .apps-toolbar .apps-start {
   font-weight: 600;
   font-size: 0.9rem;
@@ -3037,6 +3041,121 @@ footer ul {
   cursor: grabbing;
 }
 
+.nu-journey {
+  --tracker-ink: #191919;
+  --tracker-done: #191919;
+  --tracker-current: #bb1429;
+  --tracker-line: #d6d5d2;
+  container-type: inline-size;
+  box-sizing: border-box;
+  min-width: 0;
+  background: white;
+  border: 1px solid #dededb;
+  padding: clamp(1rem, 2vw, 1.75rem);
+}
+.nu-journey[hidden] {
+  display: none;
+}
+.nu-journey .journey-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e4e3df;
+}
+.nu-journey .journey-heading h2 {
+  margin: 0;
+  color: #191919;
+  font: 500 clamp(1.35rem, 3cqi, 1.75rem)/1.2 "Noe Display", Georgia, serif;
+}
+.nu-journey .journey-count {
+  padding: 0.35rem 0.7rem;
+  border-radius: 2rem;
+  background: #fbecef;
+  color: #a01426;
+  font: 700 0.75rem/1.4 system-ui, sans-serif;
+  white-space: nowrap;
+}
+.nu-journey .fce-tracker__steps {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.nu-journey .fce-tracker__step {
+  margin: 0;
+  overflow-wrap: anywhere;
+  padding-inline: 0.2rem;
+  padding-bottom: 0;
+}
+.nu-journey .fce-tracker__step:nth-child(1) {
+  z-index: 6;
+  --connector-delay: 60ms;
+  --node-delay: 0ms;
+}
+.nu-journey .fce-tracker__step:nth-child(2) {
+  z-index: 5;
+  --connector-delay: 60ms;
+  --node-delay: 180ms;
+}
+.nu-journey .fce-tracker__step:nth-child(3) {
+  z-index: 4;
+  --connector-delay: 240ms;
+  --node-delay: 360ms;
+}
+.nu-journey .fce-tracker__step:nth-child(4) {
+  z-index: 3;
+  --connector-delay: 420ms;
+  --node-delay: 540ms;
+}
+.nu-journey .fce-tracker__step:nth-child(5) {
+  z-index: 2;
+  --connector-delay: 600ms;
+  --node-delay: 720ms;
+}
+.nu-journey .fce-tracker__step:nth-child(6) {
+  z-index: 1;
+  --connector-delay: 780ms;
+  --node-delay: 900ms;
+}
+.nu-journey .fce-tracker__step:not(:first-child)::after {
+  animation-duration: 200ms;
+}
+.nu-journey .is-current .fce-tracker__node {
+  animation-iteration-count: 1, 1;
+}
+.nu-journey .is-current .fce-tracker__label {
+  font-weight: 750;
+}
+.nu-journey .is-current .fce-tracker__label::after {
+  content: none;
+}
+@container (max-width: 580px) {
+  .nu-journey .fce-tracker__step {
+    align-items: center;
+    padding: 0 0 1.25rem;
+    min-height: 0;
+  }
+  .nu-journey .fce-tracker__step:last-child {
+    padding-bottom: 0;
+  }
+  .nu-journey .fce-tracker__step:not(:first-child)::after {
+    top: -1.25rem;
+    height: 1.25rem;
+  }
+  .nu-journey .fce-tracker__label {
+    padding-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nu-journey .fce-tracker__step, .nu-journey .fce-tracker__step::after, .nu-journey .fce-tracker__step .fce-tracker__node {
+    animation: none !important;
+    transition: none;
+  }
+}
 /* ==========================================================================
    Slate content modules
 
@@ -3619,7 +3738,8 @@ footer ul {
 
 /* Single-column content spanning the left and right content areas.
    Unassigned column parts already separate groups in the layout script. */
-.part.col-span-all {
+.part.col-span-all,
+.part_rows_container > .part.col-12:not(.col-left, .col-right) {
   grid-column: 1/-1;
   width: 100%;
   min-width: 0;
@@ -3629,9 +3749,20 @@ footer ul {
   box-sizing: border-box;
 }
 @media (max-width: 767px) {
-  .part.col-span-all {
+  .part.col-span-all,
+  .part_rows_container > .part.col-12:not(.col-left, .col-right) {
     padding: 1rem;
   }
+}
+
+.portal-columns > div > .part.col-12,
+.portal-columns > .col-12,
+:is(.col-left, .col-right) > .col-12 {
+  grid-column: 1/-1;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
 }
 
 /* Utility parts must not leave empty boxes or spacing in the portal.

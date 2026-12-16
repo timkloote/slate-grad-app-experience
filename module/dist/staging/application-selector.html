@@ -1,0 +1,40 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <title></title>
+  </head>
+  <body>
+    <section class="nu-selector" aria-labelledby="apps-heading" data-selection="export" data-current="{{current_application_guid}}">
+      <div class="apps-toolbar">
+        <h2 id="apps-heading">Your applications</h2>
+        <div class="apps-paging" hidden="hidden">
+          <span aria-live="polite" aria-atomic="true"></span>
+          <button type="button" aria-label="Previous applications" aria-controls="apps">&#8592;</button>
+          <button type="button" aria-label="Next applications" aria-controls="apps">&#8594;</button>
+        </div>
+        <span class="apps-preview-note">Start another application (preview only)</span>
+      </div>
+      <ul class="application-cards" id="apps" aria-labelledby="apps-heading">
+        {% for result in {{apps}} %}
+        <li class="application-card" data-guid="{{result.guid}}">
+          <a class="apps-link" href="/portal/graduate_applicant_experience?id={{result.guid}}">
+            <span class="application-college">{{result.college}}</span>
+            <h3>{{result.program}}</h3>
+            {% if {{result.concentration}} != empty %}<span class="apps-concentration">{{result.concentration}}</span>{% endif %}
+            <span class="apps-meta"><span>{{result.campus}}</span><span>{{result.term}}</span></span>
+            <span class="application-status">
+              <strong>{{result.status_label}}</strong>
+              {% if {{result.status_detail}} != empty %}<span>{{result.status_detail}}</span>{% endif %}
+            </span>
+            <span class="apps-action">View application <span aria-hidden="true">&#8594;</span></span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="apps-empty">
+        <h3>Start your application</h3>
+        <p>Choose the graduate program you’d like to apply to and begin your application.</p>
+        <span class="apps-preview-note">Start an application (preview only)</span>
+      </div>
+    </section>
+  </body>
+</html>

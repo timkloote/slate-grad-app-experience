@@ -32,9 +32,15 @@ Upload or host the two files in `dist/` together. Add the following references o
 <script defer="defer" src="/path/to/grad-admissions.js"></script>
 ```
 
-Use the same references across modules. The script includes the applicant ID helper. The existing Northeastern CDN libraries, Adobe Fonts and Northeastern font assets still require network access. Paste each module’s Liquid markup into its corresponding Slate part separately.
+Use the same references across modules. The script includes the applicant ID helper. The existing Northeastern CDN libraries, Adobe Fonts and Northeastern font assets still require network access. Paste the corresponding generated Liquid HTML from `dist/staging/` or `dist/production/` into each Slate part. Register future templates in `build/portal-templates.js` and review any new routes before using them in Slate.
 
 ## Application selector
 
 Open [the local preview](application-selector/preview.html) or [the Slate setup notes](application-selector/README.md).
 The build regenerates the preview from the Liquid template. Only the selector template and shared CSS and JS belong in Slate.
+
+## Application journey and column widths
+
+Open the [journey preview](application-journey/preview.html) to compare milestones and column positions. See [Slate setup](application-journey/README.md) for the two proposed exports.
+
+Use `col-12` on a standalone part for the full content row or add it to `col-left` or `col-right` to fill the corresponding stack. The class is available to all modules.

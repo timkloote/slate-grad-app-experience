@@ -1,3 +1,4 @@
+import { initApplicationJourneys } from './application-journey.js';
 import { initApplicantIds } from './applicant-id.js';
 
 /**
@@ -247,10 +248,12 @@ import { initApplicantIds } from './applicant-id.js';
       count === 1 ? 'Your application' : `Your applications (${count})`;
     if (!count) return;
 
-    const currentId = root.dataset.current.trim() || new URLSearchParams(location.search).get('id');
+    // Custom portals may ignore the URL parameter. Trust the selected record from Slate.
+    const exportOnly = root.dataset.selection === 'export';
+    const currentId = root.dataset.current.trim() || (!exportOnly && new URLSearchParams(location.search).get('id'));
     const current = currentId
       ? cards.find(card => card.dataset.guid.toLowerCase() === currentId.toLowerCase())
-      : count === 1 ? cards[0] : null;
+      : !exportOnly && count === 1 ? cards[0] : null;
     if (current) {
       current.querySelector('.apps-link').setAttribute('aria-current', 'page');
       current.querySelector('.apps-action').textContent = 'Current application';
@@ -426,6 +429,7 @@ import { initApplicantIds } from './applicant-id.js';
   function initApp() {
     initPortalColumns();
     initApplicationSelector();
+    initApplicationJourneys();
     initNavigation();
     initApplicantIds(document);
     void initGlobalLibraries();

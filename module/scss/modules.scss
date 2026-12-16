@@ -1,6 +1,7 @@
 @use 'fce-tracker';
 @use 'module-treatments';
 @use 'application-selector';
+@use 'application-journey';
 
 /* ==========================================================================
    Slate content modules
@@ -319,7 +320,8 @@
 
 /* Single-column content spanning the left and right content areas.
    Unassigned column parts already separate groups in the layout script. */
-.part.col-span-all {
+.part.col-span-all,
+.part_rows_container > .part.col-12:not(.col-left, .col-right) {
   grid-column: 1 / -1;
   width: 100%;
   min-width: 0;
@@ -331,6 +333,17 @@
   @media (max-width: 767px) {
     padding: 1rem;
   }
+}
+
+// Inside either stack, fill the parent without breaking the two-column layout.
+.portal-columns > div > .part.col-12,
+.portal-columns > .col-12,
+:is(.col-left, .col-right) > .col-12 {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
 }
 
 /* Utility parts must not leave empty boxes or spacing in the portal.

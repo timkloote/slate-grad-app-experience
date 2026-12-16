@@ -1,0 +1,68 @@
+// Reuse the FCE marker, connector and check animations without changing FCE.
+.nu-journey {
+  --tracker-ink: #191919;
+  --tracker-done: #191919;
+  --tracker-current: #bb1429;
+  --tracker-line: #d6d5d2;
+  container-type: inline-size;
+  box-sizing: border-box;
+  min-width: 0;
+  background: white;
+  border: 1px solid #dededb;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  &[hidden] { display: none; }
+
+  .journey-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e4e3df;
+    h2 { margin: 0; color: #191919; font: 500 clamp(1.35rem, 3cqi, 1.75rem)/1.2 'Noe Display', Georgia, serif; }
+  }
+  .journey-count {
+    padding: .35rem .7rem;
+    border-radius: 2rem;
+    background: #fbecef;
+    color: #a01426;
+    font: 700 .75rem/1.4 system-ui, sans-serif;
+    white-space: nowrap;
+  }
+  .fce-tracker__steps { padding: 0; margin: 0; list-style: none; }
+  .fce-tracker__step {
+    margin: 0;
+    overflow-wrap: anywhere;
+    padding-inline: .2rem;
+    padding-bottom: 0;
+    @for $i from 1 through 6 {
+      &:nth-child(#{$i}) {
+        z-index: #{7 - $i};
+        --connector-delay: #{max(0, $i - 2) * 180 + 60}ms;
+        --node-delay: #{($i - 1) * 180}ms;
+      }
+    }
+    &:not(:first-child)::after { animation-duration: 200ms; }
+  }
+  .is-current .fce-tracker__node { animation-iteration-count: 1, 1; }
+  .is-current .fce-tracker__label { font-weight: 750; }
+  .is-current .fce-tracker__label::after { content: none; }
+  @container (max-width: 580px) {
+    .fce-tracker__step {
+      align-items: center;
+      padding: 0 0 1.25rem;
+      min-height: 0;
+      &:last-child { padding-bottom: 0; }
+      &:not(:first-child)::after { top: -1.25rem; height: 1.25rem; }
+    }
+    .fce-tracker__label { padding-top: 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nu-journey .fce-tracker__step {
+    &, &::after, .fce-tracker__node { animation: none !important; transition: none; }
+  }
+}

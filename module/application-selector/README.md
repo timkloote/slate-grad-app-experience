@@ -2,9 +2,16 @@
 
 [Local preview](preview.html) uses the prototype’s sample records. Choose a count, then follow a card to simulate opening that program. The count buttons and simulated navigation are local only.
 
+## Choose the destination
+
+Edit [selector.html](selector.html) once and run `npm --prefix module run build`. The [route configuration](../build/portal-templates.js) produces two paste-ready HTML variants with the same shared stylesheet and script. Avoid editing generated files.
+
+- [Staging](../dist/staging/application-selector.html) targets `/portal/graduate_applicant_experience?id={{result.guid}}`. Confirm that the portal method accepts this parameter. Start links are informational until a separate start route is configured. The current card requires the Slate export.
+- [Production](../dist/production/application-selector.html) preserves the original application status links and Application Management start links. The URL fallback below applies to this variant.
+
 ## Slate Sandbox setup
 
-1. In a test copy of the portal, replace the original selector with the source of [selector.html](selector.html). Use the part classes `full-width application-selector`. Remove the old dropdown script and keep only one element with ID `apps`.
+1. In a test copy of the portal, replace the original selector with the [generated staging HTML](../dist/staging/application-selector.html). Use the part classes `full-width application-selector`. Remove the old dropdown script and keep only one element with ID `apps`.
 2. Load the [shared stylesheet](../dist/grad-admissions.css) and [deferred portal script](../dist/grad-admissions.js) as described in [the module README](../README.md). The script includes the applicant ID helper. The script counts rendered list items, marks the current card and handles scrolling.
 3. Verify the part can display with zero and one application. An existing filter for multiple applications will suppress those states. If a separate signed-in view handles accounts with no application, place the first-start prompt there once.
 4. Confirm the following exports and routes before enabling the part.
@@ -19,6 +26,12 @@
 | `/apply/` | Application Management destination for both start links. Confirm the correct destination and when a new application is allowed. Apply any eligibility rule in Slate. |
 
 Use Slate’s text escaping for all displayed values. Verify names containing ampersands and quotes, and confirm the optional fields resolve without missing merge-field errors. Keep eligibility, access checks and release rules in Slate. The selector only reflects what it receives.
+
+## Confirm the staging route
+
+Use two eligible applications belonging to one synthetic applicant. Follow the second card and verify the portal stays on the staging path. Check the selected application GUID, program, checklist and letter together. If the record stays unchanged, confirm the parameter name, portal method and query filters with the Slate owner. Changing a URL alone cannot set the portal’s application context. Scope the selected record to the signed-in person and eligible applications in Slate. Never use the URL as proof of permission.
+
+See [Technolutions custom parameters](https://knowledge.technolutions.net/docs/custom-parameters).
 
 ## Verify with test records
 

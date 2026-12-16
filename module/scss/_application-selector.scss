@@ -32,6 +32,7 @@
   }
   .apps-paging button:hover:enabled { color: white; background: #222; }
   .apps-paging button:disabled { opacity: .4; cursor: default; }
+  .apps-preview-note { font-size: .875rem; color: #555; }
   .apps-toolbar .apps-start { font-weight: 600; font-size: .9rem; color: #a31627; }
   #apps {
     --visible: 3;
