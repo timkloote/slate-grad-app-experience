@@ -1,3 +1,5 @@
+import { initApplicantIds } from './applicant-id.js';
+
 /**
  * Slate portal application — the single script loaded by Slate.
  * Sections: shared dependencies → navigation → application startup.
@@ -7,10 +9,6 @@
  */
 (() => {
   'use strict';
-
-  const applicantIdUrl = document.currentScript?.src
-    ? new URL('./applicant-id.js', document.currentScript.src).href
-    : document.baseURI ? new URL('js/applicant-id.js', document.baseURI).href : null;
 
   // 1. SHARED DEPENDENCIES
   const dependencyUrls = [
@@ -429,10 +427,7 @@
     initPortalColumns();
     initApplicationSelector();
     initNavigation();
-    if (applicantIdUrl) {
-      void import(applicantIdUrl).then(({ initApplicantIds }) => initApplicantIds(document))
-        .catch(error => console.error('[Slate Applicant ID]', error));
-    }
+    initApplicantIds(document);
     void initGlobalLibraries();
   }
 

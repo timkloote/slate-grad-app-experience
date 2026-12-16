@@ -12,14 +12,14 @@ const preview = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Application selector preview</title>
-<link rel="stylesheet" href="../css/grad-admissions.css">
+<link rel="stylesheet" href="../dist/grad-admissions.css">
 <style>
 body { margin: auto; max-width: 1200px; padding: 4vw; }
 nav { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:16px; background:#f4f4f2; margin:16px 0 32px; }
 nav a { color:#222; padding:8px 12px; background:white; }
 nav [aria-current] { background:#242424; color:white; }
 </style>
-<script defer src="../js/grad-admissions.js"></script>
+<script defer src="../dist/grad-admissions.js"></script>
 </head>
 <body>
 <h1>Application selector</h1>

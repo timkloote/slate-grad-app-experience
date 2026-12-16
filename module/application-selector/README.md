@@ -5,7 +5,7 @@
 ## Slate Sandbox setup
 
 1. In a test copy of the portal, replace the original selector with the source of [selector.html](selector.html). Use the part classes `full-width application-selector`. Remove the old dropdown script and keep only one element with ID `apps`.
-2. Load the [shared stylesheet](../css/grad-admissions.css) and [deferred portal script](../js/grad-admissions.js) as described in [the module README](../README.md). Keep `applicant-id.js` beside the script. The script counts rendered list items, marks the current card and handles scrolling.
+2. Load the [shared stylesheet](../dist/grad-admissions.css) and [deferred portal script](../dist/grad-admissions.js) as described in [the module README](../README.md). The script includes the applicant ID helper. The script counts rendered list items, marks the current card and handles scrolling.
 3. Verify the part can display with zero and one application. An existing filter for multiple applications will suppress those states. If a separate signed-in view handles accounts with no application, place the first-start prompt there once.
 4. Confirm the following exports and routes before enabling the part.
 

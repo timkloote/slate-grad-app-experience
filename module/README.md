@@ -13,25 +13,26 @@ to load its own CSS and JavaScript. Changes here stay local until you upload the
 - The build uses Sass and the copied Slate part ID mappings to support original
   and cloned selectors. Review those mappings when Slate parts are cloned again.
 
-Run from the project root with Node 20 or later. The build can reuse Sass from
-the adjacent checkout. For a standalone copy run `npm --prefix module install` first.
+Run from the project root with Node 20 or later. Run the first command once per checkout or after lockfile changes.
 
 ```sh
+npm --prefix module ci
 npm --prefix module run build
 npm --prefix module run check
 ```
 
-The build replaces `css/grad-admissions.css`. Make style changes in SCSS.
-The check verifies JavaScript syntax and compares the stylesheet with a fresh build.
+Edit SCSS and JS sources. The build regenerates both files in `module/dist/` and the local preview. The check compares those files with a fresh build.
 
 ## Review in Slate Sandbox
 
-1. Paste the contents of `css/grad-admissions.css` into the CSS area or link the uploaded stylesheet once.
-2. Upload both JavaScript files to the same directory. Load `grad-admissions.js` once with `defer`. Check existing template references to avoid duplicate loading.
-3. Verify the external Northeastern libraries, fonts and applicant ID helper load.
-   Use test records to check module visibility and behavior when switching applications.
+Upload or host the two files in `dist/` together. Add the following references once in the shared portal template, replacing the example paths with the hosted URLs. Remove older references to avoid duplicate initialization.
 
-Keep the build files, Sass, prototype scripts and simulator tools out of Slate.
+```html
+<link rel="stylesheet" href="/path/to/grad-admissions.css" />
+<script defer="defer" src="/path/to/grad-admissions.js"></script>
+```
+
+Use the same references across modules. The script includes the applicant ID helper. The existing Northeastern CDN libraries, Adobe Fonts and Northeastern font assets still require network access. Paste each module’s Liquid markup into its corresponding Slate part separately.
 
 ## Application selector
 

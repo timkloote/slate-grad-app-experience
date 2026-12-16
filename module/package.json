@@ -3,10 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build/styles.js && node build/selector-preview.js",
-    "check": "node --check js/grad-admissions.js && node --check js/applicant-id.js && node build/styles.js --check && node build/selector-preview.js --check"
+    "build": "node build/styles.js && node build/scripts.js && node build/selector-preview.js",
+    "check": "node --check js/grad-admissions.js && node --check js/applicant-id.js && node build/styles.js --check && node build/scripts.js --check && node build/selector-preview.js --check"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "sass": "1.104.0"
   }
 }
