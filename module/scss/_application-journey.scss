@@ -66,3 +66,11 @@
     &, &::after, .fce-tracker__node { animation: none !important; transition: none; }
   }
 }
+.nu-journey .journey-sample {
+  margin: 0 0 1rem;
+  padding: .75rem;
+  background: #fff3d6;
+  color: #573b00;
+  font: 600 .875rem/1.45 system-ui, sans-serif;
+  &[hidden] { display: none; }
+}

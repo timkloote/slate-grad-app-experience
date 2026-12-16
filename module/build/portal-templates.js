@@ -1,6 +1,20 @@
 // Keep Slate Liquid intact. Only rewrite the explicitly declared application routes.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
+import { journeys } from '../js/application-journey.js';
+
+// Provide real markup for the staging preview even before Slate has exports or JS.
+function stagingJourney(source) {
+  const example = journeys.standard.map((label, i) => {
+    const state = i < 2 ? 'complete' : i === 2 ? 'current' : 'upcoming';
+    return `<li class="fce-tracker__step is-${state}"${i === 2 ? ' aria-current="step"' : ''}><span class="fce-tracker__node" aria-hidden="true"></span><span class="fce-tracker__label">${label}</span></li>`;
+  }).join('\n        ');
+  return source.replace('hidden="hidden"', 'data-preview="true"')
+    .replace('<div class="journey-heading">', '<p class="journey-sample">Staging example only. Review is sample progress. Check the journey exports and shared script.</p>\n      <div class="journey-heading">')
+    .replace('class="journey-count"></span>', 'class="journey-count">Step 3 of 6</span>')
+    .replace('</ol>', '\n        ' + example + '\n      </ol>');
+}
+
 const environments = {
   staging: {
     status: '/portal/graduate_applicant_experience?id={{result.guid}}',
@@ -35,7 +49,8 @@ function render(source, routes) {
 for (const [name, path] of Object.entries(templates)) {
   const source = await readFile(new URL('../' + path, import.meta.url), 'utf8');
   for (const [environment, routes] of Object.entries(environments)) {
-    const html = render(source, routes);
+    const html = environment === 'staging' && name === 'application-journey'
+      ? stagingJourney(source) : render(source, routes);
     if (name === 'application-selector' && !html.includes('href="' + routes.status + '"')) {
       throw new Error('Missing selector link for ' + environment);
     }

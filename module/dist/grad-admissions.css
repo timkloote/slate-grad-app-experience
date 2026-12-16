@@ -3170,6 +3170,17 @@ footer ul {
     transition: none;
   }
 }
+.nu-journey .journey-sample {
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  background: #fff3d6;
+  color: #573b00;
+  font: 600 0.875rem/1.45 system-ui, sans-serif;
+}
+.nu-journey .journey-sample[hidden] {
+  display: none;
+}
+
 /* ==========================================================================
    Slate content modules
 

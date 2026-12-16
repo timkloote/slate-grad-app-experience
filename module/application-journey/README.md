@@ -1,6 +1,6 @@
 # Application journey
 
-[Preview](preview.html) the selected application’s milestones. Use [staging HTML](../dist/staging/application-journey.html) or [production HTML](../dist/production/application-journey.html) with the [shared CSS and JS](../README.md). Both templates are identical because the tracker has no links.
+[Preview](preview.html) the selected application’s milestones. Use [staging HTML](../dist/staging/application-journey.html) or [production HTML](../dist/production/application-journey.html) with the [shared CSS and JS](../README.md). Staging includes a labeled Review example until valid exports are available. Production hides the journey without valid data. Set journey_path to none to explicitly hide it in either environment.
 
 ## Slate part classes
 
@@ -23,6 +23,6 @@ Map `journey_path` to a value below and `journey_step` to a number starting at 1
 
 Use standard for traditional applications including international and NU Online standard review. Use online only for performance-based Fast App. Keep certificate completion at step 5 unless the optional continuation applies. Do not infer release from an internal decision or advance registration from payment alone.
 
-Hide the Slate part when no application is selected or when an exception has no approved mapping. The script hides the tracker for an unknown path or invalid step. Confirm withdrawal, waitlist, deferral and expiration behavior before assigning those states. Verify switching programs changes both exports together and leaves credential evaluation independent.
+Hide the Slate part when no application is selected or when an exception has no approved mapping. In production an unknown path or invalid step hides the tracker. Confirm withdrawal, waitlist, deferral and expiration behavior before assigning those states. Verify switching programs changes both exports together and leaves credential evaluation independent.
 
 Edit journey.html, ../js/application-journey.js and ../scss/_application-journey.scss. Rebuild with the module workspace commands.

@@ -1,12 +1,20 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head><title></title></head>
   <body>
-    <section class="nu-journey" aria-label="Application journey" data-path="{{journey_path}}" data-step="{{journey_step}}" hidden="hidden">
+    <section class="nu-journey" aria-label="Application journey" data-path="{{journey_path}}" data-step="{{journey_step}}" data-preview="true">
+      <p class="journey-sample">Staging example only. Review is sample progress. Check the journey exports and shared script.</p>
       <div class="journey-heading">
         <h2>Your application journey</h2>
-        <span class="journey-count"></span>
+        <span class="journey-count">Step 3 of 6</span>
       </div>
-      <ol class="fce-tracker__steps" aria-label="Application milestones"></ol>
+      <ol class="fce-tracker__steps" aria-label="Application milestones">
+        <li class="fce-tracker__step is-complete"><span class="fce-tracker__node" aria-hidden="true"></span><span class="fce-tracker__label">Started</span></li>
+        <li class="fce-tracker__step is-complete"><span class="fce-tracker__node" aria-hidden="true"></span><span class="fce-tracker__label">Submitted</span></li>
+        <li class="fce-tracker__step is-current" aria-current="step"><span class="fce-tracker__node" aria-hidden="true"></span><span class="fce-tracker__label">Review</span></li>
+        <li class="fce-tracker__step is-upcoming"><span class="fce-tracker__node" aria-hidden="true"></span><span class="fce-tracker__label">Decision</span></li>
+        <li class="fce-tracker__step is-upcoming"><span class="fce-tracker__node" aria-hidden="true"></span><span class="fce-tracker__label">Enroll</span></li>
+        <li class="fce-tracker__step is-upcoming"><span class="fce-tracker__node" aria-hidden="true"></span><span class="fce-tracker__label">Registered</span></li>
+      </ol>
     </section>
   </body>
 </html>
