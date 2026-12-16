@@ -11,6 +11,7 @@ const applicantModules = {
   'application-details': ['Application details', 'Shows campus, term, modality, attendance, and application ID.', '.top > .details'],
   'application-journey': ['Application journey', 'Shows the active application’s progress through its milestones.', '.top > div:has(> .tracktitle)'],
   'application-navigation': ['Application navigation', 'Lists portal destinations available in this applicant state.', 'main .nav'],
+  destination: ['Application destinations', 'Shows the content and actions for the selected application and navigation item.'],
   support: ['Admissions support', 'Directs applicants to admissions contacts and the Grad Support Center.', '.support'],
   'conditional-admission': ['Conditional admission offer', 'Summarizes the conditional offer and points applicants to their letter.'],
   'admission-offer': ['Admission offer', 'Presents the admission offer and the next steps for responding.'],

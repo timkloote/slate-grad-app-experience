@@ -63,7 +63,7 @@ const moduleEvaluations = {
   'application-journey': {
     scope: 'signed-in',
     show: 'Show for a selected application and choose milestones appropriate to its path.',
-    data: 'Map application, materials, review, released decision, enrollment, and registration states to timeline steps. Existing files show example stages.',
+    data: 'Map application, materials, review, released decision, enrollment, and registration states to timeline steps. Online Fast App progresses through courses, requirements and degree admission. Certificate Fast App moves from enrollment to completion and optional Stack Track.',
     sources: [{ name: "Application progress tracker, stage 1", path: 'main-view/00-01-application-progress-submit-your-materials.html' }, { name: "Application progress tracker, stage 2", path: 'main-view/00-02-application-progress-application-under-review.html' }, { name: "Application progress tracker, stage 3", path: 'main-view/00-03-application-progress-decision-available.html' }],
     question: 'Which query flags drive each milestone, and where should denied, withdrawn, deferred, or redirected paths end? Which Sandbox records can we impersonate to verify each expected step, hidden state, and application switch?',
   },
@@ -73,6 +73,12 @@ const moduleEvaluations = {
     data: 'Current page, selected application, and allowed destinations for materials, funding, enrollment, and international requirements.',
     sources: [{ name: "Header", path: 'main-view/04-header.html' }, { name: "Header", path: 'options/02-header.html' }],
     question: 'Which destinations stay in the signed-in view, and which use an existing Slate route? What are the visibility rules per destination?',
+  },
+  destination: {
+    scope: 'signed-in',
+    show: 'Show one destination at a time for the selected application. Gate international documents separately from credential evaluation. Reserve admitted resources for eligible offers.',
+    data: 'Program, application ID, upload permissions, costs, award revisions, reply, deposit, registration, support and request routes. Fast App needs course, transcript and academic records.',
+    question: 'Which destinations reuse a Slate form? Who supplies grades, certificate completion, Stack Track eligibility and the return link from external systems?',
   },
   support: {
     scope: 'shared',

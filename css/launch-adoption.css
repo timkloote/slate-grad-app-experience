@@ -1,0 +1,42 @@
+.launch summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-weight: bold;
+}
+.launch summary:focus-visible {
+  outline: 2px solid #a31627;
+  outline-offset: 3px;
+}
+.launch summary:hover { text-decoration: underline; }
+.launch details p { margin: 0 0 14px; }
+.launch-steps details { border-top: 1px solid #d0d0cd; }
+.launch-steps blockquote {
+  margin: 0 0 16px;
+  padding: 16px;
+  background: white;
+  border-left: 3px solid #555;
+}
+.help-example {
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid #d0d0cd;
+  background: white;
+}
+.help-example h3 { margin: 8px 0 4px; }
+.help-example details { margin-top: 14px; background: #f3f5f7; padding: 0 14px; }
+.help-example summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #233e56;
+}
+.help-example summary::-webkit-details-marker { display: none; }
+.help-example summary span {
+  flex: 0 0 22px;
+  border: 1px solid;
+  border-radius: 50%;
+  text-align: center;
+  font: bold 16px/20px Georgia, serif;
+}
+.help-example summary::after { content: '+'; margin-left: auto; }
+.help-example details[open] summary::after { content: '−'; }
+.help-example details p { padding-bottom: 14px; }

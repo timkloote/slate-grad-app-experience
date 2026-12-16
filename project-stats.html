@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project stats | Northeastern Graduate Applicant Experience</title>
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="css/module-evaluation.css">
+    <link rel="stylesheet" href="css/module-review.css">
+    <link rel="stylesheet" href="css/project-plan.css">
+    <link rel="stylesheet" href="css/project-stats.css">
+    <script defer src="js/journey-data.js"></script>
+    <script defer src="js/module-catalog.js"></script>
+    <script defer src="js/slate-module-gaps.js"></script>
+    <script defer src="js/project-stats.js"></script>
+    <script defer src="js/module-review.js"></script>
+  </head>
+  <body class="evaluation">
+    <header class="bar">
+      <div class="wrap">
+        <strong>Northeastern Graduate Applicant Experience</strong>
+      </div>
+    </header>
+    <main class="wrap plan stats">
+      <p class="eyebrow">GRADUATE APPLICANT PORTAL · DECEMBER 15, 2026</p>
+      <h1>Project stats</h1>
+      <p class="plan-intro">Explore the applicant journeys, existing Slate workflows and testing effort involved in the graduate portal redesign.</p>
+      <dl class="numbers">
+        <div><dt>Applicant personas</dt><dd id="people"></dd></div>
+        <div><dt>Wireframe scenarios</dt><dd id="scenarios"></dd></div>
+        <div><dt>Portal modules</dt><dd id="modules"></dd></div>
+      </dl>
+      <section>
+        <h2>Where the scenarios come from</h2>
+        <p>Kris Knight’s wireframes cover three pathways. Standard admission spans three personas. NU Online also offers a performance-based Fast App, and certificate students use a direct-enrollment Fast App.</p>
+        <div id="distribution"></div>
+        <p>Each scenario shows one example. A single applicant may have several applications at different stages. <a href="journeys.html">Explore the journeys →</a></p>
+      </section>
+      <section>
+        <h2>What still needs review in Slate</h2>
+        <p id="audit"></p>
+        <div class="audit-bar" aria-hidden="true"><div id="audit-gap"></div></div>
+        <p>The audit counts forms, messages, variants and supporting code. Several parts may support one workflow. For example, the team needs to confirm whether the existing materials uploader can serve the selected application before estimating new development.</p>
+        <a href="module-evaluation.html#slate-module-gaps">Review the original Sandbox audit →</a>
+      </section>
+      <section>
+        <h2>How much testing could this involve?</h2>
+        <p id="pairs"></p>
+        <p>Some modules share the same rules across scenarios. Others need several checks. For a decision letter, verify it stays hidden before release, opens for the correct program and disappears when the applicant switches to a pending application.</p>
+        <div class="estimate">
+          <h3>Illustrative manual testing effort</h3>
+          <p>Adjust the assumptions for one pass. The team has yet to measure these values.</p>
+          <div class="assumptions">
+            <label>Scenarios in scope<select id="scope"></select></label>
+            <label>Checks per scenario<select id="checks"></select></label>
+            <label>Minutes per check<select id="minutes"></select></label>
+          </div>
+          <output id="effort" aria-live="polite"></output>
+          <p>One person-week equals 40 hours. This excludes test data setup, development, accessibility and browser testing, fixes, retesting, training and rollout. Shared tests and automation may reduce manual work.</p>
+        </div>
+        <a href="sandbox-personas.html">See the proposed Sandbox checks →</a>
+      </section>
+    </main>
+  </body>
+</html>

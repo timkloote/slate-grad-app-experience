@@ -21,7 +21,7 @@
   if (previewApplication !== null && applicationIndices.includes(Number(previewApplication))) {
     active = Number(previewApplication);
   }
-  let offset = prev && previewApplication === null ? otherApplications().indexOf(Number(tabs.querySelector('[aria-selected="false"]').dataset.app)) : 0;
+  let offset = prev && !params.has('scenario') && previewApplication === null ? otherApplications().indexOf(Number(tabs.querySelector('[aria-selected="false"]').dataset.app)) : 0;
   const maxOffset = apps.length - 1 - visibleAlternatives;
 
   function otherApplications() {
@@ -53,7 +53,7 @@
 
   function tracker(labels, step, compact = false) {
     const width = compact ? 260 : 620;
-    const left = compact ? 23 : 35;
+    const left = compact ? 23 : 42;
     const y = 18;
     const gap = (width - 2 * left) / (labels.length - 1);
     const markers = labels.map((label, index) => {
@@ -181,22 +181,63 @@
     }).join('');
   }
 
+  let destination = params.get('module-preview') === 'destination' ? params.get('destination') : 'Overview';
+
+  function destinationContent(app, evaluation) {
+    const statuses = pattern => app.statuses.filter(([key]) => pattern.test(key))
+      .map(([key, value]) => `<div class="linkline"><strong>${key}</strong><span>${value}</span></div>`).join('');
+    const materials = statuses(/transcript|résumé|recommendation|document|credential|material/i);
+    const financial = statuses(/deposit|fee|award|payment|funding/i);
+    const enrollment = statuses(/enroll|registration|deposit|course|grade|credit|degree|certificate|pathway/i);
+    const contents = {
+      'My application': `<h3>${app.status}</h3><p>${app.detail}</p>${statuses(/./)}`,
+      'Upload Materials': `<p>Review outstanding items before sending documents. Official records may need to come directly from your institution.</p>
+        ${materials || '<p>No materials listed for this application.</p>'}
+        ${materials ? '<div><button class="cta" disabled>Choose document · Preview only</button></div>' : ''}`,
+      'Costs & funding': `<h3>Tuition and fees</h3><p>Review the cost of attendance for ${app.program} and any applicable deposits.</p>
+        ${financial || '<p>No payment or award listed in this example.</p>'}
+        <h3>Financial support</h3><p>Check your latest award letter for funding amounts, eligibility and renewal terms.</p>`,
+      'My enrollment': `<p>${app.detail}</p>${enrollment || '<p>No enrollment steps listed yet.</p>'}
+        ${app.admit || app.pathway?.includes('Fast App') ? checklist(app) : ''}`,
+      'Community & resources': community(app),
+      'Admitted student resources': `<h3>Prepare for your first term</h3><p>Review your offer conditions, verify final documents and check registration access for ${app.campus}.</p>${checklist(app)}`,
+      'International requirements': `<h3>Academic credentials</h3>${materials || '<p>Review your program’s document requirements.</p>'}
+        ${evaluation ? '<p>Foreign Credential Evaluation · Review progress on the overview.</p>' : ''}
+        <h3>Immigration and financial documentation</h3>
+        <p>${app.campus === 'Toronto' ? 'Check whether a Provincial Attestation Letter (PAL) is required for your Canadian study permit.' : 'If you need an I-20, review visa requirements and prepare supporting financial documents.'}</p>`,
+      'Submit a Request': `<label>Topic<select><option>Application status</option><option>Documents</option><option>Enrollment</option><option>Other</option></select></label>
+        <label>Question<textarea rows="4" placeholder="Sample text only. Do not enter personal information."></textarea></label>
+        <div><button class="cta" disabled>Send request · Preview only</button></div>`,
+    };
+    return `<section class="destination" data-review-module="destination">
+      <h2 tabindex="-1">${destination}</h2><p class="small">${app.program} · ${app.campus} · ID ${app.id}</p>
+      ${contents[destination]}<p class="small">Prototype only. No information is saved or submitted.</p></section>`;
+  }
+
   function render() {
     const app = apps[active];
     const milestones = ['Started', 'Submitted', 'Review', 'Decision'];
-    const navigation = ['My application'];
-    const showEvaluation = showAllModules || app.international;
+    const fast = app.pathway?.includes('Fast App');
+    const navigation = ['Overview', 'My application'];
+    const international = showAllModules || app.international;
+    const showEvaluation = showAllModules || (international && app.evaluationEligible !== false);
     const showOfferWorkflows = showAllModules || app.admit;
-    const showApplicationTasks = showAllModules || !app.decision;
+    const showApplicationTasks = showAllModules || (!app.decision && !app.redirect && app.stage < 4);
     if (showAllModules || !app.redirect) {
-      milestones.push('Enroll', 'Registered');
+      if (fast) {
+        milestones.splice(2, 2, 'Courses', 'Coursework', ...(app.pathway === 'Online Fast App'
+          ? ['Requirements met', 'Admission'] : ['Complete', 'Stack Track']));
+      } else {
+        milestones.push('Enroll', 'Registered');
+      }
       navigation.push('Upload Materials', 'Costs & funding', 'My enrollment');
     }
-    if (showEvaluation) navigation.push('International requirements');
+    if (international) navigation.push('International requirements');
     navigation.push('Community & resources');
     if (showAllModules || app.admit) navigation.push('Admitted student resources');
     navigation.push('Submit a Request');
 
+    if (!navigation.includes(destination)) destination = 'Overview';
     if (prev) {
       prev.disabled = offset === 0;
       next.disabled = offset >= maxOffset;
@@ -207,7 +248,7 @@
     panel.innerHTML = `<div class="columns top">
       <div class="details">
         <div class="eyebrow">APPLICATION DETAILS</div>
-        ${app.campus}<br>Spring 2027<br>On campus · Full-time<br><span class="small">ID: ${app.id}</span>
+        ${app.campus}<br>Spring 2027<br>${app.campus === 'Online' ? 'Online · ' + app.pathway : 'On campus · Full-time'}<br><span class="small">ID: ${app.id}</span>
       </div>
       <div>
         <h2 class="tracktitle">Your application journey</h2>
@@ -218,8 +259,7 @@
     <div class="columns">
       <aside>
         <nav class="nav" aria-label="Application navigation">
-          <span class="selected">Overview</span>
-          ${navigation.map(label => `<span>${label}</span>`).join('')}
+          ${navigation.map(label => `<button type="button" data-destination="${label}" ${destination === label ? 'class="selected" aria-current="page"' : ''}>${label}</button>`).join('')}
         </nav>
         ${workflowPlacements('manage')}
         <hr class="rule">
@@ -233,6 +273,7 @@
         </section>
       </aside>
       <div>
+        ${destination !== 'Overview' ? destinationContent(app, showEvaluation) : `
         ${showAllModules ? `<div aria-labelledby="decision-examples-heading">
           <h2 class="tracktitle" id="decision-examples-heading">Decision and offer examples</h2>
           ${decisionExamples}
@@ -248,7 +289,7 @@
             <h3>Foreign Credential Evaluation</h3>
             <p class="small">Evaluation status</p>
             ${tracker(['Step 1', 'Step 2', 'Step 3', 'Step 4', 'End'], 1, true)}
-            <p class="small"><u>View international requirements</u></p>
+            <p class="small"><button class="requirements-link" data-destination="International requirements">View international requirements</button></p>
           </section>` : ''}
         </div>
         ${workflowPlacements(
@@ -261,9 +302,14 @@
           (showAllModules || app.campus === 'Toronto') && 'canadaRequirements',
           showOfferWorkflows && 'enrollment',
         )}
-        ${showAllModules || !app.redirect ? community(app) : ''}
+        ${showAllModules || !app.redirect ? community(app) : ''}`}
       </div>
     </div>`;
+    panel.querySelectorAll('.decision').forEach((section, index) => {
+      if (!section.dataset.reviewModule) section.dataset.reviewModule =
+        app.redirect && index > 0 ? 'alternate-program' : app.status.toLowerCase().includes('conditional') ?
+          'conditional-admission' : app.admit ? 'admission-offer' : 'admission-decision';
+    });
     document.dispatchEvent(new Event('applicant:render'));
   }
 
@@ -272,6 +318,7 @@
     if (!tab) return;
 
     const previouslyVisible = visibleApplications();
+    destination = 'Overview';
     active = Number(tab.dataset.app);
     if (prev) {
       const firstAlternative = previouslyVisible.find(index => index !== active);
@@ -282,6 +329,13 @@
   });
 
   panel.addEventListener('click', event => {
+    const nav = event.target.closest('[data-destination]');
+    if (nav) {
+      destination = nav.dataset.destination;
+      render();
+      panel.querySelector('.nav .selected').focus();
+      return;
+    }
     const button = event.target.closest('[data-task]');
     if (!button) return;
 

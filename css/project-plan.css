@@ -1,0 +1,31 @@
+.plan {
+  max-width: 930px;
+  line-height: 1.6;
+}
+.plan .eyebrow { color: #a31627; }
+.plan h1 { margin: 6px 0 10px; line-height: 1.15; }
+.plan-intro { max-width: 62ch; font-size: 19px; }
+.plan-next {
+  margin-top: 26px;
+  border-left: 4px solid #a31627;
+  padding: clamp(16px, 3vw, 26px);
+  background: white;
+}
+.plan-next h2 { font-size: 21px; line-height: 1.3; }
+.plan-next p { margin: 10px 0 14px; }
+.plan a { font-weight: bold; }
+.plan .review-document-sections { margin-top: 28px; }
+.plan article > a { display: inline-block; }
+.paths { margin-bottom: 0; }
+.paths div {
+  display: grid;
+  grid-template-columns: minmax(155px, 25%) 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid #ddd;
+}
+.paths dt { font-weight: bold; }
+.paths dd { margin: 0; }
+@media (max-width: 640px) {
+  .paths div { grid-template-columns: 1fr; gap: 4px; }
+}

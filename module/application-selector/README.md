@@ -1,0 +1,31 @@
+# Application selector — Main View 55
+
+[Local preview](preview.html) uses the prototype’s sample records. Choose a count, then follow a card to simulate opening that program. The count buttons and simulated navigation are local only.
+
+## Slate Sandbox setup
+
+1. In a test copy of the portal, replace the original selector with the source of [selector.html](selector.html). Use the part classes `full-width application-selector`. Remove the old dropdown script and keep only one element with ID `apps`.
+2. Load the [shared stylesheet](../css/grad-admissions.css) and [deferred portal script](../js/grad-admissions.js) as described in [the module README](../README.md). Keep `applicant-id.js` beside the script. The script counts rendered list items, marks the current card and handles scrolling.
+3. Verify the part can display with zero and one application. An existing filter for multiple applications will suppress those states. If a separate signed-in view handles accounts with no application, place the first-start prompt there once.
+4. Confirm the following exports and routes before enabling the part.
+
+| Source | Expected value |
+| --- | --- |
+| `apps` | All applications eligible for this person, including the current one, once each in the intended order. Check that Slate does not truncate the query. |
+| `result.guid`, `result.college`, `result.program`, `result.status_label` | Fields from the supplied loop. Use an applicant-safe status that respects decision release. The link retains `/apply/?id={{result.guid}}&r=status`. Verify routing for drafts before including them. |
+| `result.campus`, `result.term`, `result.concentration` | Fields from the prior selector. Return display text. Include concentration only where relevant. Supply the desired Global Pathway display name per row in program. |
+| `result.status_detail` | Proposed optional second line. Supply an empty text export or remove the conditional block if unavailable. |
+| `current_application_guid` | Proposed page-level export for the selected record. Map to the actual field or set `data-current=""` to use the URL’s `id` when present. Without either, only a single eligible record is assumed current. A mismatched GUID leaves the selection unmarked. |
+| `/apply/` | Application Management destination for both start links. Confirm the correct destination and when a new application is allowed. Apply any eligibility rule in Slate. |
+
+Use Slate’s text escaping for all displayed values. Verify names containing ampersands and quotes, and confirm the optional fields resolve without missing merge-field errors. Keep eligibility, access checks and release rules in Slate. The selector only reflects what it receives.
+
+## Verify with test records
+
+- **Zero** — show the first-start prompt without an empty card or paging controls.
+- **One** — show a full-width summary with the singular heading.
+- **Two or three** — show the available cards together on desktop. Follow each link and verify the destination checklist and decision belong to that program.
+- **Four or more** — open a program near the end. Confirm the selected card starts in view. Page backward and forward or scroll horizontally. The last group overlaps when necessary to keep the row full. Scrolling moves the viewport only. Following a link changes applications.
+- **Narrow screens** — verify two cards at tablet width and one on phones. Test touch scrolling and tab through the links. Verify long names wrap and the current card is announced.
+
+The preview substitutes sample values locally. Slate must validate the Liquid, query exports and routing.

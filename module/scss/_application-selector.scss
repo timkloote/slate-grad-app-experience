@@ -1,0 +1,151 @@
+// Slate Main View 55. The application links also work without the paging script.
+.part.application-selector:has(.nu-selector) { padding: 0; border: 0; }
+.nu-selector {
+  container-type: inline-size;
+  min-width: 0;
+  color: #222;
+  font: 1rem/1.4 'ff-real-headline-pro-2', Arial, sans-serif;
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  .apps-toolbar, .apps-paging {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  .apps-toolbar { margin-bottom: .75rem; gap: .75rem 1rem; }
+  #apps-heading, .application-college {
+    font: 700 .78rem/1.35 'ff-real-headline-pro', Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin: 0 auto 0 0;
+  }
+  .apps-paging { font-size: .875rem; }
+  .apps-paging button {
+    min-width: 40px;
+    min-height: 40px;
+    font: 1.25rem/1 Arial, sans-serif;
+    cursor: pointer;
+    background: white;
+    color: #222;
+    border: 1px solid #aaa;
+  }
+  .apps-paging button:hover:enabled { color: white; background: #222; }
+  .apps-paging button:disabled { opacity: .4; cursor: default; }
+  .apps-toolbar .apps-start { font-weight: 600; font-size: .9rem; color: #a31627; }
+  #apps {
+    --visible: 3;
+    --gap: .625rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    @container (max-width: 48rem) {
+      --visible: 2;
+      grid-auto-columns: calc((100% - var(--gap)) / 2);
+    }
+    @container (max-width: 32rem) {
+      --visible: 1;
+      grid-auto-columns: 100%;
+    }
+    &:has(> :only-child) { grid-auto-columns: 100%; }
+    .application-card {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      scroll-snap-align: start;
+    }
+    .apps-link {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      padding: 1rem;
+      height: 100%;
+      background: #f7f7f6;
+      border-top: 4px solid #ccc;
+      text-decoration: none;
+      color: #222;
+      overflow-wrap: anywhere;
+      &:hover { background: #efefed; border-color: #777; }
+      &:focus-visible { outline: 3px solid #004b89; outline-offset: -4px; }
+      &[aria-current] {
+        background: #ebeae7;
+        border-color: var(--red);
+        .apps-action { color: #333; }
+      }
+    }
+    .application-college { color: #555; }
+    h3 { margin: 0; font: 600 1.25rem/1.2 'ff-real-headline-pro', Arial, sans-serif; }
+    .apps-concentration:empty { display: none; }
+    .apps-concentration, .apps-meta, .application-status { font-size: .9rem; }
+    .apps-meta { color: #555; }
+    .apps-meta:not(:has(span:not(:empty))) { display: none; }
+    .apps-meta span:not(:empty) + span:not(:empty)::before { content: ' · '; }
+    .application-status strong { display: block; }
+    .apps-action {
+      display: flex;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: .5rem;
+      color: #a31627;
+      font-weight: 600;
+      font-size: .875rem;
+    }
+  }
+  &:has(.application-card) .apps-empty,
+  &:not(:has(.application-card)) :is(.apps-start, #apps) { display: none; }
+  .apps-empty {
+    padding: clamp(1rem,4vw,2rem);
+    background: #f4f4f2;
+    h3 { margin: 0; }
+    p { margin: .5rem 0 1rem; }
+    a:not(.button) { display: inline-block; padding: .75rem 1rem; background: #ac1025; color: white; font-weight: bold; }
+  }
+}
+
+.nu-selector {
+  #apps.can-drag {
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+    &, .apps-link { cursor: grab; user-select: none; }
+    &.dragging, &.dragging .apps-link { cursor: grabbing; }
+  }
+  input.apps-rail {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 40px;
+    padding: 0;
+    margin: 2px 0 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    --handle: #555;
+    &[hidden] { display: none; }
+    &:hover, &:focus-visible, &:active { --handle: #ac1025; }
+    &:focus-visible { outline: 2px solid #004b89; outline-offset: 1px; }
+    @each $track, $handle in ('-webkit-slider-runnable-track', '-webkit-slider-thumb'), ('-moz-range-track', '-moz-range-thumb') {
+      &::#{$track} {
+        height: 8px;
+        border-radius: 8px;
+        background: #dddcd9;
+      }
+      &::#{$handle} {
+        appearance: none;
+        width: var(--thumb);
+        height: 12px;
+        @if $handle == "-webkit-slider-thumb" { margin-top: -2px; }
+        background: var(--handle);
+        border: 0;
+        border-radius: 8px;
+        cursor: grab;
+      }
+      &:active::#{$handle} { cursor: grabbing; }
+    }
+  }
+}

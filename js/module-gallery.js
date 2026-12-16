@@ -29,7 +29,24 @@
       ['Toronto · Information Systems', 'application-overflow', 1],
       ['Boston · MBA offer', 'admission-offer'],
     ],
+    'account-access': [
+      ['Standard application', 'index'],
+      ['Online pathway choice', 'index', undefined, undefined, 42],
+      ['Certificate Fast App', 'index', undefined, undefined, 70],
+    ],
+    destination: [
+      ['My application', 'application-in-progress'],
+      ['Upload Materials', 'application-in-progress'],
+      ['Costs & funding', 'application-in-progress', 0, undefined, 13],
+      ['My enrollment', 'application-in-progress', 0, undefined, 45],
+      ['International requirements', 'multiple-applications', 0, undefined, 24],
+      ['Community & resources', 'application-in-progress'],
+      ['Admitted student resources', 'admission-offer'],
+      ['Submit a Request', 'application-in-progress'],
+    ],
     'application-journey': [
+      ['Online Fast App · Requirements met', 'application-in-progress', 0, undefined, 47],
+      ['Certificate · Stack Track', 'application-in-progress', 0, undefined, 77],
       ['Started', 'application-overflow', 3],
       ['Submitted', 'application-in-progress'],
       ['Under review', 'application-overflow', 1],
@@ -40,6 +57,7 @@
       ['No application · Hidden module', 'no-applications'],
     ],
     'application-navigation': [
+      ['International · No evaluation', 'multiple-applications', 1, undefined, 24],
       ['No applications', 'no-applications'],
       ['Application in progress', 'application-in-progress'],
       ['Credential evaluation', 'application-overflow', 1],
@@ -56,10 +74,15 @@
       ['MBA conditional offer · Overflow example', 'application-overflow', 2],
     ],
     'admission-decision': [
+      ['Waitlisted', 'application-in-progress', 0, undefined, 11],
+      ['Not admitted', 'application-in-progress', 0, undefined, 12],
       ['Decision letter available', 'application-overflow', 4],
       ['Decision with alternate program', 'alternate-program'],
     ],
     checklist: [
+      ['Online · Pathway requirements outstanding', 'application-in-progress', 0, undefined, 49],
+      ['Certificate · Transcripts due', 'application-in-progress', 0, undefined, 74],
+      ['Enrollment deposit', 'application-in-progress', 0, undefined, 17],
       ['Before applying', 'no-applications'],
       ['Materials pending', 'application-in-progress'],
       ['Credential evaluation', 'application-overflow', 1],
@@ -120,8 +143,10 @@
   }
 
   function showState() {
-    const [label, source, application, milestone] = availableStates[Number(statePicker.value)];
+    const [label, source, application, milestone, scenario] = availableStates[Number(statePicker.value)];
     const params = new URLSearchParams({ 'module-preview': selected });
+    if (scenario !== undefined) params.set('scenario', scenario);
+    if (selected === 'destination') params.set('destination', label);
     if (application !== undefined) params.set('preview-application', application);
     if (milestone !== undefined) params.set('preview-milestone', milestone);
     preview.title = applicantModules[selected][0] + ' · ' + label;
@@ -133,7 +158,11 @@
   preview.addEventListener('load', () => {
     previewObserver?.disconnect();
     const sample = preview.contentDocument?.querySelector('.module-isolate');
-    if (!sample) return;
+    if (!sample) {
+      // Local file previews can have an opaque origin in the browser.
+      preview.style.height = '460px';
+      return;
+    }
     const resize = () => {
       preview.style.height = Math.ceil(sample.getBoundingClientRect().height) + 2 + 'px';
     };

@@ -1,7 +1,7 @@
 (() => {
   const views = {
     index: ['Public entry', 'Explore programs, sign in, or create an account.'],
-    'signed-in-all-modules': ['All signed-in modules'],
+    'signed-in-all-modules': ['All signed-in modules', 'Compare conditional modules and pathway examples.'],
     'no-applications': ['No applications', 'Start a first application after signing in.'],
     'application-in-progress': ['In progress', 'Resume an application and see what’s next.'],
     'multiple-applications': ['Multiple applications', 'Switch between applications on the overview.'],
@@ -54,15 +54,15 @@
     }
   }
 
-  // Gallery links are hidden by default. Use ?gallery=show to enable them for this tab.
+  // Use ?gallery=hide to hide gallery links in this tab and ?gallery=show to restore them.
   const gallerySettingKey = storagePrefix + 'gallery-navigation';
   const galleryOverride = params.get('gallery');
-  let showGallery = galleryOverride === 'show';
+  let showGallery = galleryOverride !== 'hide';
   try {
     if (galleryOverride === 'hide' || galleryOverride === 'show') {
       sessionStorage.setItem(gallerySettingKey, galleryOverride);
     } else {
-      showGallery = sessionStorage.getItem(gallerySettingKey) === 'show';
+      showGallery = sessionStorage.getItem(gallerySettingKey) !== 'hide';
     }
   } catch {
     // The URL override still applies when storage is unavailable.
@@ -86,13 +86,29 @@
   tools.setAttribute('aria-labelledby', 'review-heading');
   tools.innerHTML = `
     <nav class="review-resources" aria-label="Review resources">
+      <a href="project-plan.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 11h8M8 15h8"/></svg>
+        Project plan
+      </a>
+      <a href="project-stats.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 17v-5m5 5V5m5 12V9"/></svg>
+        Project stats
+      </a>
+      <a href="launch-adoption.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3m0 1c6-4 10 4 16 0v11c-6 4-10-4-16 0"/></svg>
+        Launch &amp; adoption
+      </a>
+      <a href="journeys.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M10 4v16"/></svg>
+        Personas &amp; journeys
+      </a>
       <a href="team-questions.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM10 8a2 2 0 1 1 3 1.7c-.6.4-1 .7-1 1.3m0 2h.01"/></svg>
         Team questions
       </a>
       <a href="sandbox-personas.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg>
-        Sandbox personas
+        Sandbox test cases
       </a>
       <a href="module-evaluation.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 2 2 4-4m-6 9 2 2 4-4m3-4h9m-9 7h9m-9 6h9"/></svg>
@@ -165,7 +181,6 @@
   }
 
   for (const [id, [label, description]] of Object.entries(views)) {
-    if (id === 'signed-in-all-modules') continue;
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = id + '.html';

@@ -563,3 +563,34 @@ h3 {
 .checklist .checklist-status-label {
   margin-top: 15px;
 }
+
+.scenario-strip {
+  background: #f3f2ee;
+  border-bottom: 1px solid #c6c5bf;
+  font-size: 13px;
+}
+.scenario-strip .wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding-block: 12px;
+}
+.scenario-strip select {
+  max-width: 100%;
+  padding: 6px;
+  font: inherit;
+}
+.nav button {
+  background: none;
+  border: 0;
+  text-align: left;
+  padding: 0;
+}
+.nav button:hover { text-decoration: underline; }
+.destination { display: grid; gap: 16px; min-width: 0; }
+.destination label { display: grid; gap: 6px; }
+.destination :is(select, textarea) { width: 100%; padding: 10px; font: inherit; }
+.destination .task { overflow-wrap: anywhere; }
+.requirements-link { padding: 0; border: none; background: transparent; text-decoration: underline; }
+.destination button:disabled { cursor: default; background: #666; }

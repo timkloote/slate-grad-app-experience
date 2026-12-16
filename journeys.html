@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Personas and journeys | Northeastern Graduate Applicant Experience</title>
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="css/module-evaluation.css">
+    <link rel="stylesheet" href="css/module-review.css">
+    <link rel="stylesheet" href="css/journeys.css">
+    <script defer src="js/journey-data.js"></script>
+    <script defer src="js/journeys.js"></script>
+    <script defer src="js/matrix.js"></script>
+    <script defer src="js/module-review.js"></script>
+  </head>
+  <body class="evaluation">
+    <header class="bar">
+      <div class="wrap">
+        <strong>Northeastern Graduate Applicant Experience</strong>
+      </div>
+    </header>
+    <main class="wrap journeys">
+      <h1>Personas &amp; journeys</h1>
+      <section id="matrix" aria-label="Applicant journeys">
+        <div class="matrix-switch" role="group" aria-label="Scenario view">
+          <button type="button" aria-controls="flow" aria-pressed="true">Journey flow</button>
+          <button type="button" aria-controls="details-list" aria-pressed="false">Detailed list</button>
+        </div>
+        <div id="flow">
+          <p class="evaluation-intro">Follow each journey from top to bottom. Choose a step to preview the portal. Dashed branches show other outcomes or optional steps.</p>
+          <div id="personas"></div>
+        </div>
+        <div id="analysis-views" hidden>
+        <form class="evaluation-controls">
+          <label>Persona<select name="person"><option value="">All personas</option></select></label>
+          <label>Pathway<select name="path"><option value="">All pathways</option></select></label>
+          <label>Search<input name="q" type="search" placeholder="Scenario or module"></label>
+          <button type="reset">Clear filters</button>
+        </form>
+        <p id="count" aria-live="polite"></p>
+        <table id="details-list" hidden>
+          <thead><tr><th>Experience</th><th>Persona &amp; pathway</th><th>Module &amp; Sandbox check</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        </div>
+      </section>
+      <p>Also test <a href="no-applications.html">signed in with no applications</a> and the <a href="sandbox-personas.html">additional Sandbox cases</a> outside the 78 experiences. See <a href="team-questions.html#pathways">open decisions</a> and the <a href="module-evaluation.html#slate-module-gaps">original Sandbox comparison</a>.</p>
+    </main>
+  </body>
+</html>

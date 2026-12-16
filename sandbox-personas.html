@@ -3,10 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sandbox impersonation personas | Northeastern Graduate Applicant Experience</title>
+    <title>Sandbox test cases | Northeastern Graduate Applicant Experience</title>
     <link rel="stylesheet" href="css/portal.css">
     <link rel="stylesheet" href="css/module-evaluation.css">
     <link rel="stylesheet" href="css/module-review.css">
+    <script defer src="js/journey-data.js"></script>
+    <script defer src="js/sandbox-cases.js"></script>
     <script defer src="js/module-review.js"></script>
   </head>
   <body class="evaluation">
@@ -17,12 +19,13 @@
       </div>
     </header>
     <main class="wrap team-questions">
-      <h1>Sandbox impersonation personas</h1>
-      <p class="evaluation-intro">Request for the Slate team. Provide synthetic Sandbox records we can impersonate to validate each wireframe scenario and check which modules appear, what they show, and where their actions lead.</p>
+      <h1>Sandbox test cases</h1>
+      <p class="evaluation-intro">These checks follow the four personas in Kris Knight’s <a href="journeys.html">applicant journey maps</a>. The Slate team can use synthetic records to verify each scenario. Reuse a record across stages when it can be reset safely.</p>
 
       <div class="review-document-sections">
+        <div id="journey-personas"></div>
         <article>
-          <h2>What to send for each persona</h2>
+          <h2>What to send for each test record</h2>
           <ul>
             <li>A Sandbox person reference and the relevant application references, with a working impersonation entry point or navigation steps and the access required.</li>
             <li>The program, campus, round, application status, decision release state, and any flags or records that drive the expected result, such as checklist items, credential evaluation, payment, or enrollment.</li>
@@ -33,8 +36,8 @@
         </article>
 
         <article>
-          <h2>Core personas and checks</h2>
-          <p>Start with these cases to cover every applicant-facing mockup. Individual application records can be reused in a multi-application persona where that still lets us test the single-application experience separately.</p>
+          <h2>Shared portal checks</h2>
+          <p>Use these examples across the four personas where applicable. Program names illustrate test data. Include a separate single-application check when testing accounts with several applications.</p>
           <ol class="persona-cases">
             <li><strong>Signed in, zero applications.</strong> An account with no drafts or submitted applications. Verify Welcome, Start an application, and the getting-started checklist. The application selector, application details, Journey, and decision modules should stay hidden. <a href="no-applications.html">No applications mockup</a></li>
             <li><strong>One draft, never submitted.</strong> Use MPS in Analytics, Boston, with an application the applicant can resume. Verify Journey highlights Started, the action resumes the correct draft, and the first-start card is hidden. Verify which checklist items appear before submission. <a data-gallery-link href="module-gallery.html#application-journey">Journey previews</a></li>

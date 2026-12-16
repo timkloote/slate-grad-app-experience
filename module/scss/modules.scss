@@ -1,0 +1,839 @@
+@use 'fce-tracker';
+@use 'module-treatments';
+@use 'application-selector';
+
+/* ==========================================================================
+   Slate content modules
+
+   Included after slate.scss and before accessibility.scss in grad-admissions.css.
+   Shared tokens are CSS custom properties defined on :root in slate.scss:
+   var(--red), var(--black), var(--gray), var(--light-gray), var(--white),
+   and var(--wrapperWidth). Fonts and base styles also come from slate.scss.
+
+   Do not @use or @import slate.scss: that would duplicate its generated CSS.
+   Keep module rules scoped to their component class and nest media queries.
+   ========================================================================== */
+
+/* Empty-payment message inserted by the vanilla Main View behavior. */
+.slate-payment-heading { margin-top: 0; }
+
+/* Icon and content layouts for migrated document links and form actions.
+   Only explicit internal classes opt into this layout. */
+@each $component in document-link, form-action, enrollment-actions, messaging-block, navigation-card, notification, resource-links {
+  .part.#{$component} {
+    .#{$component}__layout {
+      display: grid;
+      grid-template-columns: 3rem minmax(0, 1fr);
+      align-items: start;
+      gap: 1rem;
+
+      &:not(:has(> .#{$component}__media, > .#{$component}__icon)) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .#{$component}__icon,
+    .#{$component}__media img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .#{$component}__media { width: 3rem; }
+
+    .#{$component}__layout + .#{$component}__layout { margin-top: 1.5rem; }
+
+    .#{$component}__content {
+      min-width: 0;
+      overflow-wrap: anywhere;
+
+      h2 { margin: 0 0 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .#{$component}__layout { grid-template-columns: minmax(0, 1fr); }
+      .#{$component}__icon { width: 3rem; }
+    }
+  }
+}
+
+/* Sanitized historical headers also work without a Bootstrap menu plugin. */
+.portal-header__container,
+.portal-header__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.portal-header__links,
+.portal-header__account-links {
+  list-style: none;
+  padding: 0;
+}
+
+.portal-header__account summary { cursor: pointer; }
+
+/* Proposed Slate module class hooks
+   Paste the complete New CSS Class Names value into Slate’s module Class Name
+   field. These selectors target the generated .part wrapper, not body.
+   has-js is a reference tag only and intentionally has no styling hook.
+   Component treatments are defined in module-treatments. Comments keep these
+   structural hooks visible in the compiled grad-admissions.css export. */
+
+.part.full-width {
+  /* Styling pending. */
+}
+
+.part.col-left {
+  /* Styling pending. */
+}
+
+.part.col-right {
+  /* Styling pending. */
+}
+
+.part.application-details {
+  /* Styling pending. */
+}
+
+.part.application-selector {
+  /* Styling pending. */
+}
+
+.part.chatbot {
+  /* Styling pending. */
+}
+
+.part.checklist {
+  /* Styling pending. */
+}
+
+.part.content-block {
+  /* Styling pending. */
+}
+
+.part.debug-output {
+  /* Styling pending. */
+}
+
+.part.divider {
+  /* Styling pending. */
+}
+
+.part.document-link {
+  /* Styling pending. */
+}
+
+/* The standalone enrollment page has a spacious, light overview. */
+.part.enrollment-actions:has(.enrollment-overview) {
+  background: #fff;
+  color: #242424;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border-top: 4px solid #c8102f;
+
+  .enrollment-overview__eyebrow {
+    margin: 0 0 1rem;
+    color: #c8102f;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  h3 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 1rem; }
+  .enrollment-overview__intro { max-width: 60ch; margin: 0 0 2rem; }
+  .enrollment-overview__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+  h4 { margin: 0 0 1.25rem; font-size: 1.5rem; }
+  .enrollment-overview__deposit { padding: clamp(1.25rem, 3vw, 2rem); background: #f3f3f3; }
+  dl { margin: 0; }
+  dl > div + div { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #d5d5d5; }
+  dt { font-size: .8125rem; color: #555; }
+  dd { margin: .375rem 0 0; font-size: 1.125rem; font-weight: 700; }
+  .enrollment-overview__actions { padding-block: clamp(1.25rem, 3vw, 2rem); }
+  .enrollment-overview__actions p { margin: 0; border-bottom: 1px solid #e5e5e5; }
+  a.arrow-link { color: #000; }
+  @media (max-width: 640px) {
+    .enrollment-overview__grid { grid-template-columns: minmax(0, 1fr); }
+    .enrollment-overview__actions { padding-block: 0; }
+  }
+}
+
+.part.event-registration {
+  /* Styling pending. */
+}
+
+.part.faq {
+  a.arrow-link { color: #000; }
+}
+
+.part.form-action {
+  /* Styling pending. */
+}
+
+.part.form-widget {
+  /* Styling pending. */
+}
+
+.part.hidden-fields {
+  /* Styling pending. */
+}
+
+.part.materials-upload {
+  /* Styling pending. */
+}
+
+.part.messaging-block {
+  /* Styling pending. */
+}
+
+.part.module-layout {
+  /* Styling pending. */
+}
+
+.part.module-scripts {
+  /* Styling pending. */
+}
+
+.part.module-styles {
+  /* Styling pending. */
+}
+
+.part.navigation-card {
+  /* Styling pending. */
+}
+
+.part.notification {
+  /* Styling pending. */
+}
+
+.part.payment-block {
+  /* Styling pending. */
+}
+
+.part.photo-block {
+  // Embedded videos follow the column width rather than their HTML dimensions.
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+  /* Styling pending. */
+}
+
+.part.portal-header {
+  /* Styling pending. */
+}
+
+.part.portal-navigation {
+  /* Override Slate's #content link colors and utility colors on nested spans. */
+  a,
+  a:link,
+  a:visited,
+  a:hover,
+  a:focus-visible,
+  a:active,
+  a span {
+    color: #000 !important;
+  }
+
+  /* Slate owns the link markup; place the shared button arrow before its text. */
+  a::after {
+    order: -1;
+    transform: scaleX(-1);
+  }
+}
+
+.part.resource-links {
+  /* Styling pending. */
+}
+
+.part.spacer {
+  /* Styling pending. */
+}
+
+.part.status-summary {
+  /* Styling pending. */
+}
+
+.part.status-tracker {
+  /* Styling pending. */
+}
+
+.part.student-comments {
+  /* Styling pending. */
+}
+
+.part.support-block {
+  /* Styling pending. */
+}
+
+.part.video-upload {
+  /* Styling pending. */
+}
+
+.part.welcome-links {
+  /* Styling pending. */
+}
+
+/* Shared layout for production wrappers and both sanitized simulator layouts. */
+.portal-columns,
+.sim-column-segment,
+.module-layout__group:has(> #leftcolumn):has(> #rightcolumn) {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  width: 100%;
+  max-width: var(--wrapperWidth);
+  margin-inline: auto;
+  padding: 2rem;
+  box-sizing: border-box;
+
+  > div {
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+  }
+
+  > div > .part {
+    width: 100%;
+    box-sizing: border-box;
+    &:not(:is(.module-document-head, .chatbot, .module-scripts, .modules-scripts, .portal-footer)) {
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem;
+  }
+}
+
+/* Single-column content spanning the left and right content areas.
+   Unassigned column parts already separate groups in the layout script. */
+.part.col-span-all {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  max-width: var(--wrapperWidth);
+  margin-inline: auto;
+  padding: 2rem;
+  box-sizing: border-box;
+
+  @media (max-width: 767px) {
+    padding: 1rem;
+  }
+}
+
+/* Utility parts must not leave empty boxes or spacing in the portal.
+   Keep their contents active: the chatbot may render a floating widget.
+   Include the element selector to match Slate render.css specificity:
+   .part_rows_container > div.part { margin-bottom: 15px; } */
+div.part:is(.module-document-head, .chatbot, .module-scripts, .modules-scripts) {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+div.part.portal-footer {
+  margin-bottom: 0;
+}
+
+/* Text CTA with the paired sliding arrows used on the graduate site.
+   Works with the reference markup without relying on Tailwind utilities. */
+.arrow-link,
+#part_43ada4b5-1326-44ba-ad29-32bad37c18ac a,
+#part_e0d2d69b-021d-414f-92c1-6dac775b1326 a,
+#part_0b36c5a3-4762-4e4f-80aa-9d105d509387 a,
+.part a.button,
+.form-action__content p a {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.5rem;
+  padding-block: 1rem;
+  color: inherit;
+  text-decoration: none;
+  font-family: "ff-real-headline-pro", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+
+  > span:first-child {
+    font-family: "ff-real-headline-pro", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  > span:last-child:has(> svg) {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    width: 0.875rem;
+    overflow: hidden;
+
+    svg {
+      flex: 1 0 100%;
+      width: 0.875rem;
+      height: 0.875rem;
+      color: var(--red);
+      transition: transform 300ms ease-in-out 100ms;
+    }
+  }
+
+  &:is(:hover, :focus-visible) > span:last-child > svg {
+    transform: translateX(1.125rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > span:last-child > svg { transition: none; }
+    &:is(:hover, :focus-visible) > span:last-child > svg { transform: none; }
+  }
+}
+
+/* Text-only arrow links use the same treatment without extra markup.
+   Modules 29, 30, and 33 opt in through their existing Slate part IDs. */
+.arrow-link:not(:has(svg)),
+#part_43ada4b5-1326-44ba-ad29-32bad37c18ac a,
+#part_e0d2d69b-021d-414f-92c1-6dac775b1326 a,
+#part_0b36c5a3-4762-4e4f-80aa-9d105d509387 a,
+.part a.button,
+.form-action__content p a {
+  &::after {
+    content: "";
+    flex: 0 0 0.875rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='none'%3E%3Cpath d='M8.08012 0.200012L14 6.74304L8.08012 13.2861L6.8546 12.2267L11.2789 7.49081H0V5.99527H11.2789L6.8546 1.25936L8.08012 0.200012Z' fill='%23c8102f'/%3E%3C/svg%3E");
+    background-size: 1.125rem 0.875rem;
+    background-repeat: repeat-x;
+    transition: background-position 300ms ease-in-out 100ms;
+  }
+
+  &:is(:hover, :focus-visible)::after {
+    background-position: 1.125rem 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after { transition: none; }
+    &:is(:hover, :focus-visible)::after { background-position: 0 0; }
+  }
+}
+
+/* Filled buttons matching the graduate site's Slate form buttons. */
+.button,
+.part.portal-navigation a:not(.arrow-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 0;
+  background-color: rgb(200, 16, 47);
+  color: #fff;
+  font-family: "ff-real-headline-pro-2", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(.4, 0, .2, 1);
+
+  &::after {
+    content: "";
+    flex: 0 0 0.875rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M8.08012 0.200012L14 6.74304L8.08012 13.2861L6.8546 12.2267L11.2789 7.49081H0V5.99527H11.2789L6.8546 1.25936L8.08012 0.200012Z' fill='white'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  &:hover {
+    background-color: #c8102fcc;
+    color: #fff;
+  }
+
+  @media (min-width: 768px) {
+    padding: 1.25rem;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Navigation CTAs use bold text and a red arrow; form actions stay filled. */
+.part a.button {
+  justify-content: flex-start;
+  padding: 1rem 0;
+  background: transparent;
+  color: inherit;
+  font-family: "ff-real-headline-pro", sans-serif;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  &::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='none'%3E%3Cpath d='M8.08012 0.200012L14 6.74304L8.08012 13.2861L6.8546 12.2267L11.2789 7.49081H0V5.99527H11.2789L6.8546 1.25936L8.08012 0.200012Z' fill='%23c8102f'/%3E%3C/svg%3E");
+    background-size: 1.125rem 0.875rem;
+    background-repeat: repeat-x;
+  }
+
+  &:hover { background: transparent; color: inherit; }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+}
+
+/* Space the captured SSN input below its label without altering other forms. */
+.part.form-widget .form_question[data-export="sys:ssn"] .form_responses {
+  margin-top: .75rem;
+}
+.part.form-widget .form_action_submit { margin-top: 1.5rem; }
+
+/* The SSN save action is a simple filled button, including in disabled previews. */
+#part_5adcf777-b965-4a07-b86e-f3a7b348bcbe button.form_button_submit::after {
+  content: none;
+}
+
+
+/* Graduate-site select treatment; retain native option menus and keyboard use. */
+select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: 3.5rem;
+  padding: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background-color: #f3f3f3;
+  color: rgb(82, 82, 82);
+  font-family: "ff-real-headline-pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+
+  &:not([multiple]):not([size]),
+  &[size="1"]:not([multiple]) {
+    appearance: none;
+    padding-right: 3.25rem;
+    padding-left: 1rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12' fill='none'%3E%3Cpath d='m2 2 7 7 7-7' stroke='%23d41b2c' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.125rem 0.75rem;
+  }
+
+  &:focus,
+  &:active {
+    border-color: var(--red);
+    outline: 1px solid var(--red);
+    outline-offset: -1px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  @media (forced-colors: active) {
+    &:not([multiple]):not([size]),
+    &[size="1"]:not([multiple]) {
+      appearance: auto;
+      background-image: none;
+    }
+  }
+}
+
+/* Adjustable photography shared by the current admissions modules.
+   Override these properties on an individual .part or .module-image:
+   --module-image-ratio, --module-image-position, --module-image-margin-bottom. */
+.part .module-image {
+  margin: 0 0 var(--module-image-margin-bottom, 1.5rem);
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--module-image-ratio, 16 / 9);
+    object-fit: cover;
+    object-position: var(--module-image-position, center);
+  }
+}
+
+.part .module-image-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 1.5rem;
+  align-items: start;
+
+  > .module-image {
+    --module-image-ratio: 4 / 3;
+    margin-bottom: 0;
+  }
+
+  > .module-image-content {
+    min-width: 0;
+    > :first-child { margin-top: 0; }
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Shared muted callout: generated Applicant IDs and module 123's college information. */
+.part .applicant-id,
+#part_cf6009e1-4065-47ce-9f9d-fae0d8fd2123 p:nth-of-type(2):has(> a:only-child) {
+  display: block;
+  box-sizing: border-box;
+  margin-block: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #d5d5d5;
+  background: #e5e5e5;
+  color: #242424;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.part .applicant-id + br { display: none; }
+
+/* SOL admitted-student registration uses black text with the red CTA arrow. */
+#part_830c15fb-cff4-4d97-820e-8744ed07e487 a.arrow-link {
+  color: #000;
+}
+
+
+/* NU London decision links retain black text with red CTA arrows. */
+#part_09820320-2f3f-46cd-83e3-531686e37833 a.arrow-link {
+  color: #000;
+}
+
+/* London agent confirmation and scholarship links use black text with red arrows. */
+#part_71f1ece4-966d-461f-a69c-67eaba110e2e a.arrow-link,
+#part_4fdf01b4-8d5e-4fee-bf0f-87dccc42b4b6 a.arrow-link {
+  color: #000;
+}
+
+/* Next Steps to Enrollment: separate each task and its completion control. */
+#part_92af3041-16c7-4300-9f01-b09edc8f8fd0 {
+  .form_page:has(.nste_header) {
+    margin-block: 1.5rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid #d5d5d5;
+    border-top: 3px solid #c8102f;
+    background: #fff;
+  }
+
+  button.nste_header {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: .875rem 1rem;
+    border: 0;
+    border-radius: 0;
+    background: #f3f3f3;
+    color: #111;
+    font-family: 'ff-real-headline-pro', sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: left;
+    opacity: 1;
+
+    &:hover { background: #e8e8e8; color: #111; }
+    &:focus-visible { outline: 2px solid #c8102f; outline-offset: 3px; }
+  }
+
+  .panel { color: #242424; background: #fff; padding-inline: 0; }
+  .panel_p { margin-block: 1rem; line-height: 1.65; }
+  .form_question.form_checkbox { margin-top: 1.5rem; margin-bottom: .25rem; }
+  .form_checkbox fieldset { margin: 0; padding: 0; border: 0; }
+  .form_checkbox .form_responses { padding: .875rem 1rem; background: #f7f7f7; border: 1px solid #e5e5e5; }
+  .form_checkbox .form_response { display: flex; align-items: flex-start; gap: .75rem; padding-block: .25rem; }
+  .form_checkbox .form_response + .form_response { margin-top: .75rem; }
+  .form_checkbox input[type='checkbox'] { flex: none; width: 1.125rem; height: 1.125rem; margin: .2rem 0 0; accent-color: #c8102f; }
+  .form_checkbox label { margin: 0; padding: 0; color: #242424; font-size: .9375rem; line-height: 1.6; }
+}
+
+/* Award and supporting decision letters use black text with red CTA arrows. */
+#part_1493d3ed-48e5-476e-83f9-8116c5bfe55d a.arrow-link,
+#part_7ebbab21-ada1-45b6-9983-1995e784218c a.arrow-link,
+#part_d2da05e8-8784-49f6-ae0a-97075cb0f0cc a.arrow-link {
+  color: #000;
+}
+
+/* NU London confirmed-student checklist links use black text and red arrows. */
+#part_eee94d92-fb79-4336-98c0-6efe9ae61459 a.arrow-link {
+  color: #000;
+}
+
+/* NU London accepted-offer links use black text with red arrows. */
+#part_e7bff210-75fe-4b0a-b6db-8945105a6ab4 a.arrow-link {
+  color: #000;
+}
+
+/* Distinguish inline copy links from standalone NU London actions. */
+#part_09b9b91a-c8ec-4130-a0ba-d617716df95f {
+  a.arrow-link { color: #000; }
+  a:not(.arrow-link) {
+    color: #c8102f;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+}
+
+/* Pay Deposit CTAs must remain white against their black feature panel. */
+#part_f2de19f7-7a0c-4787-b5c4-2d2e1eb30994 {
+  a.arrow-link,
+  a.arrow-link:is(:link, :visited, :hover, :focus-visible, :active),
+  a.arrow-link span {
+    color: #fff;
+  }
+}
+
+/* Information is a resource hub: a compact photo, link directory and guidance. */
+.part.resource-links:has(.information-hub) {
+  .information-hub__overview { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(1.5rem, 4vw, 3rem); }
+  .information-hub__overview > .module-image { --module-image-ratio: 4 / 5; }
+  .information-hub__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+  .information-hub__links p { margin: 0; padding-block: .5rem 1rem; border-bottom: 1px solid #e5e5e5; font-size: .875rem; color: #555; }
+  .information-hub__links a.arrow-link { color: #000; padding-block: .75rem; }
+  .information-hub__guidance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .information-hub__guidance:not(:has(section)) { display: none; }
+  .information-hub__note { padding: clamp(1rem, 2vw, 1.5rem); border-top: 3px solid #c8102f; background: #f7f7f7; }
+  .information-hub__note h3 { font-size: 1.375rem; margin: 0 0 1rem; }
+  .information-hub__note p { margin: 0; }
+  .information-hub__note a { text-decoration: underline; text-underline-offset: .2em; }
+  @media (max-width: 900px) {
+    .information-hub__links { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .information-hub__overview, .information-hub__guidance { grid-template-columns: minmax(0, 1fr); }
+    .information-hub__overview > .module-image { --module-image-ratio: 16 / 9; }
+  }
+}
+
+/* Admissions Letters uses a high-contrast header across all three columns. */
+#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6 th {
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Student Support email stays inline within the accepted-offer guidance. */
+#part_e7bff210-75fe-4b0a-b6db-8945105a6ab4 a[href^='mailto:'] {
+  color: #c8102f;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* FCE Checklist: Slate places this selector in a 9/3 row with an empty left
+   column. Stack that row and contain its floated select before the return link. */
+#portal_row_container > .portal_row:has(> .part_rows_container > #part_e9259ead-7c1c-4422-81fc-004443d6a34b) {
+  display: block;
+
+  > .part_rows_container {
+    width: 100%;
+    min-width: 0;
+    float: none;
+    box-sizing: border-box;
+  }
+  > .part_rows_container:empty { display: none; }
+}
+
+#part_e9259ead-7c1c-4422-81fc-004443d6a34b {
+  display: flow-root;
+  box-sizing: border-box;
+  width: 100%;
+
+  select {
+    /* Slate supplies float:right directly on this element. */
+    float: none !important;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 36rem;
+  }
+}
+
+/* Slate link colors must not override the FCE FAQ's black link text. */
+#part_75880a6f-e449-4204-930f-5f2fedab96e1 {
+  a,
+  a:is(:link, :visited, :hover, :focus, :focus-visible, :active),
+  a span {
+    color: #000 !important;
+  }
+}
+
+/* Let the letters list fill its module and grow with longer letter names. */
+#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6 {
+  min-width: 0;
+
+  .part_admissions { width: 100%; max-width: none; }
+  table {
+    width: 100%;
+    max-width: none;
+    table-layout: auto;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+  th, td {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    vertical-align: middle;
+    line-height: 1.5;
+    border-bottom: 1px solid #d5d5d5;
+  }
+  th:first-child, td:first-child { width: 5rem; }
+  th:last-child, td:last-child { width: 10rem; }
+  td:nth-child(2) { overflow-wrap: anywhere; }
+  td img { width: 22px; height: 22px; max-width: none; }
+
+  @media (max-width: 640px) {
+    th, td { padding: .75rem .5rem; font-size: .875rem; }
+    th:first-child, td:first-child { width: 3rem; }
+    th:last-child, td:last-child { width: 6rem; }
+  }
+}
+
+/* Keep all Transactions action links black despite Slate's link overrides. */
+:is(
+  #part_34e19cac-f0a8-4d7f-b223-9c522897516e,
+  #part_74726e8b-6de7-47ed-88e1-71b1551dcedd,
+  #part_b46ccc68-57f1-4e98-8881-fd81932fb1cd,
+  #part_ac942727-1ed9-4cbf-88b5-8eee66877b5a,
+  #part_39c42061-8184-4e74-9294-5602b9ec940a,
+  #part_3180786d-4bc4-4133-903e-05b2ff6ea846,
+  #part_6b671956-8ea5-410c-b94c-cceeaccab76e,
+  #part_45a0a61b-84af-4743-9c0f-13be7f04a167,
+  #part_b50b2f9e-84b1-40cf-99ff-e1801cf3ea29,
+  #part_655517af-c7f9-435b-89f2-297da74f9b3a,
+  #part_e40697ea-0be1-44b5-a66e-b23dc8739855,
+  #part_9980df84-c974-465e-9b8f-78b57170a878,
+  #part_17aab61d-d521-44b0-b658-b6f35f8b52a7,
+  #part_b8f2b3d9-1ab3-471d-b718-ae1ccfef614d
+) {
+  a,
+  a:is(:link, :visited, :hover, :focus, :focus-visible, :active),
+  a span {
+    color: #000 !important;
+  }
+}

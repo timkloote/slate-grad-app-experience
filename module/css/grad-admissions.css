@@ -1,0 +1,4380 @@
+@charset "UTF-8";
+/* ==========================================================================
+   Slate CRM — Northeastern Graduate Portal
+   Header + footer stylesheet
+
+   This file is combined with modules.scss and accessibility.scss into
+   dist/css/grad-admissions.css, the stylesheet pasted into Slate CRM alongside
+   the header and footer exports (dist/slate/header.html, dist/slate/footer.html).
+   Keep it organized by section — Slate has no build step of its own, so
+   whatever ships here is what admins will read and maintain by hand.
+
+   Contents:
+     1. Design tokens
+     2. Fonts
+     3. Base / reset
+     4. Utilities
+     5. Header
+     6. Footer
+     7. Preview-only placeholder sections (local demo, not shipped to Slate)
+
+   Content module styles live in modules.scss.
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+@import url("https://use.typekit.net/fsb8bay.css");
+@import url("https://use.typekit.net/jck4boc.css");
+:root {
+  --wrapperWidth: 1600px;
+  --red: #d41b2c;
+  --black: #000000;
+  --gray: #C4C4C4;
+  --light-gray: #e3e3e3;
+  --white: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   2. Fonts
+
+   Body copy runs on Adobe Fonts (Typekit) — "ff-real-headline-pro" for
+   headings/labels and "ff-real-headline-pro-2" for paragraph text — loaded
+   via the two kit stylesheets below. Display headings use Noe Display,
+   self-hosted from the main Northeastern site's font CDN.
+   -------------------------------------------------------------------------- */
+/* Noe Display — Regular */
+@font-face {
+  font-family: "Noe Display";
+  src: url("https://graduate.northeastern.edu/wp-content/themes/neu/dist/fonts/noe/NoeDisplay-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Noe Standard — Medium */
+@font-face {
+  font-family: "Noe Standard";
+  src: url("https://graduate.northeastern.edu/wp-content/themes/neu/dist/fonts/noe/NoeStandard-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+/* Noe Display — Bold */
+@font-face {
+  font-family: "Noe Display";
+  src: url("https://graduate.northeastern.edu/wp-content/themes/neu/dist/fonts/noe/NoeDisplay-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+h1 {
+  font-family: "Noe Display", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-weight: 500;
+}
+
+/* Graduate heading hierarchy, matching the reference site's responsive type. */
+h2 {
+  font-family: "Noe Display", Georgia, serif;
+  font-size: 2.0625rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02063rem;
+}
+@media (min-width: 1024px) {
+  h2 {
+    font-size: 2.667rem;
+    line-height: 1.13;
+    letter-spacing: -0.02938rem;
+  }
+}
+
+h3 {
+  font-family: "ff-real-headline-pro", sans-serif;
+  font-size: 1.6875rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02106rem;
+}
+@media (min-width: 1024px) {
+  h3 {
+    font-size: 2.083rem;
+    letter-spacing: -0.02969rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Base / reset
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "ff-real-headline-pro-2", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Consistent spacing below headings and paragraph copy. */
+h1, h2, h3, h4, h5, h6, p {
+  margin-bottom: 1rem;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   4. Utilities
+   -------------------------------------------------------------------------- */
+.show {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+}
+
+.hide {
+  display: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Centers content within the max page width; used by header, footer, and
+   any full-width section that needs an inner, gutter-padded column. */
+.wrapper {
+  width: min(var(--wrapperWidth), 100%);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   5. Header
+   ========================================================================== */
+header[role=banner] {
+  box-shadow: 0px 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+header:is([role=banner], [role=dialog]) {
+  width: 100%;
+  display: flex;
+  flex-flow: column wrap;
+  background: var(--white);
+  /* Mobile nav takes over the full viewport while open: the header becomes
+     a fixed, full-height panel with its own internal scroll for the menu. */
+}
+@media (max-width: 1024px) {
+  header:is([role=banner], [role=dialog]).mobile-menu-open {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    grid-template-rows: 48px 80px minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+    border-bottom: 0;
+  }
+  header:is([role=banner], [role=dialog]).mobile-menu-open .header-bottom {
+    min-height: 0;
+    background: #fff;
+  }
+  header:is([role=banner], [role=dialog]).mobile-menu-open .header-bottom > .wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 80px;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding-block: 0;
+  }
+  header:is([role=banner], [role=dialog]).mobile-menu-open .header-bottom #primary-navigation {
+    position: absolute;
+    top: 128px;
+    bottom: 0;
+    inset-inline: 1.75rem;
+    width: auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 2rem;
+  }
+}
+header:is([role=banner], [role=dialog]) a {
+  color: var(--white);
+}
+header:is([role=banner], [role=dialog]) {
+  /* --- Top bar: black strip with the Northeastern 'N' monogram --- */
+}
+header:is([role=banner], [role=dialog]) .header {
+  width: min(var(--wrapperWidth), 100%);
+}
+header:is([role=banner], [role=dialog]) .header-top {
+  --size: 48px;
+  width: 100%;
+  height: var(--size);
+  display: flex;
+  justify-content: space-between;
+  background: var(--black);
+  /* Northeastern 'N' logo */
+}
+header:is([role=banner], [role=dialog]) .header-top .n-brand-logo {
+  width: var(--size);
+  height: var(--size);
+  padding: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--red);
+}
+header:is([role=banner], [role=dialog]) .header-top img {
+  max-width: 100%;
+}
+header:is([role=banner], [role=dialog]) .header {
+  /* --- Bottom bar: program wordmark + primary navigation --- */
+}
+header:is([role=banner], [role=dialog]) .header-bottom {
+  width: 100%;
+  height: 80px;
+  flex-shrink: 0;
+  display: flex;
+}
+header:is([role=banner], [role=dialog]) .header-bottom .wrapper {
+  display: flex;
+  padding-block: 0.61rem;
+  justify-content: space-between;
+  align-items: center;
+}
+@media (max-width: 1024px) {
+  header:is([role=banner], [role=dialog]) .header-bottom .wrapper {
+    padding-inline: 1.75rem;
+  }
+}
+header:is([role=banner], [role=dialog]) .header-bottom .graduate-logo {
+  display: block;
+  width: 213px;
+  height: auto;
+  max-width: 100%;
+  color: var(--black);
+  overflow: visible;
+}
+@media (max-width: 1024px) {
+  header:is([role=banner], [role=dialog]) .header-bottom .graduate-logo {
+    width: min(155px, 100% - 60px);
+    max-width: 155px;
+  }
+}
+header:is([role=banner], [role=dialog]) .header-bottom a {
+  color: var(--black);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+header:is([role=banner], [role=dialog]) {
+  /* --- Hamburger / close toggle (mobile only) --- */
+}
+header:is([role=banner], [role=dialog]) .nav-toggle {
+  padding: 0;
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  color: var(--black);
+  background: #fff;
+  cursor: pointer;
+  transition: none;
+}
+header:is([role=banner], [role=dialog]) .nav-toggle svg {
+  width: 24px;
+  height: 24px;
+}
+header:is([role=banner], [role=dialog]) .nav-toggle .nav-icon-close {
+  display: none;
+}
+header:is([role=banner], [role=dialog]) .nav-toggle:hover, header:is([role=banner], [role=dialog]) .nav-toggle:active {
+  color: var(--red);
+}
+header:is([role=banner], [role=dialog]) .nav-toggle[aria-expanded=true] {
+  color: var(--red);
+  background: #fff;
+}
+header:is([role=banner], [role=dialog]) .nav-toggle[aria-expanded=true] .nav-icon-menu {
+  display: none;
+}
+header:is([role=banner], [role=dialog]) .nav-toggle[aria-expanded=true] .nav-icon-close {
+  display: inline;
+}
+@media (max-width: 1024px) {
+  header:is([role=banner], [role=dialog]) .nav-toggle:not([hidden]) {
+    display: inline-flex;
+  }
+}
+header:is([role=banner], [role=dialog]) {
+  /* --- Primary navigation --- */
+}
+header:is([role=banner], [role=dialog]) nav {
+  /* These only make sense in the mobile drill-down UI; hidden by default
+     so the desktop nav stays a plain horizontal link row. */
+}
+header:is([role=banner], [role=dialog]) nav .nav-arrow, header:is([role=banner], [role=dialog]) nav .submenu-heading, header:is([role=banner], [role=dialog]) nav .nav-chevron {
+  display: none;
+}
+header:is([role=banner], [role=dialog]) nav {
+  /* Desktop (≥1025px): horizontal nav with a hover-opened account menu */
+}
+@media (min-width: 1025px) {
+  header:is([role=banner], [role=dialog]) nav > ul.navbar-nav > li > a:hover {
+    text-decoration: underline;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu {
+    position: relative;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    list-style: none;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu > summary::-webkit-details-marker {
+    display: none;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu > summary:hover, header:is([role=banner], [role=dialog]) nav .account-menu > summary:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu > summary:hover .nav-chevron svg, header:is([role=banner], [role=dialog]) nav .account-menu > summary:focus-visible .nav-chevron svg {
+    transform: translateY(0.875rem);
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu .nav-chevron {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    overflow: hidden;
+    gap: 0.25rem;
+    width: 1rem;
+    height: 0.625rem;
+    color: var(--black);
+    transition: transform 300ms ease-in-out;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu .nav-chevron svg {
+    width: 1rem;
+    height: 0.625rem;
+    flex-shrink: 0;
+    transition: transform 300ms ease-in-out 100ms;
+  }
+}
+@media (min-width: 1025px) and (prefers-reduced-motion: reduce) {
+  header:is([role=banner], [role=dialog]) nav .account-menu .nav-chevron, header:is([role=banner], [role=dialog]) nav .account-menu .nav-chevron svg {
+    transition: none;
+  }
+}
+@media (min-width: 1025px) {
+  header:is([role=banner], [role=dialog]) nav .account-menu[open] > summary {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu[open] > summary .nav-chevron {
+    transform: scaleY(-1);
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu .account-panel {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    z-index: 20;
+    width: 34rem;
+    max-width: calc(100vw - 3.5rem);
+    padding: 2.5rem;
+    background: #fff;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu .submenu-heading {
+    display: block;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu .submenu-heading .nav-back {
+    display: none;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu .submenu-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+    font-family: "ff-real-headline-pro", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu .submenu-heading .nav-arrow {
+    display: block;
+    color: var(--red);
+    flex-shrink: 0;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu .submenu-heading p {
+    margin: 0 0 2rem;
+    color: #525252;
+    font-family: "ff-real-headline-pro-2", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu[open] > .account-panel > ul.submenu {
+    padding: 0;
+    gap: 0.5rem;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu[open] > .account-panel > ul.submenu a {
+    display: inline-block;
+    padding-block: 0.75rem;
+    color: #525252;
+    font-family: "ff-real-headline-pro-2", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.18;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu[open] > .account-panel > ul.submenu a:hover, header:is([role=banner], [role=dialog]) nav .account-menu[open] > .account-panel > ul.submenu a:focus-visible {
+    color: #111;
+    transform: translateX(0.875rem);
+    text-decoration: none;
+  }
+}
+@media (min-width: 1025px) and (prefers-reduced-motion: reduce) {
+  header:is([role=banner], [role=dialog]) nav .account-menu[open] > .account-panel > ul.submenu a {
+    transition: none;
+  }
+  header:is([role=banner], [role=dialog]) nav .account-menu[open] > .account-panel > ul.submenu a:hover, header:is([role=banner], [role=dialog]) nav .account-menu[open] > .account-panel > ul.submenu a:focus-visible {
+    transform: none;
+  }
+}
+header:is([role=banner], [role=dialog]) nav {
+  /* Mobile (≤1024px): full-height drill-down menu — top-level links,
+     then an "account" sub-page (submenu-active) with a back button. */
+}
+@media (max-width: 1024px) {
+  header:is([role=banner], [role=dialog]) nav {
+    width: 100%;
+    flex-basis: 100%;
+    background: #fff;
+    padding-block: 2rem 1rem;
+  }
+  header:is([role=banner], [role=dialog]) nav, header:is([role=banner], [role=dialog]) nav * {
+    transition: none;
+    animation: none;
+  }
+  header:is([role=banner], [role=dialog]) nav[hidden] {
+    display: none;
+  }
+  header:is([role=banner], [role=dialog]) nav .nav-arrow {
+    display: inline-block;
+    color: var(--red);
+    flex-shrink: 0;
+  }
+  header:is([role=banner], [role=dialog]) nav > ul.navbar-nav {
+    flex-direction: column;
+    gap: 0;
+  }
+  header:is([role=banner], [role=dialog]) nav > ul.navbar-nav > li {
+    border-bottom: 1px solid;
+    border-bottom-color: rgb(82, 82, 82, var(--tw-border-opacity, 1));
+  }
+  header:is([role=banner], [role=dialog]) nav > ul.navbar-nav a, header:is([role=banner], [role=dialog]) nav > ul.navbar-nav summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.5rem 0;
+    min-height: 44px;
+    font-family: "ff-real-headline-pro", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.01563rem;
+    list-style: none;
+  }
+  header:is([role=banner], [role=dialog]) nav > ul.navbar-nav a::-webkit-details-marker, header:is([role=banner], [role=dialog]) nav > ul.navbar-nav summary::-webkit-details-marker {
+    display: none;
+  }
+  header:is([role=banner], [role=dialog]) nav {
+    /* State: the "Manage Your Account" sub-page is open. Hide every other
+       top-level item and swap the summary for the submenu's own heading. */
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active > ul.navbar-nav > li:not(:has(.account-menu)) {
+    display: none;
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active > ul.navbar-nav > li:has(.account-menu) {
+    border-bottom: 0;
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active .account-menu > summary {
+    display: none;
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active .submenu-heading {
+    display: block;
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active .nav-back {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 0.375rem;
+    min-height: 44px;
+    padding-block: 1rem;
+    padding-inline: 0;
+    margin-top: -1rem;
+    margin-bottom: 0.25rem;
+    border: 0;
+    background: #fff;
+    color: #555;
+    font: inherit;
+    cursor: pointer;
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active .nav-back svg {
+    width: 0.875rem;
+    height: 0.821rem;
+    flex-shrink: 0;
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active .nav-back span {
+    font-size: 0.875rem;
+    line-height: 1;
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active .submenu-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0;
+    font-family: "ff-real-headline-pro", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active .submenu-heading h2 .nav-arrow {
+    width: 0.875rem;
+    height: 0.821rem;
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active .submenu-heading p {
+    margin: 0.25rem 0 1.5rem;
+    color: #525252;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active {
+    /* Child links (Change Email, Change Password, Logout, etc.): plain
+       rows with no dividers or arrow icons — underline is the only
+       hover/focus affordance. */
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active .account-menu[open] > .account-panel > ul.submenu {
+    padding: 0;
+    gap: 0;
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active .account-menu[open] > .account-panel > ul.submenu .nav-arrow {
+    display: none;
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active .account-menu[open] > .account-panel > ul.submenu a {
+    justify-content: flex-start;
+    padding-block: 0.875rem;
+  }
+  header:is([role=banner], [role=dialog]) nav.submenu-active .account-menu[open] > .account-panel > ul.submenu a:hover, header:is([role=banner], [role=dialog]) nav.submenu-active .account-menu[open] > .account-panel > ul.submenu a:focus-visible {
+    text-decoration: underline;
+  }
+}
+header:is([role=banner], [role=dialog]) nav ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  display: flex;
+  gap: 2rem;
+}
+header:is([role=banner], [role=dialog]) nav ul ul.submenu {
+  display: none;
+}
+
+/* ==========================================================================
+   6. Footer
+   ========================================================================== */
+footer[role=contentinfo] {
+  background: var(--black);
+}
+
+footer {
+  padding-block: 1.5rem;
+  width: 100%;
+  background: var(--black);
+  color: var(--white);
+}
+@media (max-width: 768px) {
+  footer {
+    text-align: center;
+  }
+}
+footer a:focus {
+  /* Lifts the focused link above its neighbors so the outline never
+     gets clipped by an adjacent row sitting flush against it. */
+  position: relative;
+  z-index: 1;
+  outline: 2px solid #63b3ed;
+  outline-offset: 2px;
+}
+footer .footer-brand {
+  display: inline-flex;
+  padding: 0.5rem;
+  margin-left: -0.5rem;
+  color: var(--white);
+  text-decoration: none;
+}
+footer .footer-brand svg {
+  display: block;
+}
+footer .footer-brand:hover {
+  color: var(--light-gray);
+}
+@media (max-width: 768px) {
+  footer .footer-brand {
+    margin-left: 0;
+  }
+}
+footer {
+  /* Cookie Preferences link, injected by the TrustArc widget script.
+     Its markup ships its own margins — zero them out and set spacing
+     here instead so it sits in rhythm with the row above. */
+}
+footer .cookies {
+  margin-top: 0.25rem;
+}
+footer .cookies *:not(:is(h1, h2, h3, h4, h5, h6, p)) {
+  margin: 0;
+}
+footer .cookies li:has(> [x-data]:not(:empty)) > .cookie-preferences-preview {
+  display: none;
+}
+footer {
+  /* --- Secondary link row: Emergency Info / Privacy / Accessibility / © --- */
+}
+footer .footer-secondary-links {
+  margin: 0 0 0 -0.5rem;
+  padding: 0;
+  list-style-type: none;
+  display: flex;
+  gap: 1rem;
+}
+@media (max-width: 768px) {
+  footer .footer-secondary-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    gap: 0.75rem;
+  }
+}
+footer .footer-secondary-links li {
+  font-size: 0.75rem;
+  color: var(--gray);
+  transition: all 0.3s ease;
+  position: relative;
+}
+@media (max-width: 768px) {
+  footer .footer-secondary-links li.copyright {
+    flex-basis: 100%;
+    margin-top: 0.5rem;
+  }
+}
+footer .footer-secondary-links li {
+  /* Pipe separator between items, hidden on the wrapped mobile layout
+     and on the last item. */
+}
+footer .footer-secondary-links li:nth-last-child(1)::after {
+  display: none;
+}
+@media (max-width: 768px) {
+  footer .footer-secondary-links li::after {
+    display: none;
+  }
+}
+footer .footer-secondary-links li::after {
+  --size: 10px;
+  content: "";
+  width: 1px;
+  height: var(--size);
+  background: var(--gray);
+  position: absolute;
+  right: -0.25rem;
+  top: 4px;
+}
+footer .footer-secondary-links li a {
+  text-decoration: none;
+  font-size: 0.75rem;
+  color: var(--gray);
+  transition: all 0.3s ease;
+  padding: 0.5rem;
+}
+footer .footer-secondary-links li a:hover {
+  color: var(--white);
+}
+footer .footer-secondary-links.cookies {
+  margin-top: 0.25rem;
+}
+footer .footer-secondary-links.cookies .cookie-preferences-preview {
+  display: inline-block;
+  padding: 0.5rem;
+  color: var(--gray);
+  font-size: 0.75rem;
+}
+footer {
+  /* --- Social icon row --- */
+}
+footer .footer-social-links {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  display: flex;
+  gap: 1rem;
+}
+@media (max-width: 768px) {
+  footer .footer-social-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+}
+footer .footer-social-links li a {
+  --size: 24px;
+  width: var(--size);
+  height: var(--size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  background: #9E9E9E;
+  border-radius: 50%;
+  transition: all 0.4s ease;
+}
+footer .footer-social-links li a:hover {
+  background: var(--white);
+}
+footer .footer-social-links li a svg {
+  color: var(--black);
+}
+footer .footer {
+  /* --- Top: wordmark + campus location links --- */
+}
+@media (max-width: 768px) {
+  footer .footer-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+footer .footer-top .footer-location-links {
+  margin: 1rem 0 0 -0.5rem;
+  padding: 0;
+  list-style-type: none;
+  display: flex;
+  gap: 0;
+}
+@media (max-width: 768px) {
+  footer .footer-top .footer-location-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin-inline: 0;
+  }
+}
+footer .footer-top .footer-location-links li {
+  display: inline-flex;
+}
+footer .footer-top .footer-location-links li a {
+  color: var(--white);
+  padding: 0.5rem;
+  text-decoration: none;
+  letter-spacing: 0.05rem;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+}
+footer .footer-top .footer-location-links li a:hover {
+  color: var(--light-gray);
+}
+footer .footer {
+  /* --- Meta row: secondary links + social icons, side by side on desktop --- */
+}
+footer .footer-meta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 0 0 0;
+}
+@media (max-width: 768px) {
+  footer .footer-meta {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+footer ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  display: flex;
+}
+
+/* ==========================================================================
+   7. Preview-only placeholder sections
+
+   Temporary layout/scroll-testing blocks for the local Eleventy preview
+   (src/_includes/sections/placeholder-*.html). These are NOT part of the
+   header/footer Slate export and should be dropped before go-live.
+   ========================================================================== */
+.placeholder-section {
+  background: #111;
+  color: #fff;
+  padding-block: clamp(3rem, 6vw, 7rem);
+}
+.placeholder-section__layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 6vw, 7rem);
+  min-height: 620px;
+  padding-inline: 1.75rem;
+}
+@media (max-width: 768px) {
+  .placeholder-section__layout {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 2.5rem;
+  }
+}
+.placeholder-section__copy h1 {
+  margin: 0 0 1rem;
+  font-family: "Noe Display", Georgia, serif;
+  font-size: 2.4375rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.00613rem;
+}
+@media (min-width: 1024px) {
+  .placeholder-section__copy h1 {
+    font-size: 3.75rem;
+    letter-spacing: 0.00938rem;
+  }
+}
+.placeholder-section__copy p {
+  max-width: 60ch;
+  margin: 0 0 1rem;
+  font-family: "ff-real-headline-pro-2", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.placeholder-section__copy p:last-child {
+  margin-bottom: 1rem;
+}
+@media (min-width: 1024px) {
+  .placeholder-section__copy p {
+    font-size: 1.125rem;
+  }
+}
+.placeholder-section__copy .placeholder-section__eyebrow {
+  margin-bottom: 1.25rem;
+  font-family: "ff-real-headline-pro", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.21875rem;
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .placeholder-section__copy .placeholder-section__eyebrow {
+    font-size: 0.875rem;
+    letter-spacing: 0.25rem;
+  }
+}
+.placeholder-section__collage {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 1.25rem;
+}
+.placeholder-section__tile {
+  min-height: 190px;
+  background: #333;
+}
+.placeholder-section__tile--wide {
+  grid-column: 1/-1;
+  aspect-ratio: 16/9;
+  background: #454545;
+}
+.placeholder-section__tile--red {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: var(--red);
+  color: #fff;
+  font-family: "Noe Display", Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  line-height: 1.1;
+}
+@media (max-width: 768px) {
+  .placeholder-section__tile {
+    min-height: 120px;
+  }
+}
+.placeholder-section--light {
+  background: #fff;
+  color: #111;
+}
+.placeholder-section--light .placeholder-section__tile:not(.placeholder-section__tile--red) {
+  background: #e3e3e3;
+}
+
+/* Existing Slate table cells and the landing-page list share the same design.
+   State remains supplied by Slate; CSS never advances an applicant's progress. */
+.status-tracker, .fce-tracker {
+  --tracker-ink: #000;
+  --tracker-done: #000;
+  --tracker-current: var(--red);
+  --tracker-line: #ddd;
+  container-type: inline-size;
+  color: #000;
+}
+
+.part.status-tracker {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #e3e3e3;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+}
+
+.fce-tracker {
+  padding-block: 3rem;
+}
+
+.fce-tracker h2 {
+  margin: 0 0 2rem;
+}
+
+.application-progress-tracker > h2 {
+  margin: 0 0 2rem;
+  text-align: center;
+}
+
+.status-tracker > table, .fce-tracker__steps {
+  width: 100%;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-tracker tbody {
+  display: block;
+}
+
+.status-tracker tr, .fce-tracker__steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  counter-reset: tracker-step;
+  isolation: isolate;
+}
+
+.status-tracker td, .fce-tracker__step {
+  --step-color: #666;
+  --step-bg: #fff;
+  --step-border: #ccc;
+  --step-line: var(--tracker-line);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  width: auto;
+  padding: 0 0.6rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #555;
+  text-align: center;
+  vertical-align: top;
+  counter-increment: tracker-step;
+  transition: color 350ms ease, background-color 350ms ease;
+}
+.status-tracker td:nth-child(1), .fce-tracker__step:nth-child(1) {
+  z-index: 5;
+  --connector-delay: 200ms;
+  --node-delay: 0ms;
+}
+.status-tracker td:nth-child(2), .fce-tracker__step:nth-child(2) {
+  z-index: 4;
+  --connector-delay: 200ms;
+  --node-delay: 650ms;
+}
+.status-tracker td:nth-child(3), .fce-tracker__step:nth-child(3) {
+  z-index: 3;
+  --connector-delay: 850ms;
+  --node-delay: 1300ms;
+}
+.status-tracker td:nth-child(4), .fce-tracker__step:nth-child(4) {
+  z-index: 2;
+  --connector-delay: 1500ms;
+  --node-delay: 1950ms;
+}
+.status-tracker td:nth-child(5), .fce-tracker__step:nth-child(5) {
+  z-index: 1;
+  --connector-delay: 2150ms;
+  --node-delay: 2600ms;
+}
+
+.status-tracker td::before, .fce-tracker__node {
+  content: counter(tracker-step);
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  flex: 0 0 44px;
+  margin-bottom: 1rem;
+  border: 2px solid var(--step-border);
+  border-radius: 50%;
+  background: var(--step-bg);
+  color: var(--step-color);
+  font: 600 16px/1 system-ui, sans-serif;
+  animation: tracker-node 300ms ease-out both;
+  animation-delay: var(--node-delay, 0ms);
+  transition: background-color 400ms ease, border-color 400ms ease, color 400ms ease, box-shadow 400ms ease;
+}
+
+.fce-tracker__node::before {
+  content: counter(tracker-step);
+}
+
+.status-tracker td:not(:first-child)::after, .fce-tracker__step:not(:first-child)::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 21px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--step-line);
+  /* Reveal the full-size stroke in sequence, without scaling its geometry. */
+  animation: tracker-connect 650ms cubic-bezier(0.45, 0, 0.55, 1) both;
+  animation-delay: var(--connector-delay, 200ms);
+  transition: background-color 450ms ease;
+}
+
+.status-tracker td > strong, .status-tracker td > b, .fce-tracker__label {
+  display: block;
+  max-width: 12rem;
+  font: 600 0.875rem/1.45 system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+.status-tracker td br, .status-tracker > br {
+  display: none;
+}
+
+.status-tracker td.complete, .fce-tracker__step.is-complete {
+  --step-color: #fff;
+  --step-bg: var(--tracker-done);
+  --step-border: var(--tracker-done);
+  --step-line: var(--tracker-done);
+  color: var(--tracker-ink);
+}
+
+.status-tracker td.complete::before, .fce-tracker__step.is-complete .fce-tracker__node::before {
+  content: "✓";
+  font-size: 22px;
+}
+
+/* Reveal completed checks in sequence with a brief settling motion. */
+.status-tracker td.complete::before,
+.fce-tracker__step.is-complete .fce-tracker__node {
+  animation-name: tracker-check;
+  animation-duration: 450ms;
+}
+
+.status-tracker td:is(.current, .current_add), .fce-tracker__step.is-current {
+  --step-color: #fff;
+  --step-bg: var(--tracker-current);
+  --step-border: var(--tracker-current);
+  --step-line: var(--tracker-done);
+  color: var(--tracker-current);
+}
+
+.status-tracker td:is(.current, .current_add)::before, .fce-tracker__step.is-current .fce-tracker__node {
+  box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--tracker-current);
+  animation: tracker-node 300ms ease-out both, tracker-current-pulse 2s ease-in-out infinite;
+  animation-delay: var(--node-delay, 0ms), calc(var(--node-delay, 0ms) + 300ms);
+}
+
+.status-tracker td:is(.current, .current_add) > :is(strong, b)::after,
+.fce-tracker__step.is-current .fce-tracker__label::after {
+  content: "Current step";
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.status-tracker > p, .status-tracker > em, .fce-tracker__description {
+  display: block;
+  margin: 1.25rem 0 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #e3e3e3;
+  border-left: 3px solid var(--tracker-done);
+  border-radius: 0;
+  background: #f5f5f5;
+  color: #333;
+  font: 400 0.9375rem/1.65 system-ui, sans-serif;
+  text-align: center;
+}
+.status-tracker > p strong, .status-tracker > p em, .status-tracker > em strong, .status-tracker > em em, .fce-tracker__description strong, .fce-tracker__description em {
+  font: inherit;
+}
+
+.status-tracker:has(.current, .current_add) > :is(p, em),
+.fce-tracker:has(.is-current) .fce-tracker__description {
+  border-left-color: var(--tracker-current);
+}
+
+@container (max-width: 580px) {
+  .status-tracker tr, .fce-tracker__steps {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .status-tracker td, .fce-tracker__step {
+    flex-direction: row;
+    gap: 1.25rem;
+    align-items: flex-start;
+    text-align: left;
+    padding: 0 0 1.6rem;
+    min-height: 76px;
+  }
+  .status-tracker td:last-child, .fce-tracker__step:last-child {
+    padding-bottom: 0;
+    min-height: 44px;
+  }
+  .status-tracker td::before, .fce-tracker__node {
+    margin-bottom: 0;
+  }
+  .status-tracker td > strong, .status-tracker td > b, .fce-tracker__label {
+    padding-top: 0.6rem;
+    max-width: none;
+    text-wrap: initial;
+  }
+  .status-tracker td:not(:first-child)::after, .fce-tracker__step:not(:first-child)::after {
+    left: 21px;
+    right: auto;
+    top: -32px;
+    width: 2px;
+    height: 32px;
+    animation-name: tracker-connect-vertical;
+  }
+}
+@keyframes tracker-current-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--tracker-current), 0 0 0 5px rgba(212, 27, 44, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--tracker-current), 0 0 0 11px rgba(212, 27, 44, 0.16);
+  }
+}
+@keyframes tracker-check {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) rotate(-12deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08) rotate(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes tracker-node {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes tracker-connect {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes tracker-connect-vertical {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-tracker td, .status-tracker td::before, .status-tracker td::after,
+  .fce-tracker__step, .fce-tracker__step::after, .fce-tracker__node {
+    animation: none;
+    transition: none;
+  }
+}
+/* Graduate-site treatments on existing Slate wrappers. No content or layout
+   classes are added at runtime. Utility parts and the FCE tracker stay separate. */
+.part.application-details {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.application-details :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.application-details :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.application-details :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.application-details p {
+  line-height: 1.6;
+}
+.part.application-details p:last-child {
+  margin-bottom: 0;
+}
+.part.application-details :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.application-details li + li {
+  margin-top: 0.5rem;
+}
+.part.application-details {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.application-details u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.application-details a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.application-details a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.application-details img {
+  max-width: 100%;
+  height: auto;
+}
+.part.application-details :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.application-selector {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.application-selector :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.application-selector :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.application-selector :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.application-selector p {
+  line-height: 1.6;
+}
+.part.application-selector p:last-child {
+  margin-bottom: 0;
+}
+.part.application-selector :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.application-selector li + li {
+  margin-top: 0.5rem;
+}
+.part.application-selector {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.application-selector u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.application-selector a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.application-selector a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.application-selector img {
+  max-width: 100%;
+  height: auto;
+}
+.part.application-selector :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.checklist {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.checklist :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.checklist :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.checklist :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.checklist p {
+  line-height: 1.6;
+}
+.part.checklist p:last-child {
+  margin-bottom: 0;
+}
+.part.checklist :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.checklist li + li {
+  margin-top: 0.5rem;
+}
+.part.checklist {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.checklist u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.checklist a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.checklist a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.checklist img {
+  max-width: 100%;
+  height: auto;
+}
+.part.checklist :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.content-block {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.content-block :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.content-block :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.content-block :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.content-block p {
+  line-height: 1.6;
+}
+.part.content-block p:last-child {
+  margin-bottom: 0;
+}
+.part.content-block :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.content-block li + li {
+  margin-top: 0.5rem;
+}
+.part.content-block {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.content-block u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.content-block a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.content-block a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.content-block img {
+  max-width: 100%;
+  height: auto;
+}
+.part.content-block :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.document-link {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.document-link :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.document-link :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.document-link :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.document-link p {
+  line-height: 1.6;
+}
+.part.document-link p:last-child {
+  margin-bottom: 0;
+}
+.part.document-link :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.document-link li + li {
+  margin-top: 0.5rem;
+}
+.part.document-link {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.document-link u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.document-link a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.document-link a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.document-link img {
+  max-width: 100%;
+  height: auto;
+}
+.part.document-link :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.enrollment-actions {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.enrollment-actions :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.enrollment-actions :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.enrollment-actions :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.enrollment-actions p {
+  line-height: 1.6;
+}
+.part.enrollment-actions p:last-child {
+  margin-bottom: 0;
+}
+.part.enrollment-actions :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.enrollment-actions li + li {
+  margin-top: 0.5rem;
+}
+.part.enrollment-actions {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.enrollment-actions u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.enrollment-actions a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.enrollment-actions a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.enrollment-actions img {
+  max-width: 100%;
+  height: auto;
+}
+.part.enrollment-actions :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.event-registration {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.event-registration :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.event-registration :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.event-registration :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.event-registration p {
+  line-height: 1.6;
+}
+.part.event-registration p:last-child {
+  margin-bottom: 0;
+}
+.part.event-registration :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.event-registration li + li {
+  margin-top: 0.5rem;
+}
+.part.event-registration {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.event-registration u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.event-registration a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.event-registration a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.event-registration img {
+  max-width: 100%;
+  height: auto;
+}
+.part.event-registration :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.faq {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.faq :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.faq :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.faq :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.faq p {
+  line-height: 1.6;
+}
+.part.faq p:last-child {
+  margin-bottom: 0;
+}
+.part.faq :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.faq li + li {
+  margin-top: 0.5rem;
+}
+.part.faq {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.faq u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.faq a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.faq a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.faq img {
+  max-width: 100%;
+  height: auto;
+}
+.part.faq :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.form-action {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.form-action :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.form-action :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.form-action :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.form-action p {
+  line-height: 1.6;
+}
+.part.form-action p:last-child {
+  margin-bottom: 0;
+}
+.part.form-action :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.form-action li + li {
+  margin-top: 0.5rem;
+}
+.part.form-action {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.form-action u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.form-action a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.form-action a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.form-action img {
+  max-width: 100%;
+  height: auto;
+}
+.part.form-action :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.form-widget {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.form-widget :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.form-widget :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.form-widget :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.form-widget p {
+  line-height: 1.6;
+}
+.part.form-widget p:last-child {
+  margin-bottom: 0;
+}
+.part.form-widget :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.form-widget li + li {
+  margin-top: 0.5rem;
+}
+.part.form-widget {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.form-widget u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.form-widget a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.form-widget a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.form-widget img {
+  max-width: 100%;
+  height: auto;
+}
+.part.form-widget :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.materials-upload {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.materials-upload :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.materials-upload :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.materials-upload :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.materials-upload p {
+  line-height: 1.6;
+}
+.part.materials-upload p:last-child {
+  margin-bottom: 0;
+}
+.part.materials-upload :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.materials-upload li + li {
+  margin-top: 0.5rem;
+}
+.part.materials-upload {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.materials-upload u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.materials-upload a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.materials-upload a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.materials-upload img {
+  max-width: 100%;
+  height: auto;
+}
+.part.materials-upload :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.messaging-block {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.messaging-block :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.messaging-block :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.messaging-block :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.messaging-block p {
+  line-height: 1.6;
+}
+.part.messaging-block p:last-child {
+  margin-bottom: 0;
+}
+.part.messaging-block :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.messaging-block li + li {
+  margin-top: 0.5rem;
+}
+.part.messaging-block {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.messaging-block u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.messaging-block a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.messaging-block a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.messaging-block img {
+  max-width: 100%;
+  height: auto;
+}
+.part.messaging-block :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.navigation-card {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.navigation-card :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.navigation-card :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.navigation-card :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.navigation-card p {
+  line-height: 1.6;
+}
+.part.navigation-card p:last-child {
+  margin-bottom: 0;
+}
+.part.navigation-card :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.navigation-card li + li {
+  margin-top: 0.5rem;
+}
+.part.navigation-card {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.navigation-card u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.navigation-card a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.navigation-card a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.navigation-card img {
+  max-width: 100%;
+  height: auto;
+}
+.part.navigation-card :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.notification {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.notification :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.notification :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.notification :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.notification p {
+  line-height: 1.6;
+}
+.part.notification p:last-child {
+  margin-bottom: 0;
+}
+.part.notification :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.notification li + li {
+  margin-top: 0.5rem;
+}
+.part.notification {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.notification u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.notification a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.notification a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.notification img {
+  max-width: 100%;
+  height: auto;
+}
+.part.notification :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.payment-block {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.payment-block :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.payment-block :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.payment-block :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.payment-block p {
+  line-height: 1.6;
+}
+.part.payment-block p:last-child {
+  margin-bottom: 0;
+}
+.part.payment-block :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.payment-block li + li {
+  margin-top: 0.5rem;
+}
+.part.payment-block {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.payment-block u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.payment-block a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.payment-block a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.payment-block img {
+  max-width: 100%;
+  height: auto;
+}
+.part.payment-block :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.resource-links {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.resource-links :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.resource-links :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.resource-links :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.resource-links p {
+  line-height: 1.6;
+}
+.part.resource-links p:last-child {
+  margin-bottom: 0;
+}
+.part.resource-links :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.resource-links li + li {
+  margin-top: 0.5rem;
+}
+.part.resource-links {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.resource-links u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.resource-links a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.resource-links a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.resource-links img {
+  max-width: 100%;
+  height: auto;
+}
+.part.resource-links :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.status-summary {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.status-summary :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.status-summary :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.status-summary :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.status-summary p {
+  line-height: 1.6;
+}
+.part.status-summary p:last-child {
+  margin-bottom: 0;
+}
+.part.status-summary :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.status-summary li + li {
+  margin-top: 0.5rem;
+}
+.part.status-summary {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.status-summary u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.status-summary a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.status-summary a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.status-summary img {
+  max-width: 100%;
+  height: auto;
+}
+.part.status-summary :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.student-comments {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.student-comments :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.student-comments :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.student-comments :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.student-comments p {
+  line-height: 1.6;
+}
+.part.student-comments p:last-child {
+  margin-bottom: 0;
+}
+.part.student-comments :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.student-comments li + li {
+  margin-top: 0.5rem;
+}
+.part.student-comments {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.student-comments u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.student-comments a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.student-comments a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.student-comments img {
+  max-width: 100%;
+  height: auto;
+}
+.part.student-comments :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.support-block {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.support-block :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.support-block :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.support-block :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.support-block p {
+  line-height: 1.6;
+}
+.part.support-block p:last-child {
+  margin-bottom: 0;
+}
+.part.support-block :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.support-block li + li {
+  margin-top: 0.5rem;
+}
+.part.support-block {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.support-block u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.support-block a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.support-block a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.support-block img {
+  max-width: 100%;
+  height: auto;
+}
+.part.support-block :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.video-upload {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.video-upload :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.video-upload :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.video-upload :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.video-upload p {
+  line-height: 1.6;
+}
+.part.video-upload p:last-child {
+  margin-bottom: 0;
+}
+.part.video-upload :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.video-upload li + li {
+  margin-top: 0.5rem;
+}
+.part.video-upload {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.video-upload u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.video-upload a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.video-upload a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.video-upload img {
+  max-width: 100%;
+  height: auto;
+}
+.part.video-upload :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.part.welcome-links {
+  --module-space: clamp(1.25rem, 3vw, 2rem);
+  --module-link-color: #c8102f;
+  padding: var(--module-space);
+  min-width: 0;
+  color: #242424;
+  background: #fff;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+.part.welcome-links :is(h1, h2, h3, h4) {
+  color: inherit;
+  font-family: "Noe Display", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.part.welcome-links :is(h2, h3) {
+  font-size: clamp(1.5rem, 2.5vw, 2.0625rem);
+}
+.part.welcome-links :is(h1, h2, h3, h4, p):first-child {
+  margin-top: 0;
+}
+.part.welcome-links p {
+  line-height: 1.6;
+}
+.part.welcome-links p:last-child {
+  margin-bottom: 0;
+}
+.part.welcome-links :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+.part.welcome-links li + li {
+  margin-top: 0.5rem;
+}
+.part.welcome-links {
+  /* Slate sometimes wraps links in <u>; let the link own its underline. */
+}
+.part.welcome-links u:has(> a:only-child) {
+  text-decoration: none;
+}
+.part.welcome-links a:not(.button) {
+  color: #c8102f;
+  text-underline-offset: 0.2em;
+}
+.part.welcome-links a:not(.button):hover {
+  text-decoration: underline;
+}
+.part.welcome-links img {
+  max-width: 100%;
+  height: auto;
+}
+.part.welcome-links :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+/* Dark feature panels mirror the site's support and outcomes sections. */
+.part:is(.messaging-block, .support-block, .enrollment-actions) {
+  background: #111;
+  color: #fff;
+  --module-link-color: #fff;
+}
+.part:is(.messaging-block, .support-block, .enrollment-actions) .arrow-link {
+  color: #fff;
+}
+.part:is(.messaging-block, .support-block, .enrollment-actions) :is(h2, h3) {
+  margin-bottom: 1rem;
+}
+.part:is(.messaging-block, .support-block, .enrollment-actions) > strong:first-child {
+  display: block;
+  font-family: "Noe Display", Georgia, serif;
+  font-size: 1.5rem;
+}
+.part:is(.messaging-block, .support-block, .enrollment-actions) :is(.redtext, .graytext) {
+  color: #fff;
+}
+
+/* Quiet notice panels retain a small red accent without a solid color fill. */
+.part:is(.notification, .event-registration) {
+  box-sizing: border-box;
+  background: #f7f7f7;
+  color: #242424;
+  border: 1px solid #e5e5e5;
+  border-top: 3px solid #c8102f;
+}
+.part:is(.notification, .event-registration) a:not(.button), .part:is(.notification, .event-registration) .redtext {
+  color: #c8102f;
+}
+.part:is(.notification, .event-registration) .button {
+  background: #111;
+}
+
+/* Quiet informational sections contrast with the action panels. */
+.part:is(.application-details, .payment-block, .student-comments, .welcome-links) {
+  background: #f3f3f3;
+}
+
+.part.application-details #appdetails {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.part.application-details #appdetails li {
+  margin: 0;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid #d5d5d5;
+}
+.part.application-details #appdetails li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.part.application-details #appdetails strong {
+  font-size: 0.8125rem;
+}
+
+.part:is(.document-link, .navigation-card, .form-action) {
+  border-top: 3px solid #c8102f;
+  background: #f3f3f3;
+}
+.part:is(.document-link, .navigation-card, .form-action) .arrow-link, .part:is(.document-link, .navigation-card, .form-action) .form-action__content p a {
+  color: #242424;
+}
+
+.part:is(.resource-links, .faq, .welcome-links) a {
+  line-height: 1.6;
+}
+.part:is(.resource-links, .faq, .welcome-links) li {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid #d5d5d5;
+}
+
+/* Light boundaries around modules that retain a white background. */
+.part:is(.application-selector, .checklist, .content-block, .faq, .resource-links) {
+  box-sizing: border-box;
+  border: 1px solid #e5e5e5;
+}
+
+/* Editorial image/text compositions use only existing media containers. */
+.part.content-block img {
+  display: block;
+}
+.part.content-block figure {
+  margin: 0 0 1.5rem;
+}
+
+.part.photo-block {
+  padding: 0;
+  border: 0;
+}
+.part.photo-block img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Structured checklist and payment data retain their table semantics. */
+.part:is(.checklist, .payment-block, .status-summary) table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.part:is(.checklist, .payment-block, .status-summary) :is(th, td) {
+  padding: 0.875rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #d5d5d5;
+}
+.part:is(.checklist, .payment-block, .status-summary) th {
+  background: #111;
+  color: #fff;
+  font-weight: 700;
+}
+.part:is(.checklist, .payment-block, .status-summary) tr:nth-child(even) td {
+  background: #f3f3f3;
+}
+.part:is(.checklist, .payment-block, .status-summary) td img {
+  width: auto;
+  max-width: 1.5rem;
+  vertical-align: middle;
+}
+@media (max-width: 480px) {
+  .part:is(.checklist, .payment-block, .status-summary) :is(th, td) {
+    padding: 0.625rem 0.375rem;
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.part:is(.materials-upload, .video-upload, .form-widget) {
+  background: #f3f3f3;
+  border-top: 3px solid #111;
+}
+.part:is(.materials-upload, .video-upload, .form-widget) :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea) {
+  box-sizing: border-box;
+  padding: 0.75rem;
+  border: 1px solid #bcbcbc;
+  border-radius: 0;
+  background: #fff;
+  color: #242424;
+  font: inherit;
+}
+.part:is(.materials-upload, .video-upload, .form-widget) label {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.part.divider {
+  padding: 0;
+  border: 0;
+}
+
+.part.divider hr {
+  border: 0;
+  border-top: 1px solid #d5d5d5;
+  margin-block: 1.5rem;
+}
+
+/* Status summaries introduce the tracker or summarize the evaluation outcome.
+   Support both semantic headings and the existing underlined legend title. */
+.part.status-summary {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-top: 4px solid #c8102f;
+  background: #f3f3f3;
+  color: #242424;
+  text-align: center;
+  line-height: 1.75;
+}
+.part.status-summary :is(h2, h3), .part.status-summary > u:first-child {
+  display: block;
+  max-width: 32ch;
+  margin: 0 auto 1rem;
+  color: #111;
+  font-family: "Noe Display", Georgia, serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  text-decoration: none;
+  text-wrap: balance;
+}
+.part.status-summary {
+  /* The title now supplies spacing; suppress its two legacy line breaks. */
+}
+.part.status-summary > u:first-child + br,
+.part.status-summary > u:first-child + br + br {
+  display: none;
+}
+.part.status-summary p {
+  max-width: 65ch;
+  margin-inline: auto;
+}
+.part.status-summary a:not(.button) {
+  font-weight: 700;
+}
+.part.status-summary :is(ul, ol, table) {
+  text-align: left;
+}
+
+/* One treatment for ordinary content links, including visited links.
+   Explicit arrow CTAs and buttons retain their component styling. */
+.part.application-details a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.application-details a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.application-details a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.application-selector a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.application-selector a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.application-selector a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.checklist a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.checklist a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.checklist a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.content-block a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.content-block a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.content-block a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.document-link a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.document-link a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.document-link a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.enrollment-actions a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.enrollment-actions a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.enrollment-actions a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.event-registration a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.event-registration a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.event-registration a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.faq a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.faq a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.faq a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.form-action a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.form-action a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.form-action a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.form-widget a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.form-widget a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.form-widget a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.materials-upload a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.materials-upload a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.materials-upload a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.messaging-block a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.messaging-block a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.messaging-block a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.navigation-card a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.navigation-card a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.navigation-card a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.notification a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.notification a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.notification a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.payment-block a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.payment-block a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.payment-block a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.resource-links a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.resource-links a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.resource-links a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.status-summary a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.status-summary a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.status-summary a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.student-comments a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.student-comments a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.student-comments a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.support-block a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.support-block a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.support-block a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.video-upload a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.video-upload a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.video-upload a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+.part.welcome-links a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  color: var(--module-link-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.part.welcome-links a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):hover, .part.welcome-links a:not(.button):not(.arrow-link):not(:has(img, svg, picture)):focus-visible {
+  text-decoration: underline;
+}
+
+/* Inline links need a persistent underline against dark feature panels. */
+.part:is(.messaging-block, .support-block, .enrollment-actions) a:not(.button):not(.arrow-link):not(:has(img, svg, picture)) {
+  text-decoration: underline;
+}
+
+.part.application-selector:has(.nu-selector) {
+  padding: 0;
+  border: 0;
+}
+
+.nu-selector {
+  container-type: inline-size;
+  min-width: 0;
+  color: #222;
+  font: 1rem/1.4 "ff-real-headline-pro-2", Arial, sans-serif;
+}
+.nu-selector *, .nu-selector *::before, .nu-selector *::after {
+  box-sizing: border-box;
+}
+.nu-selector [hidden] {
+  display: none !important;
+}
+.nu-selector .apps-toolbar, .nu-selector .apps-paging {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.nu-selector .apps-toolbar {
+  margin-bottom: 0.75rem;
+  gap: 0.75rem 1rem;
+}
+.nu-selector #apps-heading, .nu-selector .application-college {
+  font: 700 0.78rem/1.35 "ff-real-headline-pro", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 auto 0 0;
+}
+.nu-selector .apps-paging {
+  font-size: 0.875rem;
+}
+.nu-selector .apps-paging button {
+  min-width: 40px;
+  min-height: 40px;
+  font: 1.25rem/1 Arial, sans-serif;
+  cursor: pointer;
+  background: white;
+  color: #222;
+  border: 1px solid #aaa;
+}
+.nu-selector .apps-paging button:hover:enabled {
+  color: white;
+  background: #222;
+}
+.nu-selector .apps-paging button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.nu-selector .apps-toolbar .apps-start {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #a31627;
+}
+.nu-selector #apps {
+  --visible: 3;
+  --gap: .625rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@container (max-width: 48rem) {
+  .nu-selector #apps {
+    --visible: 2;
+    grid-auto-columns: calc((100% - var(--gap)) / 2);
+  }
+}
+@container (max-width: 32rem) {
+  .nu-selector #apps {
+    --visible: 1;
+    grid-auto-columns: 100%;
+  }
+}
+.nu-selector #apps:has(> :only-child) {
+  grid-auto-columns: 100%;
+}
+.nu-selector #apps .application-card {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  scroll-snap-align: start;
+}
+.nu-selector #apps .apps-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  height: 100%;
+  background: #f7f7f6;
+  border-top: 4px solid #ccc;
+  text-decoration: none;
+  color: #222;
+  overflow-wrap: anywhere;
+}
+.nu-selector #apps .apps-link:hover {
+  background: #efefed;
+  border-color: #777;
+}
+.nu-selector #apps .apps-link:focus-visible {
+  outline: 3px solid #004b89;
+  outline-offset: -4px;
+}
+.nu-selector #apps .apps-link[aria-current] {
+  background: #ebeae7;
+  border-color: var(--red);
+}
+.nu-selector #apps .apps-link[aria-current] .apps-action {
+  color: #333;
+}
+.nu-selector #apps .application-college {
+  color: #555;
+}
+.nu-selector #apps h3 {
+  margin: 0;
+  font: 600 1.25rem/1.2 "ff-real-headline-pro", Arial, sans-serif;
+}
+.nu-selector #apps .apps-concentration:empty {
+  display: none;
+}
+.nu-selector #apps .apps-concentration, .nu-selector #apps .apps-meta, .nu-selector #apps .application-status {
+  font-size: 0.9rem;
+}
+.nu-selector #apps .apps-meta {
+  color: #555;
+}
+.nu-selector #apps .apps-meta:not(:has(span:not(:empty))) {
+  display: none;
+}
+.nu-selector #apps .apps-meta span:not(:empty) + span:not(:empty)::before {
+  content: " · ";
+}
+.nu-selector #apps .application-status strong {
+  display: block;
+}
+.nu-selector #apps .apps-action {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: #a31627;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.nu-selector:has(.application-card) .apps-empty, .nu-selector:not(:has(.application-card)) :is(.apps-start, #apps) {
+  display: none;
+}
+.nu-selector .apps-empty {
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #f4f4f2;
+}
+.nu-selector .apps-empty h3 {
+  margin: 0;
+}
+.nu-selector .apps-empty p {
+  margin: 0.5rem 0 1rem;
+}
+.nu-selector .apps-empty a:not(.button) {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  background: #ac1025;
+  color: white;
+  font-weight: bold;
+}
+
+.nu-selector #apps.can-drag {
+  scrollbar-width: none;
+}
+.nu-selector #apps.can-drag::-webkit-scrollbar {
+  display: none;
+}
+.nu-selector #apps.can-drag, .nu-selector #apps.can-drag .apps-link {
+  cursor: grab;
+  user-select: none;
+}
+.nu-selector #apps.can-drag.dragging, .nu-selector #apps.can-drag.dragging .apps-link {
+  cursor: grabbing;
+}
+.nu-selector input.apps-rail {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  margin: 2px 0 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  --handle: #555;
+}
+.nu-selector input.apps-rail[hidden] {
+  display: none;
+}
+.nu-selector input.apps-rail:hover, .nu-selector input.apps-rail:focus-visible, .nu-selector input.apps-rail:active {
+  --handle: #ac1025;
+}
+.nu-selector input.apps-rail:focus-visible {
+  outline: 2px solid #004b89;
+  outline-offset: 1px;
+}
+.nu-selector input.apps-rail::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 8px;
+  background: #dddcd9;
+}
+.nu-selector input.apps-rail::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: 12px;
+  margin-top: -2px;
+  background: var(--handle);
+  border: 0;
+  border-radius: 8px;
+  cursor: grab;
+}
+.nu-selector input.apps-rail:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+.nu-selector input.apps-rail::-moz-range-track {
+  height: 8px;
+  border-radius: 8px;
+  background: #dddcd9;
+}
+.nu-selector input.apps-rail::-moz-range-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: 12px;
+  background: var(--handle);
+  border: 0;
+  border-radius: 8px;
+  cursor: grab;
+}
+.nu-selector input.apps-rail:active::-moz-range-thumb {
+  cursor: grabbing;
+}
+
+/* ==========================================================================
+   Slate content modules
+
+   Included after slate.scss and before accessibility.scss in grad-admissions.css.
+   Shared tokens are CSS custom properties defined on :root in slate.scss:
+   var(--red), var(--black), var(--gray), var(--light-gray), var(--white),
+   and var(--wrapperWidth). Fonts and base styles also come from slate.scss.
+
+   Do not @use or @import slate.scss: that would duplicate its generated CSS.
+   Keep module rules scoped to their component class and nest media queries.
+   ========================================================================== */
+/* Empty-payment message inserted by the vanilla Main View behavior. */
+.slate-payment-heading {
+  margin-top: 0;
+}
+
+/* Icon and content layouts for migrated document links and form actions.
+   Only explicit internal classes opt into this layout. */
+.part.document-link .document-link__layout {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.part.document-link .document-link__layout:not(:has(> .document-link__media, > .document-link__icon)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.part.document-link .document-link__icon,
+.part.document-link .document-link__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.part.document-link .document-link__media {
+  width: 3rem;
+}
+.part.document-link .document-link__layout + .document-link__layout {
+  margin-top: 1.5rem;
+}
+.part.document-link .document-link__content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.part.document-link .document-link__content h2 {
+  margin: 0 0 1rem;
+}
+@media (max-width: 480px) {
+  .part.document-link .document-link__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .part.document-link .document-link__icon {
+    width: 3rem;
+  }
+}
+
+.part.form-action .form-action__layout {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.part.form-action .form-action__layout:not(:has(> .form-action__media, > .form-action__icon)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.part.form-action .form-action__icon,
+.part.form-action .form-action__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.part.form-action .form-action__media {
+  width: 3rem;
+}
+.part.form-action .form-action__layout + .form-action__layout {
+  margin-top: 1.5rem;
+}
+.part.form-action .form-action__content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.part.form-action .form-action__content h2 {
+  margin: 0 0 1rem;
+}
+@media (max-width: 480px) {
+  .part.form-action .form-action__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .part.form-action .form-action__icon {
+    width: 3rem;
+  }
+}
+
+.part.enrollment-actions .enrollment-actions__layout {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.part.enrollment-actions .enrollment-actions__layout:not(:has(> .enrollment-actions__media, > .enrollment-actions__icon)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.part.enrollment-actions .enrollment-actions__icon,
+.part.enrollment-actions .enrollment-actions__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.part.enrollment-actions .enrollment-actions__media {
+  width: 3rem;
+}
+.part.enrollment-actions .enrollment-actions__layout + .enrollment-actions__layout {
+  margin-top: 1.5rem;
+}
+.part.enrollment-actions .enrollment-actions__content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.part.enrollment-actions .enrollment-actions__content h2 {
+  margin: 0 0 1rem;
+}
+@media (max-width: 480px) {
+  .part.enrollment-actions .enrollment-actions__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .part.enrollment-actions .enrollment-actions__icon {
+    width: 3rem;
+  }
+}
+
+.part.messaging-block .messaging-block__layout {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.part.messaging-block .messaging-block__layout:not(:has(> .messaging-block__media, > .messaging-block__icon)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.part.messaging-block .messaging-block__icon,
+.part.messaging-block .messaging-block__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.part.messaging-block .messaging-block__media {
+  width: 3rem;
+}
+.part.messaging-block .messaging-block__layout + .messaging-block__layout {
+  margin-top: 1.5rem;
+}
+.part.messaging-block .messaging-block__content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.part.messaging-block .messaging-block__content h2 {
+  margin: 0 0 1rem;
+}
+@media (max-width: 480px) {
+  .part.messaging-block .messaging-block__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .part.messaging-block .messaging-block__icon {
+    width: 3rem;
+  }
+}
+
+.part.navigation-card .navigation-card__layout {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.part.navigation-card .navigation-card__layout:not(:has(> .navigation-card__media, > .navigation-card__icon)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.part.navigation-card .navigation-card__icon,
+.part.navigation-card .navigation-card__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.part.navigation-card .navigation-card__media {
+  width: 3rem;
+}
+.part.navigation-card .navigation-card__layout + .navigation-card__layout {
+  margin-top: 1.5rem;
+}
+.part.navigation-card .navigation-card__content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.part.navigation-card .navigation-card__content h2 {
+  margin: 0 0 1rem;
+}
+@media (max-width: 480px) {
+  .part.navigation-card .navigation-card__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .part.navigation-card .navigation-card__icon {
+    width: 3rem;
+  }
+}
+
+.part.notification .notification__layout {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.part.notification .notification__layout:not(:has(> .notification__media, > .notification__icon)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.part.notification .notification__icon,
+.part.notification .notification__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.part.notification .notification__media {
+  width: 3rem;
+}
+.part.notification .notification__layout + .notification__layout {
+  margin-top: 1.5rem;
+}
+.part.notification .notification__content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.part.notification .notification__content h2 {
+  margin: 0 0 1rem;
+}
+@media (max-width: 480px) {
+  .part.notification .notification__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .part.notification .notification__icon {
+    width: 3rem;
+  }
+}
+
+.part.resource-links .resource-links__layout {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.part.resource-links .resource-links__layout:not(:has(> .resource-links__media, > .resource-links__icon)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.part.resource-links .resource-links__icon,
+.part.resource-links .resource-links__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.part.resource-links .resource-links__media {
+  width: 3rem;
+}
+.part.resource-links .resource-links__layout + .resource-links__layout {
+  margin-top: 1.5rem;
+}
+.part.resource-links .resource-links__content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.part.resource-links .resource-links__content h2 {
+  margin: 0 0 1rem;
+}
+@media (max-width: 480px) {
+  .part.resource-links .resource-links__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .part.resource-links .resource-links__icon {
+    width: 3rem;
+  }
+}
+
+/* Sanitized historical headers also work without a Bootstrap menu plugin. */
+.portal-header__container,
+.portal-header__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.portal-header__links,
+.portal-header__account-links {
+  list-style: none;
+  padding: 0;
+}
+
+.portal-header__account summary {
+  cursor: pointer;
+}
+
+/* Proposed Slate module class hooks
+   Paste the complete New CSS Class Names value into Slate’s module Class Name
+   field. These selectors target the generated .part wrapper, not body.
+   has-js is a reference tag only and intentionally has no styling hook.
+   Component treatments are defined in module-treatments. Comments keep these
+   structural hooks visible in the compiled grad-admissions.css export. */
+.part.full-width {
+  /* Styling pending. */
+}
+
+.part.col-left {
+  /* Styling pending. */
+}
+
+.part.col-right {
+  /* Styling pending. */
+}
+
+.part.application-details {
+  /* Styling pending. */
+}
+
+.part.application-selector {
+  /* Styling pending. */
+}
+
+.part.chatbot {
+  /* Styling pending. */
+}
+
+.part.checklist {
+  /* Styling pending. */
+}
+
+.part.content-block {
+  /* Styling pending. */
+}
+
+.part.debug-output {
+  /* Styling pending. */
+}
+
+.part.divider {
+  /* Styling pending. */
+}
+
+.part.document-link {
+  /* Styling pending. */
+}
+
+/* The standalone enrollment page has a spacious, light overview. */
+.part.enrollment-actions:has(.enrollment-overview) {
+  background: #fff;
+  color: #242424;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border-top: 4px solid #c8102f;
+}
+.part.enrollment-actions:has(.enrollment-overview) .enrollment-overview__eyebrow {
+  margin: 0 0 1rem;
+  color: #c8102f;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.part.enrollment-actions:has(.enrollment-overview) h3 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0 0 1rem;
+}
+.part.enrollment-actions:has(.enrollment-overview) .enrollment-overview__intro {
+  max-width: 60ch;
+  margin: 0 0 2rem;
+}
+.part.enrollment-actions:has(.enrollment-overview) .enrollment-overview__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+.part.enrollment-actions:has(.enrollment-overview) h4 {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+}
+.part.enrollment-actions:has(.enrollment-overview) .enrollment-overview__deposit {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #f3f3f3;
+}
+.part.enrollment-actions:has(.enrollment-overview) dl {
+  margin: 0;
+}
+.part.enrollment-actions:has(.enrollment-overview) dl > div + div {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #d5d5d5;
+}
+.part.enrollment-actions:has(.enrollment-overview) dt {
+  font-size: 0.8125rem;
+  color: #555;
+}
+.part.enrollment-actions:has(.enrollment-overview) dd {
+  margin: 0.375rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.part.enrollment-actions:has(.enrollment-overview) .enrollment-overview__actions {
+  padding-block: clamp(1.25rem, 3vw, 2rem);
+}
+.part.enrollment-actions:has(.enrollment-overview) .enrollment-overview__actions p {
+  margin: 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+.part.enrollment-actions:has(.enrollment-overview) a.arrow-link {
+  color: #000;
+}
+@media (max-width: 640px) {
+  .part.enrollment-actions:has(.enrollment-overview) .enrollment-overview__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .part.enrollment-actions:has(.enrollment-overview) .enrollment-overview__actions {
+    padding-block: 0;
+  }
+}
+
+.part.event-registration {
+  /* Styling pending. */
+}
+
+.part.faq a.arrow-link {
+  color: #000;
+}
+
+.part.form-action {
+  /* Styling pending. */
+}
+
+.part.form-widget {
+  /* Styling pending. */
+}
+
+.part.hidden-fields {
+  /* Styling pending. */
+}
+
+.part.materials-upload {
+  /* Styling pending. */
+}
+
+.part.messaging-block {
+  /* Styling pending. */
+}
+
+.part.module-layout {
+  /* Styling pending. */
+}
+
+.part.module-scripts {
+  /* Styling pending. */
+}
+
+.part.module-styles {
+  /* Styling pending. */
+}
+
+.part.navigation-card {
+  /* Styling pending. */
+}
+
+.part.notification {
+  /* Styling pending. */
+}
+
+.part.payment-block {
+  /* Styling pending. */
+}
+
+.part.photo-block iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border: 0;
+}
+.part.photo-block {
+  /* Styling pending. */
+}
+
+.part.portal-header {
+  /* Styling pending. */
+}
+
+.part.portal-navigation {
+  /* Override Slate's #content link colors and utility colors on nested spans. */
+}
+.part.portal-navigation a,
+.part.portal-navigation a:link,
+.part.portal-navigation a:visited,
+.part.portal-navigation a:hover,
+.part.portal-navigation a:focus-visible,
+.part.portal-navigation a:active,
+.part.portal-navigation a span {
+  color: #000 !important;
+}
+.part.portal-navigation {
+  /* Slate owns the link markup; place the shared button arrow before its text. */
+}
+.part.portal-navigation a::after {
+  order: -1;
+  transform: scaleX(-1);
+}
+
+.part.resource-links {
+  /* Styling pending. */
+}
+
+.part.spacer {
+  /* Styling pending. */
+}
+
+.part.status-summary {
+  /* Styling pending. */
+}
+
+.part.status-tracker {
+  /* Styling pending. */
+}
+
+.part.student-comments {
+  /* Styling pending. */
+}
+
+.part.support-block {
+  /* Styling pending. */
+}
+
+.part.video-upload {
+  /* Styling pending. */
+}
+
+.part.welcome-links {
+  /* Styling pending. */
+}
+
+/* Shared layout for production wrappers and both sanitized simulator layouts. */
+.portal-columns,
+.sim-column-segment,
+.module-layout__group:has(> #leftcolumn):has(> #rightcolumn) {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  width: 100%;
+  max-width: var(--wrapperWidth);
+  margin-inline: auto;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+.portal-columns > div,
+.sim-column-segment > div,
+.module-layout__group:has(> #leftcolumn):has(> #rightcolumn) > div {
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+}
+.portal-columns > div > .part,
+.sim-column-segment > div > .part,
+.module-layout__group:has(> #leftcolumn):has(> #rightcolumn) > div > .part {
+  width: 100%;
+  box-sizing: border-box;
+}
+.portal-columns > div > .part:not(:is(.module-document-head, .chatbot, .module-scripts, .modules-scripts, .portal-footer)),
+.sim-column-segment > div > .part:not(:is(.module-document-head, .chatbot, .module-scripts, .modules-scripts, .portal-footer)),
+.module-layout__group:has(> #leftcolumn):has(> #rightcolumn) > div > .part:not(:is(.module-document-head, .chatbot, .module-scripts, .modules-scripts, .portal-footer)) {
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 767px) {
+  .portal-columns,
+  .sim-column-segment,
+  .module-layout__group:has(> #leftcolumn):has(> #rightcolumn) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem;
+  }
+}
+
+/* Single-column content spanning the left and right content areas.
+   Unassigned column parts already separate groups in the layout script. */
+.part.col-span-all {
+  grid-column: 1/-1;
+  width: 100%;
+  min-width: 0;
+  max-width: var(--wrapperWidth);
+  margin-inline: auto;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+@media (max-width: 767px) {
+  .part.col-span-all {
+    padding: 1rem;
+  }
+}
+
+/* Utility parts must not leave empty boxes or spacing in the portal.
+   Keep their contents active: the chatbot may render a floating widget.
+   Include the element selector to match Slate render.css specificity:
+   .part_rows_container > div.part { margin-bottom: 15px; } */
+div.part:is(.module-document-head, .chatbot, .module-scripts, .modules-scripts) {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+div.part.portal-footer {
+  margin-bottom: 0;
+}
+
+/* Text CTA with the paired sliding arrows used on the graduate site.
+   Works with the reference markup without relying on Tailwind utilities. */
+.arrow-link,
+:is(#part_43ada4b5-1326-44ba-ad29-32bad37c18ac, #part_a78361b5-e22c-400a-9e68-9bd4a1b8790c) a,
+:is(#part_e0d2d69b-021d-414f-92c1-6dac775b1326, #part_25d5cd50-3473-4151-8f14-075c49567842) a,
+:is(#part_0b36c5a3-4762-4e4f-80aa-9d105d509387, #part_a17cc95f-ce64-4656-a7fd-2644495a1f27) a,
+.part a.button,
+.form-action__content p a {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.5rem;
+  padding-block: 1rem;
+  color: inherit;
+  text-decoration: none;
+  font-family: "ff-real-headline-pro", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.arrow-link > span:first-child,
+:is(#part_43ada4b5-1326-44ba-ad29-32bad37c18ac, #part_a78361b5-e22c-400a-9e68-9bd4a1b8790c) a > span:first-child,
+:is(#part_e0d2d69b-021d-414f-92c1-6dac775b1326, #part_25d5cd50-3473-4151-8f14-075c49567842) a > span:first-child,
+:is(#part_0b36c5a3-4762-4e4f-80aa-9d105d509387, #part_a17cc95f-ce64-4656-a7fd-2644495a1f27) a > span:first-child,
+.part a.button > span:first-child,
+.form-action__content p a > span:first-child {
+  font-family: "ff-real-headline-pro", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.arrow-link > span:last-child:has(> svg),
+:is(#part_43ada4b5-1326-44ba-ad29-32bad37c18ac, #part_a78361b5-e22c-400a-9e68-9bd4a1b8790c) a > span:last-child:has(> svg),
+:is(#part_e0d2d69b-021d-414f-92c1-6dac775b1326, #part_25d5cd50-3473-4151-8f14-075c49567842) a > span:last-child:has(> svg),
+:is(#part_0b36c5a3-4762-4e4f-80aa-9d105d509387, #part_a17cc95f-ce64-4656-a7fd-2644495a1f27) a > span:last-child:has(> svg),
+.part a.button > span:last-child:has(> svg),
+.form-action__content p a > span:last-child:has(> svg) {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  width: 0.875rem;
+  overflow: hidden;
+}
+.arrow-link > span:last-child:has(> svg) svg,
+:is(#part_43ada4b5-1326-44ba-ad29-32bad37c18ac, #part_a78361b5-e22c-400a-9e68-9bd4a1b8790c) a > span:last-child:has(> svg) svg,
+:is(#part_e0d2d69b-021d-414f-92c1-6dac775b1326, #part_25d5cd50-3473-4151-8f14-075c49567842) a > span:last-child:has(> svg) svg,
+:is(#part_0b36c5a3-4762-4e4f-80aa-9d105d509387, #part_a17cc95f-ce64-4656-a7fd-2644495a1f27) a > span:last-child:has(> svg) svg,
+.part a.button > span:last-child:has(> svg) svg,
+.form-action__content p a > span:last-child:has(> svg) svg {
+  flex: 1 0 100%;
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--red);
+  transition: transform 300ms ease-in-out 100ms;
+}
+.arrow-link:is(:hover, :focus-visible) > span:last-child > svg,
+:is(#part_43ada4b5-1326-44ba-ad29-32bad37c18ac, #part_a78361b5-e22c-400a-9e68-9bd4a1b8790c) a:is(:hover, :focus-visible) > span:last-child > svg,
+:is(#part_e0d2d69b-021d-414f-92c1-6dac775b1326, #part_25d5cd50-3473-4151-8f14-075c49567842) a:is(:hover, :focus-visible) > span:last-child > svg,
+:is(#part_0b36c5a3-4762-4e4f-80aa-9d105d509387, #part_a17cc95f-ce64-4656-a7fd-2644495a1f27) a:is(:hover, :focus-visible) > span:last-child > svg,
+.part a.button:is(:hover, :focus-visible) > span:last-child > svg,
+.form-action__content p a:is(:hover, :focus-visible) > span:last-child > svg {
+  transform: translateX(1.125rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow-link > span:last-child > svg,
+  :is(#part_43ada4b5-1326-44ba-ad29-32bad37c18ac, #part_a78361b5-e22c-400a-9e68-9bd4a1b8790c) a > span:last-child > svg,
+  :is(#part_e0d2d69b-021d-414f-92c1-6dac775b1326, #part_25d5cd50-3473-4151-8f14-075c49567842) a > span:last-child > svg,
+  :is(#part_0b36c5a3-4762-4e4f-80aa-9d105d509387, #part_a17cc95f-ce64-4656-a7fd-2644495a1f27) a > span:last-child > svg,
+  .part a.button > span:last-child > svg,
+  .form-action__content p a > span:last-child > svg {
+    transition: none;
+  }
+  .arrow-link:is(:hover, :focus-visible) > span:last-child > svg,
+  :is(#part_43ada4b5-1326-44ba-ad29-32bad37c18ac, #part_a78361b5-e22c-400a-9e68-9bd4a1b8790c) a:is(:hover, :focus-visible) > span:last-child > svg,
+  :is(#part_e0d2d69b-021d-414f-92c1-6dac775b1326, #part_25d5cd50-3473-4151-8f14-075c49567842) a:is(:hover, :focus-visible) > span:last-child > svg,
+  :is(#part_0b36c5a3-4762-4e4f-80aa-9d105d509387, #part_a17cc95f-ce64-4656-a7fd-2644495a1f27) a:is(:hover, :focus-visible) > span:last-child > svg,
+  .part a.button:is(:hover, :focus-visible) > span:last-child > svg,
+  .form-action__content p a:is(:hover, :focus-visible) > span:last-child > svg {
+    transform: none;
+  }
+}
+
+/* Text-only arrow links use the same treatment without extra markup.
+   Modules 29, 30, and 33 opt in through their existing Slate part IDs. */
+.arrow-link:not(:has(svg))::after,
+:is(#part_43ada4b5-1326-44ba-ad29-32bad37c18ac, #part_a78361b5-e22c-400a-9e68-9bd4a1b8790c) a::after,
+:is(#part_e0d2d69b-021d-414f-92c1-6dac775b1326, #part_25d5cd50-3473-4151-8f14-075c49567842) a::after,
+:is(#part_0b36c5a3-4762-4e4f-80aa-9d105d509387, #part_a17cc95f-ce64-4656-a7fd-2644495a1f27) a::after,
+.part a.button::after,
+.form-action__content p a::after {
+  content: "";
+  flex: 0 0 0.875rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='none'%3E%3Cpath d='M8.08012 0.200012L14 6.74304L8.08012 13.2861L6.8546 12.2267L11.2789 7.49081H0V5.99527H11.2789L6.8546 1.25936L8.08012 0.200012Z' fill='%23c8102f'/%3E%3C/svg%3E");
+  background-size: 1.125rem 0.875rem;
+  background-repeat: repeat-x;
+  transition: background-position 300ms ease-in-out 100ms;
+}
+.arrow-link:not(:has(svg)):is(:hover, :focus-visible)::after,
+:is(#part_43ada4b5-1326-44ba-ad29-32bad37c18ac, #part_a78361b5-e22c-400a-9e68-9bd4a1b8790c) a:is(:hover, :focus-visible)::after,
+:is(#part_e0d2d69b-021d-414f-92c1-6dac775b1326, #part_25d5cd50-3473-4151-8f14-075c49567842) a:is(:hover, :focus-visible)::after,
+:is(#part_0b36c5a3-4762-4e4f-80aa-9d105d509387, #part_a17cc95f-ce64-4656-a7fd-2644495a1f27) a:is(:hover, :focus-visible)::after,
+.part a.button:is(:hover, :focus-visible)::after,
+.form-action__content p a:is(:hover, :focus-visible)::after {
+  background-position: 1.125rem 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow-link:not(:has(svg))::after,
+  :is(#part_43ada4b5-1326-44ba-ad29-32bad37c18ac, #part_a78361b5-e22c-400a-9e68-9bd4a1b8790c) a::after,
+  :is(#part_e0d2d69b-021d-414f-92c1-6dac775b1326, #part_25d5cd50-3473-4151-8f14-075c49567842) a::after,
+  :is(#part_0b36c5a3-4762-4e4f-80aa-9d105d509387, #part_a17cc95f-ce64-4656-a7fd-2644495a1f27) a::after,
+  .part a.button::after,
+  .form-action__content p a::after {
+    transition: none;
+  }
+  .arrow-link:not(:has(svg)):is(:hover, :focus-visible)::after,
+  :is(#part_43ada4b5-1326-44ba-ad29-32bad37c18ac, #part_a78361b5-e22c-400a-9e68-9bd4a1b8790c) a:is(:hover, :focus-visible)::after,
+  :is(#part_e0d2d69b-021d-414f-92c1-6dac775b1326, #part_25d5cd50-3473-4151-8f14-075c49567842) a:is(:hover, :focus-visible)::after,
+  :is(#part_0b36c5a3-4762-4e4f-80aa-9d105d509387, #part_a17cc95f-ce64-4656-a7fd-2644495a1f27) a:is(:hover, :focus-visible)::after,
+  .part a.button:is(:hover, :focus-visible)::after,
+  .form-action__content p a:is(:hover, :focus-visible)::after {
+    background-position: 0 0;
+  }
+}
+
+/* Filled buttons matching the graduate site's Slate form buttons. */
+.button,
+.part.portal-navigation a:not(.arrow-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 0;
+  background-color: rgb(200, 16, 47);
+  color: #fff;
+  font-family: "ff-real-headline-pro-2", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.button::after,
+.part.portal-navigation a:not(.arrow-link)::after {
+  content: "";
+  flex: 0 0 0.875rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M8.08012 0.200012L14 6.74304L8.08012 13.2861L6.8546 12.2267L11.2789 7.49081H0V5.99527H11.2789L6.8546 1.25936L8.08012 0.200012Z' fill='white'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.button:hover,
+.part.portal-navigation a:not(.arrow-link):hover {
+  background-color: rgba(200, 16, 47, 0.8);
+  color: #fff;
+}
+@media (min-width: 768px) {
+  .button,
+  .part.portal-navigation a:not(.arrow-link) {
+    padding: 1.25rem;
+  }
+}
+.button:disabled, .button[aria-disabled=true],
+.part.portal-navigation a:not(.arrow-link):disabled,
+.part.portal-navigation a:not(.arrow-link)[aria-disabled=true] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .part.portal-navigation a:not(.arrow-link) {
+    transition: none;
+  }
+}
+
+/* Navigation CTAs use bold text and a red arrow; form actions stay filled. */
+.part a.button {
+  justify-content: flex-start;
+  padding: 1rem 0;
+  background: transparent;
+  color: inherit;
+  font-family: "ff-real-headline-pro", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.part a.button::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='none'%3E%3Cpath d='M8.08012 0.200012L14 6.74304L8.08012 13.2861L6.8546 12.2267L11.2789 7.49081H0V5.99527H11.2789L6.8546 1.25936L8.08012 0.200012Z' fill='%23c8102f'/%3E%3C/svg%3E");
+  background-size: 1.125rem 0.875rem;
+  background-repeat: repeat-x;
+}
+.part a.button:hover {
+  background: transparent;
+  color: inherit;
+}
+.part a.button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Space the captured SSN input below its label without altering other forms. */
+.part.form-widget .form_question[data-export="sys:ssn"] .form_responses {
+  margin-top: 0.75rem;
+}
+
+.part.form-widget .form_action_submit {
+  margin-top: 1.5rem;
+}
+
+/* The SSN save action is a simple filled button, including in disabled previews. */
+:is(#part_5adcf777-b965-4a07-b86e-f3a7b348bcbe, #part_c4876e87-d42d-4b0e-86c6-3f85c23aeea2) button.form_button_submit::after {
+  content: none;
+}
+
+/* Graduate-site select treatment; retain native option menus and keyboard use. */
+select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: 3.5rem;
+  padding: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background-color: #f3f3f3;
+  color: rgb(82, 82, 82);
+  font-family: "ff-real-headline-pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+select:not([multiple]):not([size]), select[size="1"]:not([multiple]) {
+  appearance: none;
+  padding-right: 3.25rem;
+  padding-left: 1rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12' fill='none'%3E%3Cpath d='m2 2 7 7 7-7' stroke='%23d41b2c' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.125rem 0.75rem;
+}
+select:focus, select:active {
+  border-color: var(--red);
+  outline: 1px solid var(--red);
+  outline-offset: -1px;
+}
+select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  select:not([multiple]):not([size]), select[size="1"]:not([multiple]) {
+    appearance: auto;
+    background-image: none;
+  }
+}
+
+/* Adjustable photography shared by the current admissions modules.
+   Override these properties on an individual .part or .module-image:
+   --module-image-ratio, --module-image-position, --module-image-margin-bottom. */
+.part .module-image {
+  margin: 0 0 var(--module-image-margin-bottom, 1.5rem);
+  overflow: hidden;
+}
+.part .module-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--module-image-ratio, 16/9);
+  object-fit: cover;
+  object-position: var(--module-image-position, center);
+}
+
+.part .module-image-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.part .module-image-layout > .module-image {
+  --module-image-ratio: 4 / 3;
+  margin-bottom: 0;
+}
+.part .module-image-layout > .module-image-content {
+  min-width: 0;
+}
+.part .module-image-layout > .module-image-content > :first-child {
+  margin-top: 0;
+}
+@media (max-width: 640px) {
+  .part .module-image-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Shared muted callout: generated Applicant IDs and module 123's college information. */
+.part .applicant-id,
+:is(#part_cf6009e1-4065-47ce-9f9d-fae0d8fd2123, #part_ea40b14a-8c42-456c-8409-9415f314f728) p:nth-of-type(2):has(> a:only-child) {
+  display: block;
+  box-sizing: border-box;
+  margin-block: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #d5d5d5;
+  background: #e5e5e5;
+  color: #242424;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.part .applicant-id + br {
+  display: none;
+}
+
+/* SOL admitted-student registration uses black text with the red CTA arrow. */
+:is(#part_830c15fb-cff4-4d97-820e-8744ed07e487, #part_855efcf4-3a65-40ad-95c3-3e2165f79e85) a.arrow-link {
+  color: #000;
+}
+
+/* NU London decision links retain black text with red CTA arrows. */
+:is(#part_09820320-2f3f-46cd-83e3-531686e37833, #part_4754c8e4-6f0f-4ade-88f7-82fbfa9755c0) a.arrow-link {
+  color: #000;
+}
+
+/* London agent confirmation and scholarship links use black text with red arrows. */
+:is(#part_71f1ece4-966d-461f-a69c-67eaba110e2e, #part_824d8fde-f0b6-45dd-b391-35defbc55aef) a.arrow-link,
+:is(#part_4fdf01b4-8d5e-4fee-bf0f-87dccc42b4b6, #part_e7f87577-c39b-4b09-a7d6-8b61fda86f49) a.arrow-link {
+  color: #000;
+}
+
+/* Next Steps to Enrollment: separate each task and its completion control. */
+:is(#part_92af3041-16c7-4300-9f01-b09edc8f8fd0, #part_f26a7185-c463-4bfb-9f06-1bfc7ce3518e) .form_page:has(.nste_header) {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid #d5d5d5;
+  border-top: 3px solid #c8102f;
+  background: #fff;
+}
+:is(#part_92af3041-16c7-4300-9f01-b09edc8f8fd0, #part_f26a7185-c463-4bfb-9f06-1bfc7ce3518e) button.nste_header {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: #f3f3f3;
+  color: #111;
+  font-family: "ff-real-headline-pro", sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  opacity: 1;
+}
+:is(#part_92af3041-16c7-4300-9f01-b09edc8f8fd0, #part_f26a7185-c463-4bfb-9f06-1bfc7ce3518e) button.nste_header:hover {
+  background: #e8e8e8;
+  color: #111;
+}
+:is(#part_92af3041-16c7-4300-9f01-b09edc8f8fd0, #part_f26a7185-c463-4bfb-9f06-1bfc7ce3518e) button.nste_header:focus-visible {
+  outline: 2px solid #c8102f;
+  outline-offset: 3px;
+}
+:is(#part_92af3041-16c7-4300-9f01-b09edc8f8fd0, #part_f26a7185-c463-4bfb-9f06-1bfc7ce3518e) .panel {
+  color: #242424;
+  background: #fff;
+  padding-inline: 0;
+}
+:is(#part_92af3041-16c7-4300-9f01-b09edc8f8fd0, #part_f26a7185-c463-4bfb-9f06-1bfc7ce3518e) .panel_p {
+  margin-block: 1rem;
+  line-height: 1.65;
+}
+:is(#part_92af3041-16c7-4300-9f01-b09edc8f8fd0, #part_f26a7185-c463-4bfb-9f06-1bfc7ce3518e) .form_question.form_checkbox {
+  margin-top: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+:is(#part_92af3041-16c7-4300-9f01-b09edc8f8fd0, #part_f26a7185-c463-4bfb-9f06-1bfc7ce3518e) .form_checkbox fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+:is(#part_92af3041-16c7-4300-9f01-b09edc8f8fd0, #part_f26a7185-c463-4bfb-9f06-1bfc7ce3518e) .form_checkbox .form_responses {
+  padding: 0.875rem 1rem;
+  background: #f7f7f7;
+  border: 1px solid #e5e5e5;
+}
+:is(#part_92af3041-16c7-4300-9f01-b09edc8f8fd0, #part_f26a7185-c463-4bfb-9f06-1bfc7ce3518e) .form_checkbox .form_response {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-block: 0.25rem;
+}
+:is(#part_92af3041-16c7-4300-9f01-b09edc8f8fd0, #part_f26a7185-c463-4bfb-9f06-1bfc7ce3518e) .form_checkbox .form_response + .form_response {
+  margin-top: 0.75rem;
+}
+:is(#part_92af3041-16c7-4300-9f01-b09edc8f8fd0, #part_f26a7185-c463-4bfb-9f06-1bfc7ce3518e) .form_checkbox input[type=checkbox] {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.2rem 0 0;
+  accent-color: #c8102f;
+}
+:is(#part_92af3041-16c7-4300-9f01-b09edc8f8fd0, #part_f26a7185-c463-4bfb-9f06-1bfc7ce3518e) .form_checkbox label {
+  margin: 0;
+  padding: 0;
+  color: #242424;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Award and supporting decision letters use black text with red CTA arrows. */
+:is(#part_1493d3ed-48e5-476e-83f9-8116c5bfe55d, #part_5d0c04f1-bca9-4478-ba5d-e9275cde17cc) a.arrow-link,
+:is(#part_7ebbab21-ada1-45b6-9983-1995e784218c, #part_75ebd133-1c19-438f-8ae0-cd273d1ea1b8) a.arrow-link,
+:is(#part_d2da05e8-8784-49f6-ae0a-97075cb0f0cc, #part_37d943df-f1af-475a-895b-8c8c2c598779) a.arrow-link {
+  color: #000;
+}
+
+/* NU London confirmed-student checklist links use black text and red arrows. */
+:is(#part_eee94d92-fb79-4336-98c0-6efe9ae61459, #part_be3b2c9c-83ee-4ba3-bf3d-1210e3744ae1) a.arrow-link {
+  color: #000;
+}
+
+/* NU London accepted-offer links use black text with red arrows. */
+:is(#part_e7bff210-75fe-4b0a-b6db-8945105a6ab4, #part_9d4bd640-1ba9-4b5a-8524-3c9f571589de) a.arrow-link {
+  color: #000;
+}
+
+/* Distinguish inline copy links from standalone NU London actions. */
+:is(#part_09b9b91a-c8ec-4130-a0ba-d617716df95f, #part_dc0136de-cdbb-4340-b454-a42e61e0bebc) a.arrow-link {
+  color: #000;
+}
+:is(#part_09b9b91a-c8ec-4130-a0ba-d617716df95f, #part_dc0136de-cdbb-4340-b454-a42e61e0bebc) a:not(.arrow-link) {
+  color: #c8102f;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Pay Deposit CTAs must remain white against their black feature panel. */
+:is(#part_f2de19f7-7a0c-4787-b5c4-2d2e1eb30994, #part_ac3a76a1-55f1-4555-ab2e-d6442119c5b4) a.arrow-link,
+:is(#part_f2de19f7-7a0c-4787-b5c4-2d2e1eb30994, #part_ac3a76a1-55f1-4555-ab2e-d6442119c5b4) a.arrow-link:is(:link, :visited, :hover, :focus-visible, :active),
+:is(#part_f2de19f7-7a0c-4787-b5c4-2d2e1eb30994, #part_ac3a76a1-55f1-4555-ab2e-d6442119c5b4) a.arrow-link span {
+  color: #fff;
+}
+
+/* Information is a resource hub: a compact photo, link directory and guidance. */
+.part.resource-links:has(.information-hub) .information-hub__overview {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+.part.resource-links:has(.information-hub) .information-hub__overview > .module-image {
+  --module-image-ratio: 4 / 5;
+}
+.part.resource-links:has(.information-hub) .information-hub__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+}
+.part.resource-links:has(.information-hub) .information-hub__links p {
+  margin: 0;
+  padding-block: 0.5rem 1rem;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 0.875rem;
+  color: #555;
+}
+.part.resource-links:has(.information-hub) .information-hub__links a.arrow-link {
+  color: #000;
+  padding-block: 0.75rem;
+}
+.part.resource-links:has(.information-hub) .information-hub__guidance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.part.resource-links:has(.information-hub) .information-hub__guidance:not(:has(section)) {
+  display: none;
+}
+.part.resource-links:has(.information-hub) .information-hub__note {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-top: 3px solid #c8102f;
+  background: #f7f7f7;
+}
+.part.resource-links:has(.information-hub) .information-hub__note h3 {
+  font-size: 1.375rem;
+  margin: 0 0 1rem;
+}
+.part.resource-links:has(.information-hub) .information-hub__note p {
+  margin: 0;
+}
+.part.resource-links:has(.information-hub) .information-hub__note a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 900px) {
+  .part.resource-links:has(.information-hub) .information-hub__links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .part.resource-links:has(.information-hub) .information-hub__overview, .part.resource-links:has(.information-hub) .information-hub__guidance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .part.resource-links:has(.information-hub) .information-hub__overview > .module-image {
+    --module-image-ratio: 16 / 9;
+  }
+}
+
+/* Admissions Letters uses a high-contrast header across all three columns. */
+:is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) th {
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Student Support email stays inline within the accepted-offer guidance. */
+:is(#part_e7bff210-75fe-4b0a-b6db-8945105a6ab4, #part_9d4bd640-1ba9-4b5a-8524-3c9f571589de) a[href^="mailto:"] {
+  color: #c8102f;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* FCE Checklist: Slate places this selector in a 9/3 row with an empty left
+   column. Stack that row and contain its floated select before the return link. */
+#portal_row_container > .portal_row:has(> .part_rows_container > :is(#part_e9259ead-7c1c-4422-81fc-004443d6a34b, #part_31d46389-fc14-45db-878e-a506624d7931)) {
+  display: block;
+}
+#portal_row_container > .portal_row:has(> .part_rows_container > :is(#part_e9259ead-7c1c-4422-81fc-004443d6a34b, #part_31d46389-fc14-45db-878e-a506624d7931)) > .part_rows_container {
+  width: 100%;
+  min-width: 0;
+  float: none;
+  box-sizing: border-box;
+}
+#portal_row_container > .portal_row:has(> .part_rows_container > :is(#part_e9259ead-7c1c-4422-81fc-004443d6a34b, #part_31d46389-fc14-45db-878e-a506624d7931)) > .part_rows_container:empty {
+  display: none;
+}
+
+:is(#part_e9259ead-7c1c-4422-81fc-004443d6a34b, #part_31d46389-fc14-45db-878e-a506624d7931) {
+  display: flow-root;
+  box-sizing: border-box;
+  width: 100%;
+}
+:is(#part_e9259ead-7c1c-4422-81fc-004443d6a34b, #part_31d46389-fc14-45db-878e-a506624d7931) select {
+  /* Slate supplies float:right directly on this element. */
+  float: none !important;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 36rem;
+}
+
+/* Slate link colors must not override the FCE FAQ's black link text. */
+:is(#part_75880a6f-e449-4204-930f-5f2fedab96e1, #part_1c50d5b5-6af2-4971-9e90-2bab654094db) a,
+:is(#part_75880a6f-e449-4204-930f-5f2fedab96e1, #part_1c50d5b5-6af2-4971-9e90-2bab654094db) a:is(:link, :visited, :hover, :focus, :focus-visible, :active),
+:is(#part_75880a6f-e449-4204-930f-5f2fedab96e1, #part_1c50d5b5-6af2-4971-9e90-2bab654094db) a span {
+  color: #000 !important;
+}
+
+/* Let the letters list fill its module and grow with longer letter names. */
+:is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) {
+  min-width: 0;
+}
+:is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) .part_admissions {
+  width: 100%;
+  max-width: none;
+}
+:is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) table {
+  width: 100%;
+  max-width: none;
+  table-layout: auto;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+:is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) th, :is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  vertical-align: middle;
+  line-height: 1.5;
+  border-bottom: 1px solid #d5d5d5;
+}
+:is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) th:first-child, :is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) td:first-child {
+  width: 5rem;
+}
+:is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) th:last-child, :is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) td:last-child {
+  width: 10rem;
+}
+:is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+:is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) td img {
+  width: 22px;
+  height: 22px;
+  max-width: none;
+}
+@media (max-width: 640px) {
+  :is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) th, :is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.875rem;
+  }
+  :is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) th:first-child, :is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) td:first-child {
+    width: 3rem;
+  }
+  :is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) th:last-child, :is(#part_3f2442e6-56d0-4f2a-bfbb-62a534a2d6f6, #part_093956eb-c4ab-4e44-8ebe-2f60b6f4eb82) td:last-child {
+    width: 6rem;
+  }
+}
+
+/* Keep all Transactions action links black despite Slate's link overrides. */
+:is(:is(#part_34e19cac-f0a8-4d7f-b223-9c522897516e, #part_602f6204-c75e-4c6f-9e6a-6719683fe614),
+:is(#part_74726e8b-6de7-47ed-88e1-71b1551dcedd, #part_454dd0c1-c160-41f5-b97c-fb60ff95c5e0),
+:is(#part_b46ccc68-57f1-4e98-8881-fd81932fb1cd, #part_ff5b8820-b18a-4da5-98d8-3263d4ba4eae),
+:is(#part_ac942727-1ed9-4cbf-88b5-8eee66877b5a, #part_de846de4-cb1c-4bbe-96c5-a93da5e6f2cd),
+:is(#part_39c42061-8184-4e74-9294-5602b9ec940a, #part_8e370bbc-9de7-48d8-9bd9-7db9119b5955),
+:is(#part_3180786d-4bc4-4133-903e-05b2ff6ea846, #part_8d9b45c8-9b88-4448-9e28-a8fbf3669f59),
+:is(#part_6b671956-8ea5-410c-b94c-cceeaccab76e, #part_85b3d6d7-ca42-4fbc-8a1b-baa2503fabb8),
+:is(#part_45a0a61b-84af-4743-9c0f-13be7f04a167, #part_27616a39-29a8-4468-b549-d5ef64f8d88f),
+:is(#part_b50b2f9e-84b1-40cf-99ff-e1801cf3ea29, #part_2648b4d3-2d5d-4e40-bf47-1bdb641f593d),
+#part_655517af-c7f9-435b-89f2-297da74f9b3a,
+#part_e40697ea-0be1-44b5-a66e-b23dc8739855,
+:is(#part_9980df84-c974-465e-9b8f-78b57170a878, #part_e4e30e54-46d8-4798-aa53-9c8fe8d48b39),
+#part_17aab61d-d521-44b0-b658-b6f35f8b52a7,
+:is(#part_b8f2b3d9-1ab3-471d-b718-ae1ccfef614d, #part_ffb02451-b813-4c45-a8b2-f874608baaf5)) a,
+:is(:is(#part_34e19cac-f0a8-4d7f-b223-9c522897516e, #part_602f6204-c75e-4c6f-9e6a-6719683fe614),
+:is(#part_74726e8b-6de7-47ed-88e1-71b1551dcedd, #part_454dd0c1-c160-41f5-b97c-fb60ff95c5e0),
+:is(#part_b46ccc68-57f1-4e98-8881-fd81932fb1cd, #part_ff5b8820-b18a-4da5-98d8-3263d4ba4eae),
+:is(#part_ac942727-1ed9-4cbf-88b5-8eee66877b5a, #part_de846de4-cb1c-4bbe-96c5-a93da5e6f2cd),
+:is(#part_39c42061-8184-4e74-9294-5602b9ec940a, #part_8e370bbc-9de7-48d8-9bd9-7db9119b5955),
+:is(#part_3180786d-4bc4-4133-903e-05b2ff6ea846, #part_8d9b45c8-9b88-4448-9e28-a8fbf3669f59),
+:is(#part_6b671956-8ea5-410c-b94c-cceeaccab76e, #part_85b3d6d7-ca42-4fbc-8a1b-baa2503fabb8),
+:is(#part_45a0a61b-84af-4743-9c0f-13be7f04a167, #part_27616a39-29a8-4468-b549-d5ef64f8d88f),
+:is(#part_b50b2f9e-84b1-40cf-99ff-e1801cf3ea29, #part_2648b4d3-2d5d-4e40-bf47-1bdb641f593d),
+#part_655517af-c7f9-435b-89f2-297da74f9b3a,
+#part_e40697ea-0be1-44b5-a66e-b23dc8739855,
+:is(#part_9980df84-c974-465e-9b8f-78b57170a878, #part_e4e30e54-46d8-4798-aa53-9c8fe8d48b39),
+#part_17aab61d-d521-44b0-b658-b6f35f8b52a7,
+:is(#part_b8f2b3d9-1ab3-471d-b718-ae1ccfef614d, #part_ffb02451-b813-4c45-a8b2-f874608baaf5)) a:is(:link, :visited, :hover, :focus, :focus-visible, :active),
+:is(:is(#part_34e19cac-f0a8-4d7f-b223-9c522897516e, #part_602f6204-c75e-4c6f-9e6a-6719683fe614),
+:is(#part_74726e8b-6de7-47ed-88e1-71b1551dcedd, #part_454dd0c1-c160-41f5-b97c-fb60ff95c5e0),
+:is(#part_b46ccc68-57f1-4e98-8881-fd81932fb1cd, #part_ff5b8820-b18a-4da5-98d8-3263d4ba4eae),
+:is(#part_ac942727-1ed9-4cbf-88b5-8eee66877b5a, #part_de846de4-cb1c-4bbe-96c5-a93da5e6f2cd),
+:is(#part_39c42061-8184-4e74-9294-5602b9ec940a, #part_8e370bbc-9de7-48d8-9bd9-7db9119b5955),
+:is(#part_3180786d-4bc4-4133-903e-05b2ff6ea846, #part_8d9b45c8-9b88-4448-9e28-a8fbf3669f59),
+:is(#part_6b671956-8ea5-410c-b94c-cceeaccab76e, #part_85b3d6d7-ca42-4fbc-8a1b-baa2503fabb8),
+:is(#part_45a0a61b-84af-4743-9c0f-13be7f04a167, #part_27616a39-29a8-4468-b549-d5ef64f8d88f),
+:is(#part_b50b2f9e-84b1-40cf-99ff-e1801cf3ea29, #part_2648b4d3-2d5d-4e40-bf47-1bdb641f593d),
+#part_655517af-c7f9-435b-89f2-297da74f9b3a,
+#part_e40697ea-0be1-44b5-a66e-b23dc8739855,
+:is(#part_9980df84-c974-465e-9b8f-78b57170a878, #part_e4e30e54-46d8-4798-aa53-9c8fe8d48b39),
+#part_17aab61d-d521-44b0-b658-b6f35f8b52a7,
+:is(#part_b8f2b3d9-1ab3-471d-b718-ae1ccfef614d, #part_ffb02451-b813-4c45-a8b2-f874608baaf5)) a span {
+  color: #000 !important;
+}
+
+/* Accessibility enhancements shared by the standalone portal markup. */
+.visually-hidden,
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  color: #000;
+  background: #fff;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+#main-content:focus {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.account-menu summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+  padding-block: 0.5rem;
+}
+
+header:is([role=banner], [role=dialog]) nav .account-menu[open] > .account-panel > ul.submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+header:is([role=banner], [role=dialog]) .header-bottom .wrapper,
+header:is([role=banner], [role=dialog]) nav > ul,
+footer .footer-top .footer-location-links,
+footer .footer-meta,
+footer .footer-meta .footer-secondary-links,
+footer .footer-meta .footer-social-links {
+  flex-wrap: wrap;
+}
+
+header:is([role=banner], [role=dialog]) .header-bottom .wrapper,
+footer .footer-meta {
+  gap: 1rem;
+}
+
+.wrapper {
+  padding-inline: 1rem;
+}
+
+header:is([role=banner], [role=dialog]) .header-bottom nav a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  footer a,
+  footer li {
+    transition: none !important;
+  }
+}

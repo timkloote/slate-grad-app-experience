@@ -9,6 +9,8 @@
     <script defer src="js/module-catalog.js"></script>
     <script defer src="js/module-evaluation-data.js"></script>
     <script defer src="js/slate-module-gaps.js"></script>
+    <script defer src="js/journey-data.js"></script>
+    <script defer src="js/journeys.js"></script>
     <script defer src="js/slate-module-gap-list.js"></script>
     <script defer src="js/module-evaluation.js"></script>
     <link rel="stylesheet" href="css/module-review.css">
@@ -24,6 +26,7 @@
       <h1>Module evaluation</h1>
       <p class="evaluation-intro">First pass on what each module needs from Slate and when it should appear. The existing module files show template logic. Exact portal-part filters and query definitions still need confirmation in Slate.</p>
       <p class="evaluation-gap-link"><a href="#slate-module-gaps">See Slate modules without a redesign counterpart</a></p>
+      <p class="evaluation-gap-link"><a href="journeys.html">Review pathway coverage and the Sandbox check for each scenario</a></p>
       <div class="evaluation-controls">
         <label>Search modules
           <input type="search" id="evaluation-search" placeholder="Module, export, or question">
@@ -43,6 +46,7 @@
         <h2 id="slate-gaps-heading">2026 Sandbox modules without a redesign counterpart</h2>
         <p id="slate-gaps-summary"></p>
         <p>First-pass comparison using the cloned portal exports and the active statuses in the Slate inventory. Includes distinct workflows, variants, and supporting parts even when the redesign covers a related module. Confirm current status and exact filters in Slate.</p>
+        <p>Keep this original audit as a baseline. Review upload and credential parts against Upload Materials and International requirements, payments and awards against Costs &amp; funding, and reply, deposit and registration parts against My enrollment. Confirm the actual form, routing and filters before closing a gap.</p>
         <div id="slate-gaps-list"></div>
       </section>
       <template id="evaluation-card">
