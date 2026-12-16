@@ -29,11 +29,11 @@ nav [aria-current] { background:#242424; color:white; }
 ${before.replace('{{current_application_guid}}','')}${after}
 </main>
 <p role="status" id="preview-message"></p>
-<template>${card.replaceAll(/{% (if .*?|endif) %}/g,'').replace('/apply/?id={{result.guid}}&amp;r=status','#')}</template>
+<template>${card.replaceAll(/{% (if .*?|else|endif) %}/g,'').replace('/apply/?id={{result.guid}}&amp;r=status','#')}</template>
 <script src="../../js/application-data.js"></script>
 <script>
 const params = new URLSearchParams(location.search);
-const counts = [0,1,2,3,4,5,8];
+const counts = [0,1,2,3,4,5,8,14];
 const count = counts.includes(Number(params.get('count') ?? 5)) ? Number(params.get('count') ?? 5) : 5;
 for (const n of counts) {
   const link = document.createElement('a');
@@ -45,7 +45,9 @@ for (const n of counts) {
 const samples = applicantViews['application-overflow'];
 document.querySelector('.nu-selector').dataset.current = params.get('current') || (params.has('id') ? '' : 'demo-1');
 for (let i = 0; i < count; i++) {
-  const app = samples[i % samples.length];
+  const app = count === 14 && i === 1
+    ? { college: 'College of Professional Studies', program: ' ', campus: 'Toronto', term: 'Spring 2026', status: '', detail: '' }
+    : samples[i % samples.length];
   const guid = 'demo-' + (i + 1);
   const item = document.querySelector('template').content.firstElementChild.cloneNode(true);
   item.dataset.guid = guid;
@@ -54,7 +56,7 @@ for (let i = 0; i < count; i++) {
   item.querySelector('h3').textContent = app.program;
   item.querySelector('.apps-concentration').remove();
   item.querySelector('.apps-meta span').textContent = app.campus;
-  item.querySelector('.apps-meta span + span').textContent = i < 5 ? 'Spring 2027' : 'Fall 2027';
+  item.querySelector('.apps-meta span + span').textContent = app.term || (i < 5 ? 'Spring 2027' : 'Fall 2027');
   item.querySelector('strong').textContent = app.status;
   item.querySelector('.application-status span').textContent = app.detail;
   document.querySelector('#apps').append(item);

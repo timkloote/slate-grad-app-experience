@@ -274,12 +274,19 @@
       const count = cards.length;
       root.querySelector("#apps-heading").textContent = count === 1 ? "Your application" : `Your applications (${count})`;
       if (!count) return;
-      const exportOnly = root.dataset.selection === "export";
-      const currentId = root.dataset.current.trim() || !exportOnly && new URLSearchParams(location.search).get("id");
-      const current = currentId ? cards.find((card) => card.dataset.guid.toLowerCase() === currentId.toLowerCase()) : !exportOnly && count === 1 ? cards[0] : null;
+      for (const heading of list.querySelectorAll(".apps-link h3")) {
+        if (!heading.textContent.trim()) heading.textContent = "Graduate application";
+      }
+      const normalize = (value) => (value || "").trim().toLowerCase();
+      const exported = normalize(root.dataset.current);
+      const confirmed = exported && !exported.includes("{{") ? exported : "";
+      const selectedId = confirmed || normalize(new URLSearchParams(location.search).get("id"));
+      const current = selectedId ? cards.find((card) => normalize(card.dataset.guid) === selectedId) : count === 1 ? cards[0] : null;
       if (current) {
-        current.querySelector(".apps-link").setAttribute("aria-current", "page");
-        current.querySelector(".apps-action").textContent = "Current application";
+        const selectedOnly = root.dataset.selection === "export" && !confirmed;
+        current.classList.add("is-active");
+        current.querySelector(".apps-link").setAttribute("aria-current", selectedOnly ? "true" : "page");
+        current.querySelector(".apps-action").textContent = selectedOnly ? "Selected application" : "Current application";
       }
       if (count === 1) return;
       const paging = root.querySelector(".apps-paging");

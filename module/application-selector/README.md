@@ -6,7 +6,7 @@
 
 Edit [selector.html](selector.html) once and run `npm --prefix module run build`. The [route configuration](../build/portal-templates.js) produces two paste-ready HTML variants with the same shared stylesheet and script. Avoid editing generated files.
 
-- [Staging](../dist/staging/application-selector.html) targets `/portal/graduate_applicant_experience?id={{result.guid}}`. Confirm that the portal method accepts this parameter. Start links are informational until a separate start route is configured. The current card requires the Slate export.
+- [Staging](../dist/staging/application-selector.html) targets `/portal/graduate_applicant_experience?id={{result.guid}}`. Confirm that the portal method accepts this parameter. Start links are informational until a separate start route is configured. With no Slate export, the card matching the URL ID reads “Selected application”. When Slate provides a matching current GUID, its card reads “Current application” and takes priority over the URL.
 - [Production](../dist/production/application-selector.html) preserves the original application status links and Application Management start links. The URL fallback below applies to this variant.
 
 ## Slate Sandbox setup

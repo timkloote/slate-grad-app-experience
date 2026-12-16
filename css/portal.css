@@ -163,7 +163,8 @@ h3 {
 
 .tab .view {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: .4rem;
   align-items: center;
   font-size: 11px;
   color: #555;
