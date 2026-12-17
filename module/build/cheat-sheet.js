@@ -1,6 +1,4 @@
 // Explicit allowlist. Keep identifiers, decision text, free text and document links out.
-import { compile } from 'sass';
-import { fileURLToPath } from 'node:url';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const index = JSON.parse(await readFile(new URL('field-index.json',import.meta.url),'utf8'));
@@ -89,8 +87,6 @@ function sheet(demo) {
 </section>`;
 }
 
-// Include the same scoped styles in the pasted Sandbox part for stale asset caches.
-const styles = compile(fileURLToPath(new URL('../scss/_cheat-sheet.scss', import.meta.url)), { style: 'compressed' }).css;
 for (const demo of [true, false]) {
   const folder = new URL(demo ? '../slate-cheat-sheet/' : '../dist/staging/', import.meta.url);
   const file = new URL(demo ? 'preview.html' : 'slate-cheat-sheet.html', folder);
@@ -100,7 +96,6 @@ for (const demo of [true, false]) {
   const html = `<html xmlns="http://www.w3.org/1999/xhtml">
 <head>${head}</head>
 <body>
-${demo ? '' : '<style type="text/css">' + styles + '</style>'}
 ${sheet(demo)}
 </body>
 </html>
