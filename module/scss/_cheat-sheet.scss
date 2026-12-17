@@ -1,0 +1,22 @@
+.nu-probe {
+  max-width: 960px;
+  margin: auto;
+  padding: clamp(12px,3vw,32px);
+  background: white;
+  color: #242424;
+  font: 1rem/1.5 system-ui, sans-serif;
+  [hidden], .probe-app ~ .probe-no-apps { display: none !important; }
+  .probe-warning { display:block; background:#fff3d6; padding:1rem; border-left:4px solid #a31627; }
+  h2, h3, h4 { margin: 1.5rem 0 .5rem; }
+  p { margin: .5rem 0 1rem; }
+  .probe-tools { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
+  input, select { font:inherit; padding:.4rem; max-width:100%; }
+  label { min-width:0; }
+  table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:.9rem; }
+  th, td { padding:.55rem; text-align:left; border-bottom:1px solid #ddd; overflow-wrap:anywhere; }
+  thead { background:#292929; color:white; }
+  tbody th { font-weight:400; }
+  small { display:block; color:#555; }
+  [data-state="blank"] { color:#666; background:#f5f5f5; }
+  [data-state="literal"] { color:#942032; background:#fff1f2; }
+}

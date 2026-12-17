@@ -44,3 +44,14 @@ The build regenerates the preview from the Liquid template. Only the selector te
 Open the [journey preview](application-journey/preview.html) to compare milestones and column positions. See [Slate setup](application-journey/README.md) for the two proposed exports.
 
 Use `col-12` on a standalone part for the full content row or add it to `col-left` or `col-right` to fill the corresponding stack. The class is available to all modules.
+
+## Slate field cheat sheet
+
+Use the [local sample](slate-cheat-sheet/preview.html) to see the controls. Copy the source of [the staging part](dist/staging/slate-cheat-sheet.html) into a staff-restricted test view using the same linked queries as the target module. Apply `col-12` and the shared assets. A staging URL alone does not restrict access. Limit the part to authorized staff and synthetic records before saving. Remove the part after testing.
+
+1. Find `journey_` to check the two proposed inputs. Compare program and campus before and after switching records. A value like N or 0 still counts as a result.
+2. Check the apps groups separately. A loop variable such as `result.campus` has meaning only within its own application row. Presence checks use Liquid so the underlying value is omitted from the returned HTML.
+3. For blanks, compare another synthetic record and inspect the portal method's linked query and export names. A blank alone cannot prove an export is missing. Unresolved markup means template text reached the browser. If the whole part fails to render, test one group at a time in the Slate editor.
+4. Add additional approved fields in `build/cheat-sheet.js` and rebuild. Only use display-safe exports. Use presence checks for fields whose actual values should stay out of HTML. Keep personal data, notes, decision details and document URLs out of this part.
+
+The field list comes from Main View, Enrollment and FCE templates plus the proposed journey and selector fields. It cannot enumerate every export configured in Slate. See [Technolutions export guidance](https://knowledge.technolutions.net/v1/docs/adding-and-configuring-exports).

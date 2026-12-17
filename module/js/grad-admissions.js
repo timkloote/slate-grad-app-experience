@@ -1,3 +1,4 @@
+import { initCheatSheets } from './cheat-sheet.js';
 import { initApplicationJourneys } from './application-journey.js';
 import { initApplicantIds } from './applicant-id.js';
 
@@ -441,6 +442,7 @@ import { initApplicantIds } from './applicant-id.js';
     initPortalColumns();
     initApplicationSelector();
     initApplicationJourneys();
+    initCheatSheets();
     initNavigation();
     initApplicantIds(document);
     void initGlobalLibraries();

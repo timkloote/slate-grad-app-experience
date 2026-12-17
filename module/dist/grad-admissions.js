@@ -1,4 +1,41 @@
 (() => {
+  // js/cheat-sheet.js
+  function initCheatSheets() {
+    for (const root of document.querySelectorAll(".nu-probe")) {
+      let update = function() {
+        const term = search.value.trim().toLowerCase();
+        let count = 0;
+        for (const { row, state, key } of rows) {
+          row.hidden = !key.toLowerCase().includes(term) || Boolean(filter.value && filter.value !== state);
+          if (!row.hidden) count++;
+        }
+        for (const group of groups) group.hidden = !group.querySelector("tbody tr:not([hidden])");
+        root.querySelector(".probe-collection").hidden = apps.length ? !root.querySelector(".probe-app:not([hidden])") : Boolean(term || filter.value);
+        tools.querySelector('[role="status"]').textContent = `${count} of ${rows.length} rows`;
+      };
+      const tools = root.querySelector(".probe-tools");
+      if (!tools || !tools.hidden) continue;
+      const search = tools.querySelector("input");
+      const filter = tools.querySelector("select");
+      const groups = [...root.querySelectorAll(".probe-group")];
+      const apps = root.querySelectorAll(".probe-app");
+      apps.forEach((app, i) => {
+        app.querySelector("h4").textContent = "Application " + (i + 1);
+      });
+      const rows = Array.from(root.querySelectorAll(".probe-value"), (cell) => {
+        const text = cell.textContent.trim();
+        const state = !text ? "blank" : /{{|{%/.test(text) ? "literal" : "value";
+        if (state !== "value") cell.textContent = state === "blank" ? "Blank" : "Unresolved markup";
+        cell.dataset.state = state;
+        return { row: cell.closest("tr"), state, key: cell.closest("tr").querySelector("code").textContent };
+      });
+      tools.hidden = false;
+      search.addEventListener("input", update);
+      filter.addEventListener("change", update);
+      update();
+    }
+  }
+
   // js/application-journey.js
   var journeys = {
     standard: ["Started", "Submitted", "Review", "Decision", "Enroll", "Registered"],
@@ -480,6 +517,7 @@
       initPortalColumns();
       initApplicationSelector();
       initApplicationJourneys();
+      initCheatSheets();
       initNavigation();
       initApplicantIds(document);
       void initGlobalLibraries();

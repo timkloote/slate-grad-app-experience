@@ -1,0 +1,66 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Slate field cheat sheet</title><link rel="stylesheet" href="../dist/grad-admissions.css" />
+<script defer="defer" src="../dist/grad-admissions.js"></script></head>
+<body>
+<section class="nu-probe" aria-label="Slate merge field checks">
+  <strong class="probe-warning">Local example only. All results are fictional.</strong>
+  <h2>Slate field cheat sheet</h2>
+  <p>Switch applications and compare these results with the program on the selected card. A blank result can mean an empty record or an unavailable export. Check the linked query to tell which.</p>
+  <p>Presence only means a value was supplied. Even “No” or zero counts as present.</p>
+  <div class="probe-tools" hidden="hidden">
+    <label>Find a field <input type="search" placeholder="Try campus" /></label>
+    <label>Show <select><option value="">All results</option><option value="value">Has a result</option><option value="blank">Blank</option><option value="literal">Unresolved markup</option></select></label>
+    <strong role="status"></strong>
+  </div>
+  <div class="probe-group"><h3>Journey inputs</h3><p>Proposed exports for the selected application. Check these first when the tracker shows sample progress.</p><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>journey_path</code></th><td class="probe-value">standard</td></tr>
+<tr><th scope="row"><code>journey_step</code></th><td class="probe-value">3</td></tr>
+<tr><th scope="row"><code>current_application_guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr></tbody></table></div>
+<div class="probe-group"><h3>Program and term</h3><p>Names found in existing Main View templates. Compare these with the selected card.</p><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>program</code></th><td class="probe-value">Information Systems</td></tr>
+<tr><th scope="row"><code>college</code></th><td class="probe-value">College of Engineering</td></tr>
+<tr><th scope="row"><code>major</code></th><td class="probe-value">Information Systems</td></tr>
+<tr><th scope="row"><code>concentration</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code>degree</code></th><td class="probe-value">MS</td></tr>
+<tr><th scope="row"><code>degree_category</code></th><td class="probe-value">Master’s</td></tr>
+<tr><th scope="row"><code>college_category</code></th><td class="probe-value">Engineering</td></tr>
+<tr><th scope="row"><code>campus</code></th><td class="probe-value">Toronto</td></tr>
+<tr><th scope="row"><code>nu_campus</code></th><td class="probe-value">Toronto</td></tr>
+<tr><th scope="row"><code>modality</code></th><td class="probe-value">On campus</td></tr>
+<tr><th scope="row"><code>round_key</code></th><td class="probe-value">example-round</td></tr>
+<tr><th scope="row"><code>start-term</code></th><td class="probe-value">Spring 2027</td></tr>
+<tr><th scope="row"><code>enroll-term</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code>enrollterm_exists</code></th><td class="probe-value">N</td></tr></tbody></table></div>
+<div class="probe-group"><h3>Application and checklist</h3><p>Existing Main View references. Confirm each value’s meaning before using it to advance the journey.</p><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>app_type4</code></th><td class="probe-value">Graduate</td></tr>
+<tr><th scope="row"><code>global_pathway</code></th><td class="probe-value">N</td></tr>
+<tr><th scope="row"><code>pba</code></th><td class="probe-value">N</td></tr>
+<tr><th scope="row"><code>awaiting_materials</code></th><td class="probe-value">N</td></tr>
+<tr><th scope="row"><code>admit_checklist</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code>enrollment_status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code>accept_admission.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code>deposit_fee.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code>final_official_transcript.status</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code>my_neu_account.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr></tbody></table></div>
+<div class="probe-group"><h3>Other views</h3><p>Referenced in the Enrollment or FCE view. These may be unavailable in Main View.</p><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>deposit_status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code>fce_checklist_flags</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr></tbody></table></div>
+  <div class="probe-collection"><h3>Application selector</h3>
+  <p>Each group comes from one row of the apps loop. The result fields belong to that row. The journey inputs above belong to the page.</p>
+  <div class="probe-group probe-app"><h4>Application</h4><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">Information Systems</td></tr>
+<tr><th scope="row"><code>result.college</code></th><td class="probe-value">College of Engineering</td></tr>
+<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Toronto</td></tr>
+<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Spring 2027</td></tr>
+<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code>result.status_label</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr></tbody></table></div><div class="probe-group probe-app"><h4>Application</h4><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">MBA</td></tr>
+<tr><th scope="row"><code>result.college</code></th><td class="probe-value">School of Business</td></tr>
+<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Boston</td></tr>
+<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Fall 2027</td></tr>
+<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code>result.status_label</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr></tbody></table></div>
+  <p class="probe-no-apps">No application rows returned. Check the apps export and eligibility filters.</p>
+  </div>
+</section>
+</body>
+</html>

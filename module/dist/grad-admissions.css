@@ -3181,6 +3181,75 @@ footer ul {
   display: none;
 }
 
+.nu-probe {
+  max-width: 960px;
+  margin: auto;
+  padding: clamp(12px, 3vw, 32px);
+  background: white;
+  color: #242424;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+.nu-probe [hidden], .nu-probe .probe-app ~ .probe-no-apps {
+  display: none !important;
+}
+.nu-probe .probe-warning {
+  display: block;
+  background: #fff3d6;
+  padding: 1rem;
+  border-left: 4px solid #a31627;
+}
+.nu-probe h2, .nu-probe h3, .nu-probe h4 {
+  margin: 1.5rem 0 0.5rem;
+}
+.nu-probe p {
+  margin: 0.5rem 0 1rem;
+}
+.nu-probe .probe-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+.nu-probe input, .nu-probe select {
+  font: inherit;
+  padding: 0.4rem;
+  max-width: 100%;
+}
+.nu-probe label {
+  min-width: 0;
+}
+.nu-probe table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.nu-probe th, .nu-probe td {
+  padding: 0.55rem;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  overflow-wrap: anywhere;
+}
+.nu-probe thead {
+  background: #292929;
+  color: white;
+}
+.nu-probe tbody th {
+  font-weight: 400;
+}
+.nu-probe small {
+  display: block;
+  color: #555;
+}
+.nu-probe [data-state=blank] {
+  color: #666;
+  background: #f5f5f5;
+}
+.nu-probe [data-state=literal] {
+  color: #942032;
+  background: #fff1f2;
+}
+
 /* ==========================================================================
    Slate content modules
 
