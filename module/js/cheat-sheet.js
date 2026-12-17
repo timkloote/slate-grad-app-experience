@@ -2,16 +2,24 @@
 export function initCheatSheets() {
   for (const root of document.querySelectorAll('.nu-probe')) {
     const tools = root.querySelector('.probe-tools');
-    if (!tools || !tools.hidden) continue;
+    if (!tools || tools.dataset.ready) continue;
+    tools.dataset.ready = 'true';
     const search = tools.querySelector('input');
     const filter = tools.querySelector('select');
     const groups = [...root.querySelectorAll('.probe-group')];
     const apps = root.querySelectorAll('.probe-app');
-    apps.forEach((app,i) => { app.querySelector('h4').textContent = 'Application ' + (i+1); });
+    apps.forEach((app,i) => {
+      const program = app.querySelector('.probe-value').textContent.trim();
+      app.querySelector('h4').textContent = 'Application ' + (i+1) +
+        (program && !program.includes('{{') ? ' — ' + program : '');
+    });
     const rows = Array.from(root.querySelectorAll('.probe-value'), cell => {
       const text = cell.textContent.trim();
       const state = !text ? 'blank' : /{{|{%/.test(text) ? 'literal' : 'value';
-      if (state !== 'value') cell.textContent = state === 'blank' ? 'Blank' : 'Unresolved markup';
+      const badge = document.createElement('span');
+      badge.className = 'probe-result';
+      badge.textContent = state === 'value' ? text : state === 'blank' ? 'Blank' : 'Unresolved markup';
+      cell.replaceChildren(badge);
       cell.dataset.state = state;
       return { row: cell.closest('tr'), state, key: cell.closest('tr').querySelector('code').textContent };
     });

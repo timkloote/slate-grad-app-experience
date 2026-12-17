@@ -1,4 +1,6 @@
 // Explicit allowlist. Keep identifiers, decision text, free text and document links out.
+import { compile } from 'sass';
+import { fileURLToPath } from 'node:url';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const groups = [
@@ -38,15 +40,15 @@ function sheet(demo) {
   const card = values => `<div class="probe-group probe-app"><h4>Application</h4>${table(appFields.map((key,i) =>
     field('result.' + key, values[i], i >= 5)).join('\n'))}</div>`;
   return `<section class="nu-probe" aria-label="Slate merge field checks">
+  <div class="probe-head"><h2>Slate field cheat sheet</h2>
   <strong class="probe-warning">${demo ? 'Local example only. All results are fictional.' : 'Staff testing only. Use synthetic records in a restricted Sandbox view.'}</strong>
-  <h2>Slate field cheat sheet</h2>
-  <p>Switch applications and compare these results with the program on the selected card. A blank result can mean an empty record or an unavailable export. Check the linked query to tell which.</p>
-  <p>Presence only means a value was supplied. Even “No” or zero counts as present.</p>
+  </div>
   <div class="probe-tools" hidden="hidden">
     <label>Find a field <input type="search" placeholder="Try campus" /></label>
     <label>Show <select><option value="">All results</option><option value="value">Has a result</option><option value="blank">Blank</option><option value="literal">Unresolved markup</option></select></label>
     <strong role="status"></strong>
   </div>
+  <p class="probe-intro">Switch applications to compare values. Blank can mean an empty record or a missing export. Presence only confirms that a value exists, including zero or “No”.</p>
   ${groups.map(([heading, note, fields]) => `<div class="probe-group"><h3>${heading}</h3><p>${note}</p>${table(fields.map(args => field(...args)).join('\n'))}</div>`).join('\n')}
   <div class="probe-collection"><h3>Application selector</h3>
   <p>Each group comes from one row of the apps loop. The result fields belong to that row. The journey inputs above belong to the page.</p>
@@ -56,6 +58,8 @@ function sheet(demo) {
 </section>`;
 }
 
+// Include the same scoped styles in the pasted Sandbox part for stale asset caches.
+const styles = compile(fileURLToPath(new URL('../scss/_cheat-sheet.scss', import.meta.url)), { style: 'compressed' }).css;
 for (const demo of [true, false]) {
   const folder = new URL(demo ? '../slate-cheat-sheet/' : '../dist/staging/', import.meta.url);
   const file = new URL(demo ? 'preview.html' : 'slate-cheat-sheet.html', folder);
@@ -65,6 +69,7 @@ for (const demo of [true, false]) {
   const html = `<html xmlns="http://www.w3.org/1999/xhtml">
 <head>${head}</head>
 <body>
+${demo ? '' : '<style type="text/css">' + styles + '</style>'}
 ${sheet(demo)}
 </body>
 </html>

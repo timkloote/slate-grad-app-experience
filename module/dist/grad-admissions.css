@@ -3181,73 +3181,210 @@ footer ul {
   display: none;
 }
 
-.nu-probe {
-  max-width: 960px;
-  margin: auto;
-  padding: clamp(12px, 3vw, 32px);
-  background: white;
-  color: #242424;
-  font: 1rem/1.5 system-ui, sans-serif;
+:is(#content .nu-probe, .nu-probe) {
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 1060px;
+  margin: 0 auto;
+  background: #f4f5f6;
+  border: 1px solid #d9dde2;
+  color: #1e252c;
+  font: 15px/1.5 system-ui, sans-serif;
+  text-align: left;
 }
-.nu-probe [hidden], .nu-probe .probe-app ~ .probe-no-apps {
+:is(#content .nu-probe, .nu-probe) *, :is(#content .nu-probe, .nu-probe) *::before, :is(#content .nu-probe, .nu-probe) *::after {
+  box-sizing: border-box;
+}
+:is(#content .nu-probe, .nu-probe) [hidden], :is(#content .nu-probe, .nu-probe) .probe-app ~ .probe-no-apps {
   display: none !important;
 }
-.nu-probe .probe-warning {
-  display: block;
-  background: #fff3d6;
-  padding: 1rem;
-  border-left: 4px solid #a31627;
+:is(#content .nu-probe, .nu-probe) .probe-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 24px;
+  background: #1b2026;
+  border-top: 5px solid #d41b2c;
+  color: white;
 }
-.nu-probe h2, .nu-probe h3, .nu-probe h4 {
-  margin: 1.5rem 0 0.5rem;
+:is(#content .nu-probe, .nu-probe) h2 {
+  font: 600 25px/1.25 system-ui, sans-serif;
+  color: white;
+  margin: 0;
+  letter-spacing: -0.5px;
 }
-.nu-probe p {
-  margin: 0.5rem 0 1rem;
+:is(#content .nu-probe, .nu-probe) .probe-warning {
+  font: 500 13px/1.5 system-ui, sans-serif;
+  color: #f4f5f6;
+  max-width: 36ch;
 }
-.nu-probe .probe-tools {
+:is(#content .nu-probe, .nu-probe) .probe-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
+  gap: 12px;
+  align-items: end;
+  padding: 16px 24px;
+  background: white;
+  border-bottom: 1px solid #d9dde2;
 }
-.nu-probe input, .nu-probe select {
-  font: inherit;
-  padding: 0.4rem;
-  max-width: 100%;
-}
-.nu-probe label {
+:is(#content .nu-probe, .nu-probe) label, :is(#content .nu-probe, .nu-probe) [role=status] {
+  display: block;
   min-width: 0;
+  font: 600 13px/1.5 system-ui, sans-serif;
+  color: #303943;
 }
-.nu-probe table {
+:is(#content .nu-probe, .nu-probe) label {
+  flex: 1 1 175px;
+}
+:is(#content .nu-probe, .nu-probe) label:first-child {
+  flex: 2 1 240px;
+}
+:is(#content .nu-probe, .nu-probe) [role=status] {
+  padding: 9px 0;
+}
+:is(#content .nu-probe, .nu-probe) input[type=search], :is(#content .nu-probe, .nu-probe) select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 40px;
+  margin: 4px 0 0;
+  padding: 6px 10px;
+  color: #242424;
+  background: #fff;
+  border: 1px solid #929aa5;
+  border-radius: 5px;
+  font: 400 15px/1.4 system-ui, sans-serif;
+}
+:is(#content .nu-probe, .nu-probe) input[type=search]:focus-visible, :is(#content .nu-probe, .nu-probe) select:focus-visible {
+  outline: 2px solid #164b88;
+  outline-offset: 2px;
+}
+:is(#content .nu-probe, .nu-probe) p {
+  margin: 0;
+  color: #4e5864;
+  font: 400 14px/1.5 system-ui, sans-serif;
+}
+:is(#content .nu-probe, .nu-probe) .probe-intro, :is(#content .nu-probe, .nu-probe) .probe-collection {
+  margin: 18px 24px;
+}
+:is(#content .nu-probe, .nu-probe) .probe-group {
+  margin: 16px 24px 22px;
+  background: white;
+  border: 1px solid #d9dde2;
+  border-radius: 8px;
+  overflow: hidden;
+}
+:is(#content .nu-probe, .nu-probe) .probe-group p {
+  padding: 0 18px 14px;
+}
+:is(#content .nu-probe, .nu-probe) .probe-app {
+  margin-inline: 0;
+}
+:is(#content .nu-probe, .nu-probe) h3, :is(#content .nu-probe, .nu-probe) h4 {
+  margin: 0;
+  padding: 16px 18px 5px;
+  font: 650 18px/1.35 system-ui, sans-serif;
+  color: #1b2026;
+  overflow-wrap: anywhere;
+}
+:is(#content .nu-probe, .nu-probe) .probe-collection > h3 {
+  padding: 0 0 6px;
+}
+:is(#content .nu-probe, .nu-probe) h4 {
+  font-size: 16px;
+  padding-block: 14px;
+}
+:is(#content .nu-probe, .nu-probe) table {
   width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  margin: 0;
+  border: 0;
 }
-.nu-probe th, .nu-probe td {
-  padding: 0.55rem;
+:is(#content .nu-probe, .nu-probe) th, :is(#content .nu-probe, .nu-probe) td {
+  width: 50%;
+  border: 0;
+  border-top: 1px solid #e3e7ea;
+  background: white;
+  color: #1e252c;
+  font: 500 14px/1.45 system-ui, sans-serif;
+  padding: 10px 18px;
   text-align: left;
-  border-bottom: 1px solid #ddd;
+  vertical-align: middle;
   overflow-wrap: anywhere;
+  white-space: normal;
 }
-.nu-probe thead {
-  background: #292929;
-  color: white;
+:is(#content .nu-probe, .nu-probe) thead th {
+  background: #edf0f3;
+  color: #435060;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  padding-block: 8px;
 }
-.nu-probe tbody th {
-  font-weight: 400;
+:is(#content .nu-probe, .nu-probe) tbody tr:hover > * {
+  background: #f8f9fb;
 }
-.nu-probe small {
-  display: block;
-  color: #555;
+:is(#content .nu-probe, .nu-probe) code {
+  font: 500 13px/1.5 Menlo, Consolas, monospace;
+  color: #253f5e;
+  white-space: normal;
+  background: transparent;
+  padding: 0;
 }
-.nu-probe [data-state=blank] {
-  color: #666;
-  background: #f5f5f5;
+:is(#content .nu-probe, .nu-probe) small {
+  display: inline-block;
+  color: #596675;
+  font: 400 12px/1.4 system-ui, sans-serif;
 }
-.nu-probe [data-state=literal] {
-  color: #942032;
-  background: #fff1f2;
+:is(#content .nu-probe, .nu-probe) .probe-result, :is(#content .nu-probe, .nu-probe) .probe-value:empty::after {
+  display: inline-block;
+  max-width: 100%;
+  border-radius: 5px;
+  padding: 3px 9px;
+  background: #e2f4eb;
+  color: #13533e;
+  font-size: 13px;
+  font-weight: 600;
+}
+:is(#content .nu-probe, .nu-probe) .probe-value:empty::after {
+  content: "Blank";
+}
+:is(#content .nu-probe, .nu-probe) [data-state=blank] .probe-result, :is(#content .nu-probe, .nu-probe) .probe-value:empty::after {
+  background: #eff0f2;
+  color: #505967;
+}
+:is(#content .nu-probe, .nu-probe) [data-state=literal] .probe-result {
+  background: #fff0d6;
+  color: #834407;
+}
+@container (max-width: 540px) {
+  :is(#content .nu-probe, .nu-probe) .probe-head, :is(#content .nu-probe, .nu-probe) .probe-tools {
+    padding: 14px;
+  }
+  :is(#content .nu-probe, .nu-probe) .probe-intro, :is(#content .nu-probe, .nu-probe) .probe-collection, :is(#content .nu-probe, .nu-probe) .probe-group {
+    margin-inline: 10px;
+  }
+  :is(#content .nu-probe, .nu-probe) .probe-app {
+    margin-inline: 0;
+  }
+  :is(#content .nu-probe, .nu-probe) th, :is(#content .nu-probe, .nu-probe) td, :is(#content .nu-probe, .nu-probe) h3, :is(#content .nu-probe, .nu-probe) h4, :is(#content .nu-probe, .nu-probe) .probe-group p {
+    padding-inline: 10px;
+  }
+  :is(#content .nu-probe, .nu-probe) code {
+    font-size: 12px;
+  }
+  :is(#content .nu-probe, .nu-probe) small {
+    display: block;
+  }
+  :is(#content .nu-probe, .nu-probe) [role=status] {
+    padding: 0;
+  }
 }
 
 /* ==========================================================================

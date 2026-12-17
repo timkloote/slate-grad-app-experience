@@ -3,16 +3,17 @@
 <title>Slate field cheat sheet</title><link rel="stylesheet" href="../dist/grad-admissions.css" />
 <script defer="defer" src="../dist/grad-admissions.js"></script></head>
 <body>
+
 <section class="nu-probe" aria-label="Slate merge field checks">
+  <div class="probe-head"><h2>Slate field cheat sheet</h2>
   <strong class="probe-warning">Local example only. All results are fictional.</strong>
-  <h2>Slate field cheat sheet</h2>
-  <p>Switch applications and compare these results with the program on the selected card. A blank result can mean an empty record or an unavailable export. Check the linked query to tell which.</p>
-  <p>Presence only means a value was supplied. Even “No” or zero counts as present.</p>
+  </div>
   <div class="probe-tools" hidden="hidden">
     <label>Find a field <input type="search" placeholder="Try campus" /></label>
     <label>Show <select><option value="">All results</option><option value="value">Has a result</option><option value="blank">Blank</option><option value="literal">Unresolved markup</option></select></label>
     <strong role="status"></strong>
   </div>
+  <p class="probe-intro">Switch applications to compare values. Blank can mean an empty record or a missing export. Presence only confirms that a value exists, including zero or “No”.</p>
   <div class="probe-group"><h3>Journey inputs</h3><p>Proposed exports for the selected application. Check these first when the tracker shows sample progress.</p><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>journey_path</code></th><td class="probe-value">standard</td></tr>
 <tr><th scope="row"><code>journey_step</code></th><td class="probe-value">3</td></tr>
 <tr><th scope="row"><code>current_application_guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr></tbody></table></div>
