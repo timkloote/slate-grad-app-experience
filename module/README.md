@@ -55,3 +55,7 @@ Use the [local sample](slate-cheat-sheet/preview.html) to see the controls. Copy
 4. Add additional approved fields in `build/cheat-sheet.js` and rebuild. Only use display-safe exports. Use presence checks for fields whose actual values should stay out of HTML. Keep personal data, notes, decision details and document URLs out of this part.
 
 The field list comes from Main View, Enrollment and FCE templates plus the proposed journey and selector fields. It cannot enumerate every export configured in Slate. See [Technolutions export guidance](https://knowledge.technolutions.net/v1/docs/adding-and-configuring-exports).
+
+The comparison reads the active selector card and compares available display fields with the page. It prefers `enroll-term` and falls back to `start-term`. A likely row requires a matching program, at least one matching college, campus or term, and no conflicting populated fields. Confirm identity in Slate before relying on it. The preview intentionally selects card 1 while the page resembles row 13.
+
+Search the separate template reference by field name or source folder. Refresh its snapshot with `node module/build/index-fields.js` from the project root when the sibling slate-modules checkout changes, then rebuild. The regular build uses the checked-in snapshot.

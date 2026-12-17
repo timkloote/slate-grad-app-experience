@@ -122,3 +122,17 @@
     [role="status"] { padding: 0; }
   }
 }
+
+:is(#content .nu-probe, .nu-probe) {
+  > h2 { color: #1b2026; }
+  .probe-head { background: #1b2026 !important; }
+  .probe-head h2 { color: white !important; }
+  summary { padding: 14px 18px; font-weight: 650; cursor: pointer; overflow-wrap: anywhere; }
+  summary:hover { background: #eef2f6; }
+  .probe-check { border-left: 5px solid #536b80; }
+  .probe-check.has-conflict { border-color: #9b5200; background: #fff6e3; }
+  .probe-check p:last-child { font-weight: 650; color: #272d33; }
+  .probe-index label { display: block; margin: 0 18px 14px; }
+  .probe-index input { width: 100%; padding: 8px; border: 1px solid #8995a1; }
+  small { display: block; }
+}

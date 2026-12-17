@@ -3387,6 +3387,48 @@ footer ul {
   }
 }
 
+:is(#content .nu-probe, .nu-probe) > h2 {
+  color: #1b2026;
+}
+:is(#content .nu-probe, .nu-probe) .probe-head {
+  background: #1b2026 !important;
+}
+:is(#content .nu-probe, .nu-probe) .probe-head h2 {
+  color: white !important;
+}
+:is(#content .nu-probe, .nu-probe) summary {
+  padding: 14px 18px;
+  font-weight: 650;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+:is(#content .nu-probe, .nu-probe) summary:hover {
+  background: #eef2f6;
+}
+:is(#content .nu-probe, .nu-probe) .probe-check {
+  border-left: 5px solid #536b80;
+}
+:is(#content .nu-probe, .nu-probe) .probe-check.has-conflict {
+  border-color: #9b5200;
+  background: #fff6e3;
+}
+:is(#content .nu-probe, .nu-probe) .probe-check p:last-child {
+  font-weight: 650;
+  color: #272d33;
+}
+:is(#content .nu-probe, .nu-probe) .probe-index label {
+  display: block;
+  margin: 0 18px 14px;
+}
+:is(#content .nu-probe, .nu-probe) .probe-index input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #8995a1;
+}
+:is(#content .nu-probe, .nu-probe) small {
+  display: block;
+}
+
 /* ==========================================================================
    Slate content modules
 
