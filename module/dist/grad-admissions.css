@@ -3216,7 +3216,7 @@ footer ul {
   border-bottom: 1px solid var(--rule);
   padding-bottom: 12px;
 }
-:is(#content .nu-probe, .nu-probe) p, :is(#content .nu-probe, .nu-probe) .probe-warning, :is(#content .nu-probe, .nu-probe) small, :is(#content .nu-probe, .nu-probe) label, :is(#content .nu-probe, .nu-probe) .probe-tools strong {
+:is(#content .nu-probe, .nu-probe) p, :is(#content .nu-probe, .nu-probe) .probe-warning, :is(#content .nu-probe, .nu-probe) small {
   margin: 0;
   color: #505d69;
   font: 400 13px/1.5 system-ui, sans-serif;
@@ -3234,35 +3234,8 @@ footer ul {
 :is(#content .nu-probe, .nu-probe) .has-conflict p:last-child {
   color: #874200;
 }
-:is(#content .nu-probe, .nu-probe) .probe-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 10px;
-  margin: 20px 0 8px;
-}
-:is(#content .nu-probe, .nu-probe) label {
-  display: block;
-  min-width: 0;
-}
-:is(#content .nu-probe, .nu-probe) .probe-tools label:first-child {
-  flex: 1 1 260px;
-}
-:is(#content .nu-probe, .nu-probe) .probe-tools strong {
-  padding-bottom: 7px;
-  font-family: var(--mono);
-}
-:is(#content .nu-probe, .nu-probe) input, :is(#content .nu-probe, .nu-probe) select {
-  display: block;
-  margin: 4px 0 0;
-  padding: 5px 8px;
-  width: 100%;
-  height: 34px;
-  border: 1px solid #8995a1;
-  border-radius: 2px;
-  background: white;
-  color: inherit;
-  font: 14px system-ui, sans-serif;
+:is(#content .nu-probe, .nu-probe) .probe-intro {
+  margin-top: 16px;
 }
 :is(#content .nu-probe, .nu-probe) table {
   width: 100%;
@@ -3333,9 +3306,6 @@ footer ul {
 }
 :is(#content .nu-probe, .nu-probe) summary:hover {
   color: #184f87;
-}
-:is(#content .nu-probe, .nu-probe) .probe-index label {
-  margin-top: 10px;
 }
 
 /* ==========================================================================

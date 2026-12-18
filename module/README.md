@@ -47,18 +47,18 @@ Use `col-12` on a standalone part for the full content row or add it to `col-lef
 
 ## Slate field cheat sheet
 
-Use the [local sample](slate-cheat-sheet/preview.html) to see the controls. Copy the source of [the staging part](dist/staging/slate-cheat-sheet.html) into a staff-restricted test view using the same linked queries as the target module. Apply `col-12` and the shared assets. A staging URL alone does not restrict access. Limit the part to authorized staff and synthetic records before saving. Remove the part after testing.
+Use the [local sample](slate-cheat-sheet/preview.html) to explore the field groups. Copy the source of [the staging part](dist/staging/slate-cheat-sheet.html) into a staff-restricted test view using the same linked queries as the target module. Apply `col-12` and the shared assets. A staging URL alone does not restrict access. Limit the part to authorized staff and synthetic records before saving. Remove the part after testing.
 
-1. Find `journey_` to check the two proposed inputs. Compare program and campus before and after switching records. A value like N or 0 still counts as a result.
+1. Compare program and campus before and after switching records. A value like N or 0 still counts as a result.
 2. Check the apps groups separately. A loop variable such as `result.campus` has meaning only within its own application row. Presence checks use Liquid so the underlying value is omitted from the returned HTML.
 3. For blanks, compare another synthetic record and inspect the portal method's linked query and export names. A blank alone cannot prove an export is missing. Unresolved markup means template text reached the browser. If the whole part fails to render, test one group at a time in the Slate editor.
 4. Add additional approved fields in `build/cheat-sheet.js` and rebuild. Only use display-safe exports. Use presence checks for fields whose actual values should stay out of HTML. Keep personal data, notes, decision details and document URLs out of this part.
 
-The field list comes from Main View, Enrollment and FCE templates plus the proposed journey and selector fields. It cannot enumerate every export configured in Slate. See [Technolutions export guidance](https://knowledge.technolutions.net/v1/docs/adding-and-configuring-exports).
+The field list comes from Main View, Enrollment and FCE templates plus Transactions and proposed export names. It cannot enumerate every export configured in Slate. See [Technolutions export guidance](https://knowledge.technolutions.net/v1/docs/adding-and-configuring-exports).
 
 The comparison reads the active selector card and compares available display fields with the page. It prefers `enroll-term` and falls back to `start-term`. A likely row requires a matching program, at least one matching college, campus or term, and no conflicting populated fields. Confirm identity in Slate before relying on it. The preview intentionally selects card 1 while the page resembles row 13.
 
-Search the separate template reference by field name or source folder. Refresh its snapshot with `node module/build/index-fields.js` from the project root when the sibling slate-modules checkout changes, then rebuild. The regular build uses the checked-in snapshot.
+The separate template reference lists field names and source folders. Possible additional exports are suggested aliases only. Confirm them against the linked query. Refresh its snapshot with `node module/build/index-fields.js` from the project root when the sibling slate-modules checkout changes, then rebuild. The regular build uses the checked-in snapshot.
 
 ## Hide an experimental module
 

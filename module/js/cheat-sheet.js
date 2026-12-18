@@ -1,24 +1,14 @@
 // Inspect only the inline results of the review part. No network or storage.
 export function initCheatSheets() {
   for (const root of document.querySelectorAll('.nu-probe')) {
-    const tools = root.querySelector('.probe-tools');
-    if (!tools || tools.dataset.ready) continue;
-    tools.dataset.ready = 'true';
+    if (root.dataset.probeReady) continue;
+    root.dataset.probeReady = 'true';
     // Restore the literal expression if a Slate editor normalized the entities.
     for (const code of root.querySelectorAll('code[data-key]')) {
       code.textContent = '{{' + code.dataset.key + '}}';
     }
-    const search = tools.querySelector('input');
-    const filter = tools.querySelector('select');
-    const groups = [...root.querySelectorAll('.probe-group:not(.probe-index):not(.probe-check)')];
     const apps = [...root.querySelectorAll('.probe-app')];
-    apps.forEach((app,i) => {
-      if (!app.querySelector('h4')) return;
-      const program = app.querySelector('.probe-value').textContent.trim();
-      app.querySelector('h4').textContent = 'Application ' + (i+1) +
-        (program && !program.includes('{{') ? ' — ' + program : '');
-    });
-    const rows = Array.from(root.querySelectorAll('.probe-value'), cell => {
+    for (const cell of root.querySelectorAll('.probe-value')) {
       const text = cell.textContent.trim();
       const state = !text ? 'blank' : /{{|{%/.test(text) ? 'literal' : 'value';
       const badge = document.createElement('span');
@@ -26,37 +16,8 @@ export function initCheatSheets() {
       badge.textContent = state === 'value' ? text : state === 'blank' ? 'Blank' : 'Unresolved markup';
       cell.replaceChildren(badge);
       cell.dataset.state = state;
-      return { row: cell.closest('tr'), state, key: cell.closest('tr').querySelector('code').textContent + ' ' + badge.textContent };
-    });
-    compareApplications(root, apps);
-    const index = root.querySelector('.probe-index');
-    index?.querySelector('input').addEventListener('input',event => {
-      const term = event.target.value.trim().toLowerCase();
-      for (const row of index.querySelectorAll('tbody tr')) row.hidden = !row.textContent.toLowerCase().includes(term);
-    });
-    let saved;
-    function update() {
-      const term = search.value.trim().toLowerCase();
-      let count = 0;
-      for (const {row,state,key} of rows) {
-        row.hidden = !key.toLowerCase().includes(term) || Boolean(filter.value && filter.value !== state);
-        if (!row.hidden) count++;
-      }
-      for (const group of groups) group.hidden = !group.querySelector('tbody tr:not([hidden])');
-      if (term || filter.value) {
-        saved ||= apps.map(app => app.open);
-        apps.forEach(app => app.open = !app.hidden);
-      } else if (saved) {
-        apps.forEach((app,i) => app.open = saved[i]);
-        saved = null;
-      }
-      root.querySelector('.probe-collection').hidden = apps.length ? !root.querySelector('.probe-app:not([hidden])') : Boolean(term || filter.value);
-      tools.querySelector('[role="status"]').textContent = `${count} of ${rows.length} rows`;
     }
-    tools.hidden = false;
-    search.addEventListener('input',update);
-    filter.addEventListener('change',update);
-    update();
+    compareApplications(root, apps);
   }
 }
 
@@ -69,7 +30,7 @@ function compareApplications(root, apps) {
     const cell = row.querySelector('.probe-value');
     if (!cell) continue;
     const code = row.querySelector('code');
-    const key = (code.dataset.key || code.textContent.replace(/[{}]/g, '')).split('.').pop();
+    const key = (code.dataset.key || code.textContent.replace(/[{}]/g, '')).replace(/^result\./, '');
     const record = row.closest('.probe-app') || page;
     if (record !== page) record.fields ||= {};
     const values = record === page ? page : record.fields;
