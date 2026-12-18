@@ -23,6 +23,9 @@
       const tools = root.querySelector(".probe-tools");
       if (!tools || tools.dataset.ready) continue;
       tools.dataset.ready = "true";
+      for (const code of root.querySelectorAll("code[data-key]")) {
+        code.textContent = "{{" + code.dataset.key + "}}";
+      }
       const search = tools.querySelector("input");
       const filter = tools.querySelector("select");
       const groups = [...root.querySelectorAll(".probe-group:not(.probe-index):not(.probe-check)")];
@@ -62,7 +65,8 @@
     for (const row of root.querySelectorAll("tbody tr")) {
       const cell = row.querySelector(".probe-value");
       if (!cell) continue;
-      const key = row.querySelector("code").textContent.split(".").pop();
+      const code = row.querySelector("code");
+      const key = (code.dataset.key || code.textContent.replace(/[{}]/g, "")).split(".").pop();
       const record = row.closest(".probe-app") || page;
       if (record !== page) record.fields || (record.fields = {});
       const values = record === page ? page : record.fields;

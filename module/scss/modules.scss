@@ -851,3 +851,23 @@ select {
     color: #000 !important;
   }
 }
+
+// Apply to the outer Slate part. Keep native display modes and conditional
+// visibility intact when the module is enabled.
+.module-show:not([hidden], .module-hide) {
+  opacity: 1;
+  visibility: visible;
+}
+
+.module-hide,
+.part.module-hide {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+// A generated column group has padding even when every part is hidden.
+.portal-columns:has(> div > .part.module-hide):not(:has(> div > .part:not(.module-hide))) {
+  display: none !important;
+}

@@ -43,6 +43,10 @@ const examples = [
   ['Robotics','College of Engineering','Seattle','Fall 2024'],
 ];
 
+// Keep example delimiters out of Slate's Liquid parser.
+const literal = source => source.replaceAll('{', '&#123;').replaceAll('}', '&#125;');
+const mergeCode = key => `<code data-key="${key}">${literal('{{' + key + '}}')}</code>`;
+
 function sheet(demo) {
   function field(key, example, presence = false) {
     const token = '{{' + key + '}}';
@@ -53,20 +57,20 @@ function sheet(demo) {
       : presence
       ? `{% if ${token} == null or ${token} == empty %}{% else %}Present{% endif %}`
       : token;
-    return `<tr><th scope="row"><code>${key}</code>${limited ? ' <small>Limited values</small>' : presence ? ' <small>Presence only</small>' : ''}</th><td class="probe-value">${demo ? example : value}</td></tr>`;
+    return `<tr><th scope="row">${mergeCode(key)}${limited ? ' <small>Limited values</small>' : presence ? ' <small>Presence only</small>' : ''}</th><td class="probe-value">${demo ? example : value}</td></tr>`;
   }
-  const table = rows => `<table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const table = rows => `<table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody>${rows}</tbody></table>`;
   const card = values => `<details class="probe-group probe-app"><summary>Application ${demo ? values[0] : '{{result.program}}'}</summary>${table(appFields.map((key,i) =>
     field('result.' + key, i === 5 ? 'Present' : values[i] || '', ['guid','status_detail','status'].includes(key))).join('\n'))}</details>`;
   return `<section class="nu-probe" aria-label="Slate merge field checks">
-  <div class="probe-head"><h2>Slate field cheat sheet</h2>
+  <div class="probe-head"><h2>Slate Liquid reference</h2>
   <strong class="probe-warning">${demo ? 'Local example only. All results are fictional.' : 'Staff testing only. Use synthetic records in a restricted Sandbox view.'}</strong>
   </div>
   <div class="probe-group probe-check" ${demo ? 'data-example="1"' : ''} hidden="hidden">
     <h3>Application comparison</h3><p></p><p></p><p></p>
   </div>
   <div class="probe-tools"  hidden="hidden">
-    <label>Find a field or value <input type="search" placeholder="Try campus" /></label>
+    <label>Find a field or value <input type="search" placeholder="Search fields and results" /></label>
     <label>Show <select><option value="">All results</option><option value="value">Has a result</option><option value="blank">Blank</option><option value="literal">Unresolved markup</option></select></label>
     <strong role="status"></strong>
   </div>
@@ -74,14 +78,15 @@ function sheet(demo) {
   ${groups.map(([heading, note, fields]) => `<div class="probe-group"><h3>${heading}</h3><p>${note}</p>${table(fields.map(args => field(...args)).join('\n'))}</div>`).join('\n')}
   <div class="probe-collection"><h3>Application selector</h3>
   <p>Each group comes from one row of the apps loop. The result fields belong to that row. Fields from result.status through result.awaiting_materials are candidates to test. Check the apps query for their actual names.</p>
+  <pre><code>${literal('{% for result in {{apps}} %}\n  {{result.program}}\n{% endfor %}')}</code></pre>
   ${demo ? examples.map(card).join('') : '{% for result in {{apps}} %}\n' + card([]) + '\n{% endfor %}'}
   <p class="probe-no-apps">No application rows returned. Check the apps export and eligibility filters.</p>
   </div>
   <details class="probe-group probe-index"><summary>Template reference · ${index.length} names</summary>
     <p>Names found in slate-modules, including loop variables. This list does not test Slate exports.</p>
     <label>Search names or views <input type="search" /></label>
-    <table><thead><tr><th>Name</th><th>Source folders</th></tr></thead><tbody>
-    ${index.map(([key,views]) => `<tr><td><code>${key}</code></td><td>${views}</td></tr>`).join('\n')}
+    <table><thead><tr><th>Liquid expression</th><th>Source folders</th></tr></thead><tbody>
+    ${index.map(([key,views]) => `<tr><td>${mergeCode(key)}</td><td>${views}</td></tr>`).join('\n')}
     </tbody></table>
   </details>
 </section>`;
@@ -91,7 +96,7 @@ for (const demo of [true, false]) {
   const folder = new URL(demo ? '../slate-cheat-sheet/' : '../dist/staging/', import.meta.url);
   const file = new URL(demo ? 'preview.html' : 'slate-cheat-sheet.html', folder);
   const head = demo ? `<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Slate field cheat sheet</title><link rel="stylesheet" href="../dist/grad-admissions.css" />
+<title>Slate Liquid reference</title><link rel="stylesheet" href="../dist/grad-admissions.css" />
 <script defer="defer" src="../dist/grad-admissions.js"></script>` : '<title></title>';
   const html = `<html xmlns="http://www.w3.org/1999/xhtml">
 <head>${head}</head>

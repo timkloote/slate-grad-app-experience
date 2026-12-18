@@ -1,411 +1,414 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Slate field cheat sheet</title><link rel="stylesheet" href="../dist/grad-admissions.css" />
+<title>Slate Liquid reference</title><link rel="stylesheet" href="../dist/grad-admissions.css" />
 <script defer="defer" src="../dist/grad-admissions.js"></script></head>
 <body>
 <section class="nu-probe" aria-label="Slate merge field checks">
-  <div class="probe-head"><h2>Slate field cheat sheet</h2>
+  <div class="probe-head"><h2>Slate Liquid reference</h2>
   <strong class="probe-warning">Local example only. All results are fictional.</strong>
   </div>
   <div class="probe-group probe-check" data-example="1" hidden="hidden">
     <h3>Application comparison</h3><p></p><p></p><p></p>
   </div>
   <div class="probe-tools"  hidden="hidden">
-    <label>Find a field or value <input type="search" placeholder="Try campus" /></label>
+    <label>Find a field or value <input type="search" placeholder="Search fields and results" /></label>
     <label>Show <select><option value="">All results</option><option value="value">Has a result</option><option value="blank">Blank</option><option value="literal">Unresolved markup</option></select></label>
     <strong role="status"></strong>
   </div>
   <p class="probe-intro">Switch applications to compare values. Blank can mean an empty record or a missing export. Presence only confirms that a value exists, including zero or “No”. Limited values show common workflow labels and mask other results as Present. Enrollment status describes attendance.</p>
-  <div class="probe-group"><h3>Journey inputs</h3><p>Proposed exports for the selected application. Check these first when the tracker shows sample progress.</p><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>journey_path</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>journey_step</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>current_application_guid</code> <small>Presence only</small></th><td class="probe-value"></td></tr></tbody></table></div>
-<div class="probe-group"><h3>Program and term</h3><p>Names found in existing Main View templates. Compare these with the selected card.</p><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>program</code></th><td class="probe-value">LLM</td></tr>
-<tr><th scope="row"><code>college</code></th><td class="probe-value">School of Law</td></tr>
-<tr><th scope="row"><code>major</code></th><td class="probe-value">LLM</td></tr>
-<tr><th scope="row"><code>concentration</code></th><td class="probe-value">General</td></tr>
-<tr><th scope="row"><code>degree</code></th><td class="probe-value">Master of Laws (LLM)</td></tr>
-<tr><th scope="row"><code>degree_category</code></th><td class="probe-value">Master’s</td></tr>
-<tr><th scope="row"><code>college_category</code></th><td class="probe-value">School of Law</td></tr>
-<tr><th scope="row"><code>campus</code></th><td class="probe-value">Boston</td></tr>
-<tr><th scope="row"><code>nu_campus</code></th><td class="probe-value">Boston</td></tr>
-<tr><th scope="row"><code>modality</code></th><td class="probe-value">On Ground</td></tr>
-<tr><th scope="row"><code>round_key</code></th><td class="probe-value">PA</td></tr>
-<tr><th scope="row"><code>start-term</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>enroll-term</code></th><td class="probe-value">Fall 2025</td></tr>
-<tr><th scope="row"><code>enrollterm_exists</code></th><td class="probe-value">Y</td></tr></tbody></table></div>
-<div class="probe-group"><h3>Application and checklist</h3><p>Existing Main View references. Confirm each value’s meaning before using it to advance the journey.</p><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>pre-decision_status</code> <small>Limited values</small></th><td class="probe-value">Awaiting Decision</td></tr>
-<tr><th scope="row"><code>phd_pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>app_type4</code></th><td class="probe-value">Regular</td></tr>
-<tr><th scope="row"><code>global_pathway</code></th><td class="probe-value">N</td></tr>
-<tr><th scope="row"><code>pba</code></th><td class="probe-value">N</td></tr>
-<tr><th scope="row"><code>awaiting_materials</code></th><td class="probe-value">N</td></tr>
-<tr><th scope="row"><code>admit_checklist</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>enrollment_status</code></th><td class="probe-value">Full-time</td></tr>
-<tr><th scope="row"><code>accept_admission.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>deposit_fee.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>final_official_transcript.status</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>my_neu_account.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr></tbody></table></div>
-<div class="probe-group"><h3>Other views</h3><p>Referenced in the Transactions, Enrollment or FCE view. These may be unavailable in Main View.</p><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>app_guid</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>deposit_status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>fce_checklist_flags</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr></tbody></table></div>
+  <div class="probe-group"><h3>Journey inputs</h3><p>Proposed exports for the selected application. Check these first when the tracker shows sample progress.</p><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="journey_path">&#123;&#123;journey_path&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="journey_step">&#123;&#123;journey_step&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="current_application_guid">&#123;&#123;current_application_guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr></tbody></table></div>
+<div class="probe-group"><h3>Program and term</h3><p>Names found in existing Main View templates. Compare these with the selected card.</p><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="program">&#123;&#123;program&#125;&#125;</code></th><td class="probe-value">LLM</td></tr>
+<tr><th scope="row"><code data-key="college">&#123;&#123;college&#125;&#125;</code></th><td class="probe-value">School of Law</td></tr>
+<tr><th scope="row"><code data-key="major">&#123;&#123;major&#125;&#125;</code></th><td class="probe-value">LLM</td></tr>
+<tr><th scope="row"><code data-key="concentration">&#123;&#123;concentration&#125;&#125;</code></th><td class="probe-value">General</td></tr>
+<tr><th scope="row"><code data-key="degree">&#123;&#123;degree&#125;&#125;</code></th><td class="probe-value">Master of Laws (LLM)</td></tr>
+<tr><th scope="row"><code data-key="degree_category">&#123;&#123;degree_category&#125;&#125;</code></th><td class="probe-value">Master’s</td></tr>
+<tr><th scope="row"><code data-key="college_category">&#123;&#123;college_category&#125;&#125;</code></th><td class="probe-value">School of Law</td></tr>
+<tr><th scope="row"><code data-key="campus">&#123;&#123;campus&#125;&#125;</code></th><td class="probe-value">Boston</td></tr>
+<tr><th scope="row"><code data-key="nu_campus">&#123;&#123;nu_campus&#125;&#125;</code></th><td class="probe-value">Boston</td></tr>
+<tr><th scope="row"><code data-key="modality">&#123;&#123;modality&#125;&#125;</code></th><td class="probe-value">On Ground</td></tr>
+<tr><th scope="row"><code data-key="round_key">&#123;&#123;round_key&#125;&#125;</code></th><td class="probe-value">PA</td></tr>
+<tr><th scope="row"><code data-key="start-term">&#123;&#123;start-term&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="enroll-term">&#123;&#123;enroll-term&#125;&#125;</code></th><td class="probe-value">Fall 2025</td></tr>
+<tr><th scope="row"><code data-key="enrollterm_exists">&#123;&#123;enrollterm_exists&#125;&#125;</code></th><td class="probe-value">Y</td></tr></tbody></table></div>
+<div class="probe-group"><h3>Application and checklist</h3><p>Existing Main View references. Confirm each value’s meaning before using it to advance the journey.</p><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="pre-decision_status">&#123;&#123;pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value">Awaiting Decision</td></tr>
+<tr><th scope="row"><code data-key="phd_pre-decision_status">&#123;&#123;phd_pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="status">&#123;&#123;status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="app_type4">&#123;&#123;app_type4&#125;&#125;</code></th><td class="probe-value">Regular</td></tr>
+<tr><th scope="row"><code data-key="global_pathway">&#123;&#123;global_pathway&#125;&#125;</code></th><td class="probe-value">N</td></tr>
+<tr><th scope="row"><code data-key="pba">&#123;&#123;pba&#125;&#125;</code></th><td class="probe-value">N</td></tr>
+<tr><th scope="row"><code data-key="awaiting_materials">&#123;&#123;awaiting_materials&#125;&#125;</code></th><td class="probe-value">N</td></tr>
+<tr><th scope="row"><code data-key="admit_checklist">&#123;&#123;admit_checklist&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="enrollment_status">&#123;&#123;enrollment_status&#125;&#125;</code></th><td class="probe-value">Full-time</td></tr>
+<tr><th scope="row"><code data-key="accept_admission.status">&#123;&#123;accept_admission.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="deposit_fee.status">&#123;&#123;deposit_fee.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="final_official_transcript.status">&#123;&#123;final_official_transcript.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="my_neu_account.status">&#123;&#123;my_neu_account.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr></tbody></table></div>
+<div class="probe-group"><h3>Other views</h3><p>Referenced in the Transactions, Enrollment or FCE view. These may be unavailable in Main View.</p><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="app_guid">&#123;&#123;app_guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="deposit_status">&#123;&#123;deposit_status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="fce_checklist_flags">&#123;&#123;fce_checklist_flags&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr></tbody></table></div>
   <div class="probe-collection"><h3>Application selector</h3>
   <p>Each group comes from one row of the apps loop. The result fields belong to that row. Fields from result.status through result.awaiting_materials are candidates to test. Check the apps query for their actual names.</p>
-  <details class="probe-group probe-app"><summary>Application </summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">College of Professional Studies</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Toronto</td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Spring 2026</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Analytics</summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">Analytics</td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">College of Professional Studies</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Online</td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Spring 2024</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Applied AI</summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">Applied AI</td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">College of Professional Studies</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Toronto</td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Fall 2027</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value">Conversational AI and Chatbots</td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Applied Artificial Intelligence</summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">Applied Artificial Intelligence</td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">Northeastern University London</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">London</td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Fall 2026</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Applied Physics and Engineering</summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">Applied Physics and Engineering</td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">College of Science</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Toronto</td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Fall 2023</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Business Administration</summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">Business Administration</td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">School of Business</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Online</td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Spring 2024</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Business Law</summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">Business Law</td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">School of Law</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Online</td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Fall 2026</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Computer Science - ALIGN</summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">Computer Science - ALIGN</td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">Khoury College of Computer Sciences</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Boston</td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Spring 2027</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Cybersecurity - ALIGN</summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">Cybersecurity - ALIGN</td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">Khoury College of Computer Sciences</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Fall 2026</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Global Studies and International Relations</summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">Global Studies and International Relations</td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">College of Professional Studies</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Boston</td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Spring 2026</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Legal Studies</summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">Legal Studies</td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">School of Law</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Online</td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Fall 2025</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Legal Studies</summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">Legal Studies</td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">School of Law</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Online</td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Spring 2025</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value">Human Resources Law</td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application LLM</summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">LLM</td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">School of Law</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Boston</td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Fall 2025</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value">General</td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Robotics</summary><table><thead><tr><th scope="col">Merge field</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code>result.program</code></th><td class="probe-value">Robotics</td></tr>
-<tr><th scope="row"><code>result.college</code></th><td class="probe-value">College of Engineering</td></tr>
-<tr><th scope="row"><code>result.campus</code></th><td class="probe-value">Seattle</td></tr>
-<tr><th scope="row"><code>result.term</code></th><td class="probe-value">Fall 2024</td></tr>
-<tr><th scope="row"><code>result.concentration</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.guid</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
-<tr><th scope="row"><code>result.status_label</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status_detail</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.status</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.pre-decision_status</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.degree</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.major</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.round_key</code></th><td class="probe-value"></td></tr>
-<tr><th scope="row"><code>result.awaiting_materials</code></th><td class="probe-value"></td></tr></tbody></table></details>
+  <pre><code>&#123;% for result in &#123;&#123;apps&#125;&#125; %&#125;
+  &#123;&#123;result.program&#125;&#125;
+&#123;% endfor %&#125;</code></pre>
+  <details class="probe-group probe-app"><summary>Application </summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">College of Professional Studies</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value">Toronto</td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Spring 2026</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Analytics</summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value">Analytics</td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">College of Professional Studies</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value">Online</td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Spring 2024</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Applied AI</summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value">Applied AI</td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">College of Professional Studies</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value">Toronto</td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Fall 2027</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value">Conversational AI and Chatbots</td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Applied Artificial Intelligence</summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value">Applied Artificial Intelligence</td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">Northeastern University London</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value">London</td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Fall 2026</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Applied Physics and Engineering</summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value">Applied Physics and Engineering</td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">College of Science</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value">Toronto</td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Fall 2023</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Business Administration</summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value">Business Administration</td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">School of Business</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value">Online</td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Spring 2024</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Business Law</summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value">Business Law</td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">School of Law</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value">Online</td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Fall 2026</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Computer Science - ALIGN</summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value">Computer Science - ALIGN</td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">Khoury College of Computer Sciences</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value">Boston</td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Spring 2027</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Cybersecurity - ALIGN</summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value">Cybersecurity - ALIGN</td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">Khoury College of Computer Sciences</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Fall 2026</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Global Studies and International Relations</summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value">Global Studies and International Relations</td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">College of Professional Studies</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value">Boston</td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Spring 2026</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Legal Studies</summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value">Legal Studies</td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">School of Law</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value">Online</td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Fall 2025</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Legal Studies</summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value">Legal Studies</td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">School of Law</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value">Online</td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Spring 2025</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value">Human Resources Law</td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application LLM</summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value">LLM</td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">School of Law</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value">Boston</td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Fall 2025</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value">General</td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details><details class="probe-group probe-app"><summary>Application Robotics</summary><table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></th><td class="probe-value">Robotics</td></tr>
+<tr><th scope="row"><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></th><td class="probe-value">College of Engineering</td></tr>
+<tr><th scope="row"><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></th><td class="probe-value">Seattle</td></tr>
+<tr><th scope="row"><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></th><td class="probe-value">Fall 2024</td></tr>
+<tr><th scope="row"><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value">Present</td></tr>
+<tr><th scope="row"><code data-key="result.status_label">&#123;&#123;result.status_label&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status_detail">&#123;&#123;result.status_detail&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.status">&#123;&#123;result.status&#125;&#125;</code> <small>Presence only</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.pre-decision_status">&#123;&#123;result.pre-decision_status&#125;&#125;</code> <small>Limited values</small></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.degree">&#123;&#123;result.degree&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.major">&#123;&#123;result.major&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.round_key">&#123;&#123;result.round_key&#125;&#125;</code></th><td class="probe-value"></td></tr>
+<tr><th scope="row"><code data-key="result.awaiting_materials">&#123;&#123;result.awaiting_materials&#125;&#125;</code></th><td class="probe-value"></td></tr></tbody></table></details>
   <p class="probe-no-apps">No application rows returned. Check the apps export and eligibility filters.</p>
   </div>
   <details class="probe-group probe-index"><summary>Template reference · 166 names</summary>
     <p>Names found in slate-modules, including loop variables. This list does not test Slate exports.</p>
     <label>Search names or views <input type="search" /></label>
-    <table><thead><tr><th>Name</th><th>Source folders</th></tr></thead><tbody>
-    <tr><td><code>accept_admission.date</code></td><td>main-view</td></tr>
-<tr><td><code>accept_admission.status</code></td><td>main-view</td></tr>
-<tr><td><code>add_comm_exist</code></td><td>main-view</td></tr>
-<tr><td><code>additional_comments</code></td><td>main-view</td></tr>
-<tr><td><code>admit_checklist</code></td><td>main-view</td></tr>
-<tr><td><code>app_college_date</code></td><td>main-view</td></tr>
-<tr><td><code>app_guid</code></td><td>transactions</td></tr>
-<tr><td><code>app_ref_id</code></td><td>transactions</td></tr>
-<tr><td><code>app_term</code></td><td>transactions</td></tr>
-<tr><td><code>app_type4</code></td><td>main-view</td></tr>
-<tr><td><code>app_type_bc</code></td><td>main-view</td></tr>
-<tr><td><code>apps</code></td><td>main-view</td></tr>
-<tr><td><code>awaiting_materials</code></td><td>main-view</td></tr>
-<tr><td><code>boston_admit</code></td><td>information</td></tr>
-<tr><td><code>bouve_cas_round</code></td><td>main-view</td></tr>
-<tr><td><code>campus</code></td><td>main-view</td></tr>
-<tr><td><code>canada_pal_url</code></td><td>main-view</td></tr>
-<tr><td><code>cas_name</code></td><td>main-view</td></tr>
-<tr><td><code>case_accepted_campus</code></td><td>transactions</td></tr>
-<tr><td><code>case_admit</code></td><td>transactions</td></tr>
-<tr><td><code>case_app_enrollment_status</code></td><td>transactions</td></tr>
-<tr><td><code>case_can_defer</code></td><td>transactions</td></tr>
-<tr><td><code>case_can_request_deposit_extension</code></td><td>transactions</td></tr>
-<tr><td><code>case_can_update_info</code></td><td>transactions</td></tr>
-<tr><td><code>case_ccast</code></td><td>transactions</td></tr>
-<tr><td><code>case_ccpoa</code></td><td>transactions</td></tr>
-<tr><td><code>case_cmust</code></td><td>transactions</td></tr>
-<tr><td><code>case_coe</code></td><td>transactions</td></tr>
-<tr><td><code>case_college</code></td><td>transactions</td></tr>
-<tr><td><code>case_commit</code></td><td>transactions</td></tr>
-<tr><td><code>case_crdw</code></td><td>transactions</td></tr>
-<tr><td><code>case_csbdctc</code></td><td>transactions</td></tr>
-<tr><td><code>case_cscpa</code></td><td>transactions</td></tr>
-<tr><td><code>case_cscrur</code></td><td>transactions</td></tr>
-<tr><td><code>case_csfcecp</code></td><td>transactions</td></tr>
-<tr><td><code>case_cslar</code></td><td>transactions</td></tr>
-<tr><td><code>case_cspoaq</code></td><td>transactions</td></tr>
-<tr><td><code>case_cstrr</code></td><td>transactions</td></tr>
-<tr><td><code>case_csvap</code></td><td>transactions</td></tr>
-<tr><td><code>case_cwa</code></td><td>transactions</td></tr>
-<tr><td><code>case_deny</code></td><td>transactions</td></tr>
-<tr><td><code>case_enrollment_term</code></td><td>transactions</td></tr>
-<tr><td><code>case_has_decision</code></td><td>transactions</td></tr>
-<tr><td><code>case_test_record</code></td><td>transactions</td></tr>
-<tr><td><code>checklist.date</code></td><td>main-view, materials-checklist</td></tr>
-<tr><td><code>checklist.status</code></td><td>main-view, materials-checklist</td></tr>
-<tr><td><code>checklist.subject</code></td><td>main-view, materials-checklist</td></tr>
-<tr><td><code>checklist.url</code></td><td>main-view, materials-checklist</td></tr>
-<tr><td><code>coe_hsa</code></td><td>main-view</td></tr>
-<tr><td><code>coe_hsr</code></td><td>main-view</td></tr>
-<tr><td><code>coe_js</code></td><td>main-view</td></tr>
-<tr><td><code>coe_ma</code></td><td>main-view</td></tr>
-<tr><td><code>coe_rs</code></td><td>main-view</td></tr>
-<tr><td><code>coe_sba</code></td><td>main-view</td></tr>
-<tr><td><code>coe_sbr</code></td><td>main-view</td></tr>
-<tr><td><code>coe_sr</code></td><td>main-view</td></tr>
-<tr><td><code>college</code></td><td>main-view</td></tr>
-<tr><td><code>college_category</code></td><td>main-view</td></tr>
-<tr><td><code>concentration</code></td><td>main-view</td></tr>
-<tr><td><code>coop_url</code></td><td>main-view</td></tr>
-<tr><td><code>cp_code_london</code></td><td>main-view</td></tr>
-<tr><td><code>cssh_contact_email</code></td><td>main-view</td></tr>
-<tr><td><code>current_year</code></td><td>enrollment-module, information, letters, main-view, materials-checklist, options, transactions</td></tr>
-<tr><td><code>decision.guid</code></td><td>main-view</td></tr>
-<tr><td><code>decision.name</code></td><td>main-view</td></tr>
-<tr><td><code>decision.poa_sds_tuitionnote</code></td><td>main-view</td></tr>
-<tr><td><code>decision.received</code></td><td>main-view</td></tr>
-<tr><td><code>decisions_read</code></td><td>main-view</td></tr>
-<tr><td><code>degree</code></td><td>main-view</td></tr>
-<tr><td><code>degree_category</code></td><td>main-view</td></tr>
-<tr><td><code>deposit_deadline</code></td><td>enrollment-module, main-view</td></tr>
-<tr><td><code>deposit_fee.date</code></td><td>main-view</td></tr>
-<tr><td><code>deposit_fee.status</code></td><td>main-view</td></tr>
-<tr><td><code>deposit_status</code></td><td>enrollment-module</td></tr>
-<tr><td><code>dmsb_cas_round</code></td><td>main-view</td></tr>
-<tr><td><code>dmsb_deliver_name</code></td><td>main-view</td></tr>
-<tr><td><code>dmsb_welcomepage_url</code></td><td>main-view</td></tr>
-<tr><td><code>enroll-term</code></td><td>main-view</td></tr>
-<tr><td><code>enrollment_status</code></td><td>main-view</td></tr>
-<tr><td><code>enrollterm_exists</code></td><td>main-view</td></tr>
-<tr><td><code>fce_checklist_flags</code></td><td>fce-evaluation-status</td></tr>
-<tr><td><code>fce_checklist_flags_old</code></td><td>fce-evaluation-status</td></tr>
-<tr><td><code>fce_person_checklist_student_facing_comments</code></td><td>fce-evaluation-status</td></tr>
-<tr><td><code>fce_person_checklist_student_facing_comments_old</code></td><td>fce-evaluation-status</td></tr>
-<tr><td><code>final_official_transcript.date</code></td><td>main-view</td></tr>
-<tr><td><code>final_official_transcript.status</code></td><td>main-view</td></tr>
-<tr><td><code>financial_aid_letter_url</code></td><td>main-view</td></tr>
-<tr><td><code>global_pathway</code></td><td>main-view</td></tr>
-<tr><td><code>international_admit_campus_canada</code></td><td>information</td></tr>
-<tr><td><code>international_admitf</code></td><td>information</td></tr>
-<tr><td><code>khoury_director_embed</code></td><td>main-view</td></tr>
-<tr><td><code>khoury_director_url</code></td><td>main-view</td></tr>
-<tr><td><code>khoury_faculty_embed</code></td><td>main-view</td></tr>
-<tr><td><code>khoury_faculty_url</code></td><td>main-view</td></tr>
-<tr><td><code>khoury_welcome_embed</code></td><td>main-view</td></tr>
-<tr><td><code>khoury_welcome_url</code></td><td>main-view</td></tr>
-<tr><td><code>kira</code></td><td>main-view</td></tr>
-<tr><td><code>kira_checkin_link</code></td><td>main-view</td></tr>
-<tr><td><code>law_about_contact</code></td><td>main-view</td></tr>
-<tr><td><code>letters.date</code></td><td>letters</td></tr>
-<tr><td><code>letters.status</code></td><td>letters</td></tr>
-<tr><td><code>letters.subject</code></td><td>letters</td></tr>
-<tr><td><code>letters.url</code></td><td>letters</td></tr>
-<tr><td><code>llm_velps</code></td><td>main-view</td></tr>
-<tr><td><code>llm_velps_received</code></td><td>main-view</td></tr>
-<tr><td><code>london_par</code></td><td>main-view</td></tr>
-<tr><td><code>lsac_in_review</code></td><td>main-view</td></tr>
-<tr><td><code>major</code></td><td>main-view</td></tr>
-<tr><td><code>md5perguid</code></td><td>main-view</td></tr>
-<tr><td><code>military_transcript</code></td><td>main-view</td></tr>
-<tr><td><code>missing_english_prof_score</code></td><td>main-view, materials-checklist</td></tr>
-<tr><td><code>modality</code></td><td>main-view, transactions</td></tr>
-<tr><td><code>msa_mba_contact</code></td><td>main-view</td></tr>
-<tr><td><code>my_neu_account.date</code></td><td>main-view</td></tr>
-<tr><td><code>my_neu_account.status</code></td><td>main-view</td></tr>
-<tr><td><code>notes.portal_comments</code></td><td>main-view</td></tr>
-<tr><td><code>notes.student_comments</code></td><td>main-view</td></tr>
-<tr><td><code>nu_campus</code></td><td>main-view</td></tr>
-<tr><td><code>pageload</code></td><td>transactions</td></tr>
-<tr><td><code>payment_currency</code></td><td>main-view</td></tr>
-<tr><td><code>payment_due_date</code></td><td>main-view</td></tr>
-<tr><td><code>payment_guid</code></td><td>main-view</td></tr>
-<tr><td><code>payment_sum</code></td><td>main-view</td></tr>
-<tr><td><code>pba</code></td><td>main-view</td></tr>
-<tr><td><code>per_id</code></td><td>fce-evaluation-status, main-view</td></tr>
-<tr><td><code>person_email</code></td><td>transactions</td></tr>
-<tr><td><code>person_first</code></td><td>transactions</td></tr>
-<tr><td><code>person_last</code></td><td>transactions</td></tr>
-<tr><td><code>person_nuid</code></td><td>transactions</td></tr>
-<tr><td><code>phd_admit_letter_update</code></td><td>main-view</td></tr>
-<tr><td><code>phd_exists</code></td><td>main-view</td></tr>
-<tr><td><code>phd_pre-decision_status</code></td><td>main-view</td></tr>
-<tr><td><code>pre-decision_status</code></td><td>main-view</td></tr>
-<tr><td><code>preferred</code></td><td>main-view</td></tr>
-<tr><td><code>primary_program</code></td><td>main-view</td></tr>
-<tr><td><code>program</code></td><td>main-view, transactions</td></tr>
-<tr><td><code>result.campus</code></td><td>main-view</td></tr>
-<tr><td><code>result.college</code></td><td>main-view</td></tr>
-<tr><td><code>result.concentration</code></td><td>main-view</td></tr>
-<tr><td><code>result.guid</code></td><td>main-view</td></tr>
-<tr><td><code>result.program</code></td><td>main-view</td></tr>
-<tr><td><code>result.term</code></td><td>main-view</td></tr>
-<tr><td><code>results.contact</code></td><td>main-view</td></tr>
-<tr><td><code>results.flags</code></td><td>fce-evaluation-status</td></tr>
-<tr><td><code>results.name</code></td><td>fce-evaluation-status</td></tr>
-<tr><td><code>results.other_details</code></td><td>fce-evaluation-status</td></tr>
-<tr><td><code>results.other_details_exists</code></td><td>fce-evaluation-status</td></tr>
-<tr><td><code>results.website</code></td><td>main-view</td></tr>
-<tr><td><code>round_key</code></td><td>main-view</td></tr>
-<tr><td><code>sol_app</code></td><td>information, main-view</td></tr>
-<tr><td><code>sol_cas_received</code></td><td>main-view</td></tr>
-<tr><td><code>sol_eapp_received</code></td><td>main-view</td></tr>
-<tr><td><code>sol_jd</code></td><td>main-view</td></tr>
-<tr><td><code>sol_jd_flex</code></td><td>main-view</td></tr>
-<tr><td><code>sol_jd_llm_online</code></td><td>main-view</td></tr>
-<tr><td><code>sol_lor_received</code></td><td>main-view</td></tr>
-<tr><td><code>sol_no_response</code></td><td>main-view</td></tr>
-<tr><td><code>start-term</code></td><td>main-view</td></tr>
-<tr><td><code>status</code></td><td>main-view</td></tr>
-<tr><td><code>test_scores_intl.date</code></td><td>main-view</td></tr>
-<tr><td><code>test_scores_intl.status</code></td><td>main-view</td></tr>
-<tr><td><code>uk_home_student</code></td><td>main-view</td></tr>
-<tr><td><code>uk_portal_comments</code></td><td>main-view</td></tr>
-<tr><td><code>uk_visa_required</code></td><td>main-view</td></tr>
-<tr><td><code>visa.date</code></td><td>main-view</td></tr>
-<tr><td><code>visa.status</code></td><td>main-view</td></tr>
+    <table><thead><tr><th>Liquid expression</th><th>Source folders</th></tr></thead><tbody>
+    <tr><td><code data-key="accept_admission.date">&#123;&#123;accept_admission.date&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="accept_admission.status">&#123;&#123;accept_admission.status&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="add_comm_exist">&#123;&#123;add_comm_exist&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="additional_comments">&#123;&#123;additional_comments&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="admit_checklist">&#123;&#123;admit_checklist&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="app_college_date">&#123;&#123;app_college_date&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="app_guid">&#123;&#123;app_guid&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="app_ref_id">&#123;&#123;app_ref_id&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="app_term">&#123;&#123;app_term&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="app_type4">&#123;&#123;app_type4&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="app_type_bc">&#123;&#123;app_type_bc&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="apps">&#123;&#123;apps&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="awaiting_materials">&#123;&#123;awaiting_materials&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="boston_admit">&#123;&#123;boston_admit&#125;&#125;</code></td><td>information</td></tr>
+<tr><td><code data-key="bouve_cas_round">&#123;&#123;bouve_cas_round&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="campus">&#123;&#123;campus&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="canada_pal_url">&#123;&#123;canada_pal_url&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="cas_name">&#123;&#123;cas_name&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="case_accepted_campus">&#123;&#123;case_accepted_campus&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_admit">&#123;&#123;case_admit&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_app_enrollment_status">&#123;&#123;case_app_enrollment_status&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_can_defer">&#123;&#123;case_can_defer&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_can_request_deposit_extension">&#123;&#123;case_can_request_deposit_extension&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_can_update_info">&#123;&#123;case_can_update_info&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_ccast">&#123;&#123;case_ccast&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_ccpoa">&#123;&#123;case_ccpoa&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_cmust">&#123;&#123;case_cmust&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_coe">&#123;&#123;case_coe&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_college">&#123;&#123;case_college&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_commit">&#123;&#123;case_commit&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_crdw">&#123;&#123;case_crdw&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_csbdctc">&#123;&#123;case_csbdctc&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_cscpa">&#123;&#123;case_cscpa&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_cscrur">&#123;&#123;case_cscrur&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_csfcecp">&#123;&#123;case_csfcecp&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_cslar">&#123;&#123;case_cslar&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_cspoaq">&#123;&#123;case_cspoaq&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_cstrr">&#123;&#123;case_cstrr&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_csvap">&#123;&#123;case_csvap&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_cwa">&#123;&#123;case_cwa&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_deny">&#123;&#123;case_deny&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_enrollment_term">&#123;&#123;case_enrollment_term&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_has_decision">&#123;&#123;case_has_decision&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="case_test_record">&#123;&#123;case_test_record&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="checklist.date">&#123;&#123;checklist.date&#125;&#125;</code></td><td>main-view, materials-checklist</td></tr>
+<tr><td><code data-key="checklist.status">&#123;&#123;checklist.status&#125;&#125;</code></td><td>main-view, materials-checklist</td></tr>
+<tr><td><code data-key="checklist.subject">&#123;&#123;checklist.subject&#125;&#125;</code></td><td>main-view, materials-checklist</td></tr>
+<tr><td><code data-key="checklist.url">&#123;&#123;checklist.url&#125;&#125;</code></td><td>main-view, materials-checklist</td></tr>
+<tr><td><code data-key="coe_hsa">&#123;&#123;coe_hsa&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="coe_hsr">&#123;&#123;coe_hsr&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="coe_js">&#123;&#123;coe_js&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="coe_ma">&#123;&#123;coe_ma&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="coe_rs">&#123;&#123;coe_rs&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="coe_sba">&#123;&#123;coe_sba&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="coe_sbr">&#123;&#123;coe_sbr&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="coe_sr">&#123;&#123;coe_sr&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="college">&#123;&#123;college&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="college_category">&#123;&#123;college_category&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="concentration">&#123;&#123;concentration&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="coop_url">&#123;&#123;coop_url&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="cp_code_london">&#123;&#123;cp_code_london&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="cssh_contact_email">&#123;&#123;cssh_contact_email&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="current_year">&#123;&#123;current_year&#125;&#125;</code></td><td>enrollment-module, information, letters, main-view, materials-checklist, options, transactions</td></tr>
+<tr><td><code data-key="decision.guid">&#123;&#123;decision.guid&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="decision.name">&#123;&#123;decision.name&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="decision.poa_sds_tuitionnote">&#123;&#123;decision.poa_sds_tuitionnote&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="decision.received">&#123;&#123;decision.received&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="decisions_read">&#123;&#123;decisions_read&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="degree">&#123;&#123;degree&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="degree_category">&#123;&#123;degree_category&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="deposit_deadline">&#123;&#123;deposit_deadline&#125;&#125;</code></td><td>enrollment-module, main-view</td></tr>
+<tr><td><code data-key="deposit_fee.date">&#123;&#123;deposit_fee.date&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="deposit_fee.status">&#123;&#123;deposit_fee.status&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="deposit_status">&#123;&#123;deposit_status&#125;&#125;</code></td><td>enrollment-module</td></tr>
+<tr><td><code data-key="dmsb_cas_round">&#123;&#123;dmsb_cas_round&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="dmsb_deliver_name">&#123;&#123;dmsb_deliver_name&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="dmsb_welcomepage_url">&#123;&#123;dmsb_welcomepage_url&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="enroll-term">&#123;&#123;enroll-term&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="enrollment_status">&#123;&#123;enrollment_status&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="enrollterm_exists">&#123;&#123;enrollterm_exists&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="fce_checklist_flags">&#123;&#123;fce_checklist_flags&#125;&#125;</code></td><td>fce-evaluation-status</td></tr>
+<tr><td><code data-key="fce_checklist_flags_old">&#123;&#123;fce_checklist_flags_old&#125;&#125;</code></td><td>fce-evaluation-status</td></tr>
+<tr><td><code data-key="fce_person_checklist_student_facing_comments">&#123;&#123;fce_person_checklist_student_facing_comments&#125;&#125;</code></td><td>fce-evaluation-status</td></tr>
+<tr><td><code data-key="fce_person_checklist_student_facing_comments_old">&#123;&#123;fce_person_checklist_student_facing_comments_old&#125;&#125;</code></td><td>fce-evaluation-status</td></tr>
+<tr><td><code data-key="final_official_transcript.date">&#123;&#123;final_official_transcript.date&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="final_official_transcript.status">&#123;&#123;final_official_transcript.status&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="financial_aid_letter_url">&#123;&#123;financial_aid_letter_url&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="global_pathway">&#123;&#123;global_pathway&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="international_admit_campus_canada">&#123;&#123;international_admit_campus_canada&#125;&#125;</code></td><td>information</td></tr>
+<tr><td><code data-key="international_admitf">&#123;&#123;international_admitf&#125;&#125;</code></td><td>information</td></tr>
+<tr><td><code data-key="khoury_director_embed">&#123;&#123;khoury_director_embed&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="khoury_director_url">&#123;&#123;khoury_director_url&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="khoury_faculty_embed">&#123;&#123;khoury_faculty_embed&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="khoury_faculty_url">&#123;&#123;khoury_faculty_url&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="khoury_welcome_embed">&#123;&#123;khoury_welcome_embed&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="khoury_welcome_url">&#123;&#123;khoury_welcome_url&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="kira">&#123;&#123;kira&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="kira_checkin_link">&#123;&#123;kira_checkin_link&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="law_about_contact">&#123;&#123;law_about_contact&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="letters.date">&#123;&#123;letters.date&#125;&#125;</code></td><td>letters</td></tr>
+<tr><td><code data-key="letters.status">&#123;&#123;letters.status&#125;&#125;</code></td><td>letters</td></tr>
+<tr><td><code data-key="letters.subject">&#123;&#123;letters.subject&#125;&#125;</code></td><td>letters</td></tr>
+<tr><td><code data-key="letters.url">&#123;&#123;letters.url&#125;&#125;</code></td><td>letters</td></tr>
+<tr><td><code data-key="llm_velps">&#123;&#123;llm_velps&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="llm_velps_received">&#123;&#123;llm_velps_received&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="london_par">&#123;&#123;london_par&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="lsac_in_review">&#123;&#123;lsac_in_review&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="major">&#123;&#123;major&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="md5perguid">&#123;&#123;md5perguid&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="military_transcript">&#123;&#123;military_transcript&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="missing_english_prof_score">&#123;&#123;missing_english_prof_score&#125;&#125;</code></td><td>main-view, materials-checklist</td></tr>
+<tr><td><code data-key="modality">&#123;&#123;modality&#125;&#125;</code></td><td>main-view, transactions</td></tr>
+<tr><td><code data-key="msa_mba_contact">&#123;&#123;msa_mba_contact&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="my_neu_account.date">&#123;&#123;my_neu_account.date&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="my_neu_account.status">&#123;&#123;my_neu_account.status&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="notes.portal_comments">&#123;&#123;notes.portal_comments&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="notes.student_comments">&#123;&#123;notes.student_comments&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="nu_campus">&#123;&#123;nu_campus&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="pageload">&#123;&#123;pageload&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="payment_currency">&#123;&#123;payment_currency&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="payment_due_date">&#123;&#123;payment_due_date&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="payment_guid">&#123;&#123;payment_guid&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="payment_sum">&#123;&#123;payment_sum&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="pba">&#123;&#123;pba&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="per_id">&#123;&#123;per_id&#125;&#125;</code></td><td>fce-evaluation-status, main-view</td></tr>
+<tr><td><code data-key="person_email">&#123;&#123;person_email&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="person_first">&#123;&#123;person_first&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="person_last">&#123;&#123;person_last&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="person_nuid">&#123;&#123;person_nuid&#125;&#125;</code></td><td>transactions</td></tr>
+<tr><td><code data-key="phd_admit_letter_update">&#123;&#123;phd_admit_letter_update&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="phd_exists">&#123;&#123;phd_exists&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="phd_pre-decision_status">&#123;&#123;phd_pre-decision_status&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="pre-decision_status">&#123;&#123;pre-decision_status&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="preferred">&#123;&#123;preferred&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="primary_program">&#123;&#123;primary_program&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="program">&#123;&#123;program&#125;&#125;</code></td><td>main-view, transactions</td></tr>
+<tr><td><code data-key="result.campus">&#123;&#123;result.campus&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="result.college">&#123;&#123;result.college&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="result.concentration">&#123;&#123;result.concentration&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="result.guid">&#123;&#123;result.guid&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="result.program">&#123;&#123;result.program&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="result.term">&#123;&#123;result.term&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="results.contact">&#123;&#123;results.contact&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="results.flags">&#123;&#123;results.flags&#125;&#125;</code></td><td>fce-evaluation-status</td></tr>
+<tr><td><code data-key="results.name">&#123;&#123;results.name&#125;&#125;</code></td><td>fce-evaluation-status</td></tr>
+<tr><td><code data-key="results.other_details">&#123;&#123;results.other_details&#125;&#125;</code></td><td>fce-evaluation-status</td></tr>
+<tr><td><code data-key="results.other_details_exists">&#123;&#123;results.other_details_exists&#125;&#125;</code></td><td>fce-evaluation-status</td></tr>
+<tr><td><code data-key="results.website">&#123;&#123;results.website&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="round_key">&#123;&#123;round_key&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="sol_app">&#123;&#123;sol_app&#125;&#125;</code></td><td>information, main-view</td></tr>
+<tr><td><code data-key="sol_cas_received">&#123;&#123;sol_cas_received&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="sol_eapp_received">&#123;&#123;sol_eapp_received&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="sol_jd">&#123;&#123;sol_jd&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="sol_jd_flex">&#123;&#123;sol_jd_flex&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="sol_jd_llm_online">&#123;&#123;sol_jd_llm_online&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="sol_lor_received">&#123;&#123;sol_lor_received&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="sol_no_response">&#123;&#123;sol_no_response&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="start-term">&#123;&#123;start-term&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="status">&#123;&#123;status&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="test_scores_intl.date">&#123;&#123;test_scores_intl.date&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="test_scores_intl.status">&#123;&#123;test_scores_intl.status&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="uk_home_student">&#123;&#123;uk_home_student&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="uk_portal_comments">&#123;&#123;uk_portal_comments&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="uk_visa_required">&#123;&#123;uk_visa_required&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="visa.date">&#123;&#123;visa.date&#125;&#125;</code></td><td>main-view</td></tr>
+<tr><td><code data-key="visa.status">&#123;&#123;visa.status&#125;&#125;</code></td><td>main-view</td></tr>
     </tbody></table>
   </details>
 </section>

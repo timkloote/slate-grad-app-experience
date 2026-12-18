@@ -59,3 +59,9 @@ The field list comes from Main View, Enrollment and FCE templates plus the propo
 The comparison reads the active selector card and compares available display fields with the page. It prefers `enroll-term` and falls back to `start-term`. A likely row requires a matching program, at least one matching college, campus or term, and no conflicting populated fields. Confirm identity in Slate before relying on it. The preview intentionally selects card 1 while the page resembles row 13.
 
 Search the separate template reference by field name or source folder. Refresh its snapshot with `node module/build/index-fields.js` from the project root when the sibling slate-modules checkout changes, then rebuild. The regular build uses the checked-in snapshot.
+
+## Hide an experimental module
+
+Add `module-hide` to the outer Slate part's CSS classes, keeping layout classes such as `col-left module-hide`. Replace it with `module-show` or remove it to restore normal rendering. If both classes are present, hiding wins. The show class preserves the component's own display mode and HTML hidden state.
+
+This hides the part for everyone loading the shared CSS. Slate can still send its markup and data, and scripts can still run. Use Slate access rules for staff-only material.
