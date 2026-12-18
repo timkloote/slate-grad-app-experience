@@ -57,8 +57,9 @@ const examples = [
   ['Robotics','College of Engineering','Seattle','Fall 2024'],
 ];
 
-// Keep example delimiters out of Slate's Liquid parser.
-const literal = source => source.replaceAll('{', '&#123;').replaceAll('}', '&#125;');
+// Editors can decode entities before the Liquid pass. Split each delimiter
+// across real elements so only the browser joins its characters for copying.
+const literal = source => source.replace(/[{}]/g, brace => `<span>${brace}</span>`);
 const mergeCode = key => `<code data-key="${key}">${literal('{{' + key + '}}')}</code>`;
 
 function sheet(demo) {
@@ -114,6 +115,9 @@ ${sheet(demo)}
 </body>
 </html>
 `;
+  for (const [,markup] of html.matchAll(/<code[^>]*>([\s\S]*?)<\/code>/g)) {
+    if (/{{|{%|&#(?:123|125);/.test(markup)) throw new Error('Unprotected Liquid example');
+  }
   if (process.argv.includes('--check')) {
     if (html !== await readFile(file,'utf8')) throw new Error('Rebuild ' + file.pathname);
   } else {

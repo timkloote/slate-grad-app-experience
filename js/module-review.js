@@ -102,6 +102,14 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M10 4v16"/></svg>
         Personas &amp; journeys
       </a>
+      <a href="slate-data-requirements.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
+        Slate data requirements
+      </a>
+      <a href="slate-cheat-sheet.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+        Slate cheat sheet
+      </a>
       <a href="team-questions.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM10 8a2 2 0 1 1 3 1.7c-.6.4-1 .7-1 1.3m0 2h.01"/></svg>
         Team questions
