@@ -541,7 +541,35 @@
       const staging = root.dataset.selection === "export";
       const requestedId = normalize(new URLSearchParams(location.search).get("id"));
       const findCard = (id) => id ? cards.find((card) => normalize(card.dataset.guid) === id) : null;
-      const requested = findCard(requestedId);
+      let requested = findCard(requestedId);
+      if (staging && root.dataset.inspect !== "sample") {
+        const firstCard = cards[0];
+        const guid = normalize(firstCard.dataset.guid);
+        const link = firstCard.querySelector(".apps-link[href]");
+        const pendingKey = "nu-selector:opening:" + location.pathname;
+        if (requestedId || confirmed) {
+          try {
+            sessionStorage.removeItem(pendingKey);
+          } catch {
+          }
+        } else if (link && guid && !guid.includes("{{")) {
+          const target = new URL(link.href);
+          const path = location.pathname.replace(/\/$/, "");
+          if (target.origin === location.origin && target.pathname === path && path === "/portal/graduate_applicant_experience" && normalize(target.searchParams.get("id")) === guid) {
+            requested = firstCard;
+            const url = new URL(location.href);
+            url.searchParams.set("id", target.searchParams.get("id"));
+            try {
+              if (!sessionStorage.getItem(pendingKey)) {
+                sessionStorage.setItem(pendingKey, "1");
+                location.replace(url.href);
+                return;
+              }
+            } catch {
+            }
+          }
+        }
+      }
       let current = findCard(confirmed);
       if (!staging && !confirmed) current = requestedId ? requested : count === 1 ? cards[0] : null;
       if (staging) {
