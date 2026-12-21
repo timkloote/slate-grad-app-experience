@@ -1,3 +1,15 @@
+// The shared stylesheet also loads on pages without a selector. Suppress
+// browser crossfades there and on unrelated navigation.
+let switching = false;
+window.addEventListener('pageswap', event => {
+  // A destination may opt out. The carousel still animates independently.
+  event.viewTransition?.ready.catch(() => {});
+  if (!switching || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    event.viewTransition?.skipTransition();
+  }
+});
+window.addEventListener('pageshow', () => { switching = false; });
+
 // Keep real link navigation. Only transient layout information crosses the
 // reload, never application identifiers, query strings or applicant data.
 export function applicationTransition(root, cards, list, selected, reducedMotion) {
@@ -10,7 +22,6 @@ export function applicationTransition(root, cards, list, selected, reducedMotion
     if (saved) previous = JSON.parse(saved);
   } catch { /* Storage may be disabled. Navigation still works. */ }
 
-  let switching = false;
   root.addEventListener('click', event => {
     const link = event.target.closest('.apps-link, .apps-directory a');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
@@ -28,12 +39,8 @@ export function applicationTransition(root, cards, list, selected, reducedMotion
     switching = true;
     root.querySelector('.apps-directory[open]')?.close();
   });
-  window.addEventListener('pageswap', event => {
-    if (!switching || reducedMotion.matches) event.viewTransition?.skipTransition();
-  });
-  window.addEventListener('pageshow', () => { switching = false; });
-
-  if (!previous || reducedMotion.matches || activeIndex < 0 ||
+  if (!previous || !Number.isFinite(previous.position) || !Number.isFinite(previous.top) ||
+      !Number.isFinite(previous.time) || reducedMotion.matches || activeIndex < 0 ||
       previous.target !== activeIndex || previous.count !== cards.length ||
       Date.now() - previous.time > 15000 ||
       performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return null;

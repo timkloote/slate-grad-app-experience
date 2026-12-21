@@ -1,5 +1,16 @@
 (() => {
   // js/application-transition.js
+  var switching = false;
+  window.addEventListener("pageswap", (event) => {
+    event.viewTransition?.ready.catch(() => {
+    });
+    if (!switching || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      event.viewTransition?.skipTransition();
+    }
+  });
+  window.addEventListener("pageshow", () => {
+    switching = false;
+  });
   function applicationTransition(root, cards, list, selected, reducedMotion) {
     const key = "nu-selector:motion:" + location.pathname;
     const activeIndex = cards.indexOf(selected);
@@ -10,7 +21,6 @@
       if (saved) previous = JSON.parse(saved);
     } catch {
     }
-    let switching = false;
     root.addEventListener("click", (event) => {
       const link = event.target.closest(".apps-link, .apps-directory a");
       if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || reducedMotion.matches) return;
@@ -34,13 +44,7 @@
       switching = true;
       root.querySelector(".apps-directory[open]")?.close();
     });
-    window.addEventListener("pageswap", (event) => {
-      if (!switching || reducedMotion.matches) event.viewTransition?.skipTransition();
-    });
-    window.addEventListener("pageshow", () => {
-      switching = false;
-    });
-    if (!previous || reducedMotion.matches || activeIndex < 0 || previous.target !== activeIndex || previous.count !== cards.length || Date.now() - previous.time > 15e3 || performance.getEntriesByType("navigation")[0]?.type !== "navigate") return null;
+    if (!previous || !Number.isFinite(previous.position) || !Number.isFinite(previous.top) || !Number.isFinite(previous.time) || reducedMotion.matches || activeIndex < 0 || previous.target !== activeIndex || previous.count !== cards.length || Date.now() - previous.time > 15e3 || performance.getEntriesByType("navigation")[0]?.type !== "navigate") return null;
     if (previous.top < innerHeight && previous.top + root.offsetHeight > 0 && !location.hash) {
       window.scrollBy({ top: root.getBoundingClientRect().top - previous.top, behavior: "instant" });
     }
