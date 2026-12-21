@@ -3188,14 +3188,6 @@ footer ul {
   font-style: italic;
 }
 
-.nu-selector[data-selection=export] .apps-selection-note {
-  margin: 0 0 1rem;
-  padding: 0.75rem 1rem;
-  border-left: 4px solid #975100;
-  color: #653800;
-  background: #fff5df;
-  overflow-wrap: anywhere;
-}
 .nu-selector[data-selection=export] #apps .is-requested .apps-link {
   border-top-color: #c8102e;
   background: #fff4f5;
@@ -3226,15 +3218,6 @@ footer ul {
   max-width: 68ch;
   color: #333;
   font: 1rem/1.5 "ff-real-headline-pro-2", Arial, sans-serif;
-}
-
-.nu-application-placeholder .apps-preview-caption {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: #a31627;
-  font: 700 0.8rem/1.4 Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .nu-selector.nu-connected .apps-toolbar {

@@ -550,34 +550,11 @@
         const page = heading?.textContent.trim();
         const comparable = (name) => name && name !== "Graduate application" && !name.includes("{{");
         const differs = (card) => comparable(page) && comparable(program(card)) && normalize(page) !== normalize(program(card));
-        const conflict = differs(current);
-        if (conflict) current = null;
-        let message = "";
-        if (requestedId && !requested) {
-          message = "The requested application is missing from the selector.";
-        } else if (requested && requested !== current) {
+        if (differs(current)) current = null;
+        if (requested && requested !== current) {
           requested.classList.add("is-requested");
-          requested.querySelector(".apps-action").textContent = "Previewing application";
-          const name = program(requested) || "Graduate application";
-          if (heading) {
-            heading.textContent = name;
-            const caption = document.createElement("strong");
-            caption.className = "apps-preview-caption";
-            caption.textContent = "Application preview";
-            heading.before(caption);
-          }
-          message = heading ? "Previewing " + name + ". " : "Requested " + name + ". ";
-          if (differs(requested)) message += "Slate still returned " + page + ". ";
-          message += confirmed && confirmed !== requestedId ? "Slate returned a different application ID." : "Slate has not confirmed this selection.";
-        } else if (confirmed && !current) {
-          message = "The application ID returned by Slate does not match the displayed information.";
-        }
-        if (message) {
-          const note = document.createElement("p");
-          note.className = "apps-selection-note";
-          note.setAttribute("role", "status");
-          note.textContent = message;
-          root.querySelector(".apps-toolbar").after(note);
+          requested.querySelector(".apps-action").textContent = "Selected application";
+          if (heading) heading.textContent = program(requested) || "Graduate application";
         }
       }
       if (current) {
