@@ -546,7 +546,8 @@
       if (!staging && !confirmed) current = requestedId ? requested : count === 1 ? cards[0] : null;
       if (staging) {
         const program = (card) => card?.querySelector(".apps-program, h3")?.textContent.trim() || "";
-        const page = document.querySelector(".nu-application-placeholder h2")?.textContent.trim();
+        const heading = root.querySelector(".nu-application-placeholder h2") || document.querySelector(".nu-application-placeholder h2");
+        const page = heading?.textContent.trim();
         const comparable = (name) => name && name !== "Graduate application" && !name.includes("{{");
         const differs = (card) => comparable(page) && comparable(program(card)) && normalize(page) !== normalize(program(card));
         const conflict = differs(current);
@@ -556,10 +557,18 @@
           message = "The requested application is missing from the selector.";
         } else if (requested && requested !== current) {
           requested.classList.add("is-requested");
-          requested.querySelector(".apps-action").textContent = "Requested application";
-          message = "Requested " + (program(requested) || "application") + ". ";
-          if (differs(requested)) message += "The placeholder returned " + page + ". ";
-          message += confirmed && confirmed !== requestedId ? "Slate returned a different application ID." : "The loaded application could not be verified.";
+          requested.querySelector(".apps-action").textContent = "Previewing application";
+          const name = program(requested) || "Graduate application";
+          if (heading) {
+            heading.textContent = name;
+            const caption = document.createElement("strong");
+            caption.className = "apps-preview-caption";
+            caption.textContent = "Application preview";
+            heading.before(caption);
+          }
+          message = heading ? "Previewing " + name + ". " : "Requested " + name + ". ";
+          if (differs(requested)) message += "Slate still returned " + page + ". ";
+          message += confirmed && confirmed !== requestedId ? "Slate returned a different application ID." : "Slate has not confirmed this selection.";
         } else if (confirmed && !current) {
           message = "The application ID returned by Slate does not match the displayed information.";
         }

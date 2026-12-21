@@ -52,7 +52,7 @@
       &:hover { background: #eaeae8; border-top-color: #c8102e; }
       .apps-action span { transition: transform .2s; }
       &:hover .apps-action span { transform: translateX(5px); }
-      &[aria-current] {
+      &[aria-current], &:is(.is-requested > .apps-link) {
         background: white;
         border-color: #aaa;
         border-top-color: #c8102e;
