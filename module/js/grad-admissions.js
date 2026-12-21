@@ -1,3 +1,4 @@
+import { initSelectorInspector } from './selector-inspector.js';
 import { initCheatSheets } from './cheat-sheet.js';
 import { initApplicationJourneys } from './application-journey.js';
 import { initApplicantIds } from './applicant-id.js';
@@ -247,6 +248,7 @@ import { initApplicantIds } from './applicant-id.js';
     const count = cards.length;
     root.querySelector('#apps-heading').textContent =
       count === 1 ? 'Your application' : `Your applications (${count})`;
+    if (root.dataset.inspect) initSelectorInspector(root, cards);
     if (!count) return;
 
     // Some Slate records return whitespace instead of an empty program.

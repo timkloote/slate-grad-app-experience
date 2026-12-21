@@ -3055,6 +3055,126 @@ footer ul {
   cursor: grabbing;
 }
 
+.nu-selector[data-inspect] #apps-heading {
+  margin-right: 0;
+}
+.nu-selector[data-inspect] .apps-data-trigger, .nu-selector[data-inspect] .apps-data-head button {
+  background: white;
+  color: #272b31;
+  border: 1px solid #b5bac0;
+  border-radius: 4px;
+  cursor: pointer;
+  min-height: 36px;
+  padding: 5px 10px;
+  font: 600 14px/1.3 Arial, sans-serif;
+}
+.nu-selector[data-inspect] .apps-data-trigger:hover, .nu-selector[data-inspect] .apps-data-head button:hover {
+  background: #f1f3f6;
+}
+.nu-selector[data-inspect] .apps-data-trigger {
+  margin-right: auto;
+}
+.nu-selector[data-inspect] .apps-data-trigger span {
+  font: bold 15px monospace;
+  color: #a31627;
+}
+.nu-selector[data-inspect] .apps-data-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(640px, 94vw);
+  max-width: 94vw;
+  max-height: 88vh;
+  max-height: 88dvh;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: white;
+  color: #20262d;
+  font: 15px/1.45 Arial, sans-serif;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.nu-selector[data-inspect] .apps-data-dialog::backdrop {
+  background: rgba(12, 17, 23, 0.58);
+}
+.nu-selector[data-inspect] .apps-data-dialog .apps-data-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 16px 5%;
+  border-bottom: 1px solid #ddd;
+}
+.nu-selector[data-inspect] .apps-data-dialog .apps-data-head small {
+  color: #59616a;
+  font-size: 13px;
+}
+.nu-selector[data-inspect] .apps-data-dialog .apps-data-head h2 {
+  font: 700 22px/1.25 Arial, sans-serif;
+  color: #181c20;
+  margin: 3px 0 0;
+}
+.nu-selector[data-inspect] .apps-data-dialog .apps-data-head button {
+  font: 23px/1 Arial, sans-serif;
+  width: 38px;
+}
+.nu-selector[data-inspect] .apps-data-dialog .apps-data-body {
+  padding: 18px 5%;
+}
+.nu-selector[data-inspect] .apps-data-dialog label, .nu-selector[data-inspect] .apps-data-dialog .apps-data-summary {
+  font-weight: 600;
+}
+.nu-selector[data-inspect] .apps-data-dialog select {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 9px;
+  border: 1px solid #929ba4;
+  color: #20262d;
+  background: white;
+  font-size: 16px;
+}
+.nu-selector[data-inspect] .apps-data-dialog p {
+  color: #535d68;
+  font: 14px/1.45 Arial, sans-serif;
+  margin: 10px 0;
+}
+.nu-selector[data-inspect] .apps-data-dialog table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+}
+.nu-selector[data-inspect] .apps-data-dialog th, .nu-selector[data-inspect] .apps-data-dialog td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px;
+  font: 14px/1.4 Arial, sans-serif;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #dde2e6;
+}
+.nu-selector[data-inspect] .apps-data-dialog thead th {
+  background: #edf1f4;
+  color: #20262d;
+  font-weight: bold;
+}
+.nu-selector[data-inspect] .apps-data-dialog th:first-child {
+  width: 54%;
+}
+.nu-selector[data-inspect] .apps-data-dialog code {
+  color: #134b79;
+  background: none;
+  font: 13px/1.45 monospace;
+  user-select: all;
+}
+.nu-selector[data-inspect] .apps-data-dialog .is-blank {
+  color: #646d76;
+  font-style: italic;
+}
+
 :is(.nu-journey, .nu-journey-preview) {
   --tracker-ink: #191919;
   --tracker-done: #191919;

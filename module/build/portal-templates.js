@@ -51,8 +51,12 @@ function render(source, routes) {
 for (const [name, path] of Object.entries(templates)) {
   const source = await readFile(new URL('../' + path, import.meta.url), 'utf8');
   for (const [environment, routes] of Object.entries(environments)) {
-    const html = environment === 'staging' && name === 'application-journey'
+    let html = environment === 'staging' && name === 'application-journey'
       ? stagingJourney(source) : render(source, routes);
+    if (name === 'application-selector' && environment === 'staging') {
+      html = html.replace('class="nu-selector"', 'class="nu-selector" data-inspect="staging"')
+        .replace('Graduate application{% else %}', '<span class="apps-fallback">Graduate application</span>{% else %}');
+    }
     if (name === 'application-selector' && !html.includes('href="' + routes.status + '"')) {
       throw new Error('Missing selector link for ' + environment);
     }

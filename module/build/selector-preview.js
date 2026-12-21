@@ -26,7 +26,7 @@ nav [aria-current] { background:#242424; color:white; }
 <p>Local preview with sample data. Choose an application count or select a card to change the current program.</p>
 <nav aria-label="Number of applications">Applications</nav>
 <main class="part full-width application-selector">
-${before.replace('{{current_application_guid}}','')}${after}
+${before.replace('{{current_application_guid}}','').replace('class="nu-selector"', 'class="nu-selector" data-inspect="sample"')}${after}
 </main>
 <p role="status" id="preview-message"></p>
 <template>${card.replaceAll(/{% (if .*?|else|endif) %}/g,'').replace('/apply/?id={{result.guid}}&amp;r=status','#')}</template>
