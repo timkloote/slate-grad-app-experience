@@ -2829,19 +2829,51 @@ footer ul {
   font-size: 0.875rem;
 }
 .nu-selector .apps-paging button {
-  min-width: 40px;
-  min-height: 40px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 0;
   font: 1.25rem/1 Arial, sans-serif;
   cursor: pointer;
   background: white;
-  color: #222;
+  color: #c8102f;
   border: 1px solid #aaa;
 }
-.nu-selector .apps-paging button:hover:enabled {
+.nu-selector .apps-paging button:is(:hover, :focus-visible):enabled {
   color: white;
-  background: #222;
+  background: #b5122b;
+  border-color: #b5122b;
+}
+.nu-selector .apps-arrow {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  width: 17px;
+  gap: 5px;
+}
+.nu-selector .apps-arrow svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+.nu-selector .apps-paging button:first-of-type .apps-arrow,
+.nu-selector .apps-edge-left .apps-arrow {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nu-selector .apps-arrow svg {
+    transition: transform 300ms ease-in-out;
+  }
+  .nu-selector button:enabled:is(:hover, :focus-visible) .apps-arrow svg {
+    transform: translateX(22px);
+  }
 }
 .nu-selector .apps-paging button:disabled {
+  color: #555;
   opacity: 0.4;
   cursor: default;
 }
@@ -3071,7 +3103,7 @@ footer ul {
   background: white;
   color: #272b31;
   border: 1px solid #b5bac0;
-  border-radius: 4px;
+  border-radius: 0;
   cursor: pointer;
   min-height: 36px;
   padding: 5px 10px;
@@ -3221,7 +3253,7 @@ footer ul {
   width: 44px;
   height: 44px;
   border: 1px solid white;
-  border-radius: 50%;
+  border-radius: 0;
   padding: 0;
   background: #202124;
   color: white;
@@ -3233,23 +3265,12 @@ footer ul {
   transform: translate(var(--offset), -50%);
   transition: transform 0.18s ease-out, opacity 0.16s, background-color 0.15s;
 }
-.nu-selector .apps-viewport .apps-edge svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  pointer-events: none;
-}
 .nu-selector .apps-viewport .apps-edge:hover {
   background: #b5122b;
 }
 .nu-selector .apps-viewport .apps-edge-left {
   left: 8px;
   --offset: -8px;
-}
-.nu-selector .apps-viewport .apps-edge-left svg {
-  transform: rotate(180deg);
 }
 .nu-selector .apps-viewport .apps-edge-right {
   right: 8px;
@@ -3306,9 +3327,6 @@ footer ul {
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-.nu-selector.nu-connected .apps-paging button {
-  border-radius: 50%;
 }
 .nu-selector.nu-connected input.apps-rail {
   display: block;

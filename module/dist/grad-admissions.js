@@ -665,6 +665,10 @@
       const paging = root.querySelector(".apps-paging");
       const [previous, next] = paging.querySelectorAll("button");
       const range = paging.querySelector("span");
+      const arrow = '<svg viewBox="0 0 14 14" focusable="false"><path fill="currentColor" d="M8.08012 0.200012L14 6.74304L8.08012 13.2861L6.8546 12.2267L11.2789 7.49081H0V5.99527H11.2789L6.8546 1.25936L8.08012 0.200012Z"/></svg>';
+      for (const button of [previous, next]) {
+        button.innerHTML = `<span class="apps-arrow" aria-hidden="true">${arrow}${arrow}</span>`;
+      }
       const capacity = () => Number(getComputedStyle(list).getPropertyValue("--visible")) || 1;
       const stride = () => cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
       const first = () => Math.max(0, Math.min(count - capacity(), Math.round(list.scrollLeft / stride()) || 0));
@@ -691,7 +695,7 @@
         button.tabIndex = -1;
         button.setAttribute("aria-label", control.getAttribute("aria-label"));
         button.setAttribute("aria-controls", list.id);
-        button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
+        button.append(control.querySelector(".apps-arrow").cloneNode(true));
         button.addEventListener("click", () => control.click());
         viewport.append(button);
         return button;
