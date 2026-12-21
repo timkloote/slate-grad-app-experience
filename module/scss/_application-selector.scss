@@ -299,3 +299,12 @@
     .apps-edge { transition: none; }
   }
 }
+
+// Same-origin page transitions. The selector cancels unrelated navigations.
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  html:has(.nu-selector)::view-transition-old(root),
+  html:has(.nu-selector)::view-transition-new(root) {
+    animation-duration: 170ms;
+  }
+}

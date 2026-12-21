@@ -1,3 +1,4 @@
+import { applicationTransition } from './application-transition.js';
 import { initConnectedSelector } from './connected-selector.js';
 import { initSelectorInspector } from './selector-inspector.js';
 import { initCheatSheets } from './cheat-sheet.js';
@@ -546,14 +547,23 @@ import { initApplicantIds } from './applicant-id.js';
       const index = cards.indexOf(event.target.closest('.application-card'));
       if (index >= 0 && (index < first() || index >= first() + capacity())) move(index);
     });
+    let lastWidth = list.clientWidth;
     new ResizeObserver(() => {
+      // The initial observer callback must not interrupt the arrival animation.
+      if (list.clientWidth === lastWidth) return;
+      lastWidth = list.clientWidth;
       if (destination !== null) move(destination);
       else sync();
     }).observe(list);
     // Leave room for the next application after Slate reloads the selection.
     // move() clamps the first and last windows to the available cards.
     const visibleCard = staging && requested ? requested : current;
-    move(visibleCard ? cards.indexOf(visibleCard) - Math.floor((capacity() - 1) / 2) : 0);
+    const priorPosition = applicationTransition(root, cards, list, visibleCard, reducedMotion);
+    if (priorPosition !== null) {
+      list.style.scrollSnapType = 'none';
+      list.scrollLeft = priorPosition * (list.scrollWidth - list.clientWidth);
+    }
+    move(visibleCard ? cards.indexOf(visibleCard) - Math.floor((capacity() - 1) / 2) : 0, priorPosition !== null);
   }
 
   // 5. APPLICATION STARTUP
