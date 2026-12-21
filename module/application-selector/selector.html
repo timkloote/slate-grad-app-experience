@@ -18,7 +18,7 @@
         <li class="application-card" data-guid="{{result.guid}}">
           <a class="apps-link" href="/apply/?id={{result.guid}}&amp;r=status">
             <span class="application-college">{{result.college}}</span>
-            <h3>{% if {{result.program}} == null or {{result.program}} == empty %}Graduate application{% else %}{{result.program}}{% endif %}</h3>
+            <span class="apps-program">{% if {{result.program}} == null or {{result.program}} == empty %}Graduate application{% else %}{{result.program}}{% endif %}</span>
             {% if {{result.concentration}} != empty %}<span class="apps-concentration">{{result.concentration}}</span>{% endif %}
             <span class="apps-meta"><span>{{result.campus}}</span><span>{{result.term}}</span></span>
             <span class="application-status">

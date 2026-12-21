@@ -1,3 +1,4 @@
+import { reviewSelector } from './selector-review.js';
 // Only substitute the fields and loop used by this fixture. Slate renders the live template.
 import { readFile, writeFile } from 'node:fs/promises';
 const dir = new URL('../application-selector/', import.meta.url);
@@ -26,7 +27,7 @@ nav [aria-current] { background:#242424; color:white; }
 <p>Local preview with sample data. Choose an application count or select a card to change the current program.</p>
 <nav aria-label="Number of applications">Applications</nav>
 <main class="part full-width application-selector">
-${before.replace('{{current_application_guid}}','').replace('class="nu-selector"', 'class="nu-selector" data-inspect="sample"')}${after}
+${reviewSelector(before.replace('{{current_application_guid}}',''), 'sample')}${after}
 </main>
 <p role="status" id="preview-message"></p>
 <template>${card.replaceAll(/{% (if .*?|else|endif) %}/g,'').replace('/apply/?id={{result.guid}}&amp;r=status','#')}</template>
@@ -53,7 +54,7 @@ for (let i = 0; i < count; i++) {
   item.dataset.guid = guid;
   item.querySelector('a').href = '?count=' + count + '&current=' + guid;
   item.querySelector('.application-college').textContent = app.college;
-  item.querySelector('h3').textContent = app.program;
+  item.querySelector('.apps-program').textContent = app.program;
   item.querySelector('.apps-concentration').remove();
   item.querySelector('.apps-meta span').textContent = app.campus;
   item.querySelector('.apps-meta span + span').textContent = app.term || (i < 5 ? 'Spring 2027' : 'Fall 2027');

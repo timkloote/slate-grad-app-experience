@@ -5,7 +5,7 @@
     const records = cards.map((card) => {
       const read = (selector) => card.querySelector(selector)?.textContent.trim() || "";
       return {
-        program: card.querySelector(".apps-fallback") ? "" : read("h3"),
+        program: card.querySelector(".apps-fallback") ? "" : read(".apps-program, h3"),
         college: read(".application-college"),
         concentration: read(".apps-concentration"),
         campus: read(".apps-meta span:first-child"),
@@ -19,13 +19,14 @@
       if (!value?.trim()) return "";
       return value.includes("{{") ? "Unresolved markup" : "Present (masked)";
     }
-    const trigger = document.createElement("button");
+    const trigger = root.querySelector(".apps-data-trigger") || document.createElement("button");
+    trigger.disabled = false;
     trigger.type = "button";
     trigger.className = "apps-data-trigger";
     trigger.setAttribute("aria-haspopup", "dialog");
     trigger.setAttribute("aria-label", "View application selector data");
     trigger.innerHTML = '<span aria-hidden="true">{ }</span> Data';
-    root.querySelector("#apps-heading").after(trigger);
+    if (!trigger.parentElement) root.querySelector("#apps-heading").after(trigger);
     const dialog = document.createElement("dialog");
     dialog.className = "apps-data-dialog";
     dialog.setAttribute("aria-labelledby", "apps-data-title");
@@ -129,7 +130,7 @@
     const active = cards.find((card) => card.classList.contains("is-active"));
     const read = (selector) => active.querySelector(selector)?.textContent.trim() || "";
     const selected = panel.dataset.example ? apps[0]?.fields : active && {
-      program: read("h3") === "Graduate application" ? "" : read("h3"),
+      program: read(".apps-program, h3") === "Graduate application" ? "" : read(".apps-program, h3"),
       college: read(".application-college"),
       campus: read(".apps-meta span:first-child"),
       term: read(".apps-meta span:last-child"),
@@ -456,11 +457,21 @@
       root.dataset.initialized = "true";
       const list = root.querySelector("#apps");
       const cards = Array.from(list.children);
+      for (const card of cards) {
+        const links = [...card.querySelectorAll("a")];
+        const first2 = links[0];
+        if (links.length < 2 || !first2.matches(".apps-link") || !links.every((link) => link.href === first2.href)) continue;
+        const contents = document.createDocumentFragment();
+        for (const link of links) link.replaceWith(...link.childNodes);
+        contents.append(...card.childNodes);
+        first2.append(contents);
+        card.append(first2);
+      }
       const count = cards.length;
       root.querySelector("#apps-heading").textContent = count === 1 ? "Your application" : `Your applications (${count})`;
-      if (root.dataset.inspect) initSelectorInspector(root, cards);
+      if (root.dataset.inspect || root.querySelector(".apps-data-trigger")) initSelectorInspector(root, cards);
       if (!count) return;
-      for (const heading of list.querySelectorAll(".apps-link h3")) {
+      for (const heading of list.querySelectorAll(".apps-link .apps-program, .apps-link h3")) {
         if (!heading.textContent.trim()) heading.textContent = "Graduate application";
       }
       const normalize = (value) => (value || "").trim().toLowerCase();
@@ -626,7 +637,7 @@
         if (destination !== null) move(destination);
         else sync();
       }).observe(list);
-      move(current ? Math.floor(cards.indexOf(current) / capacity()) * capacity() : 0);
+      move(current ? cards.indexOf(current) - Math.floor((capacity() - 1) / 2) : 0);
     }
     function initApp() {
       initPortalColumns();

@@ -245,14 +245,27 @@ import { initApplicantIds } from './applicant-id.js';
     root.dataset.initialized = 'true';
     const list = root.querySelector('#apps');
     const cards = Array.from(list.children);
+    // Older Slate editor output splits the link around the program heading.
+    // Rejoin only fragments pointing at the same application.
+    for (const card of cards) {
+      const links = [...card.querySelectorAll('a')];
+      const first = links[0];
+      if (links.length < 2 || !first.matches('.apps-link') ||
+          !links.every(link => link.href === first.href)) continue;
+      const contents = document.createDocumentFragment();
+      for (const link of links) link.replaceWith(...link.childNodes);
+      contents.append(...card.childNodes);
+      first.append(contents);
+      card.append(first);
+    }
     const count = cards.length;
     root.querySelector('#apps-heading').textContent =
       count === 1 ? 'Your application' : `Your applications (${count})`;
-    if (root.dataset.inspect) initSelectorInspector(root, cards);
+    if (root.dataset.inspect || root.querySelector('.apps-data-trigger')) initSelectorInspector(root, cards);
     if (!count) return;
 
     // Some Slate records return whitespace instead of an empty program.
-    for (const heading of list.querySelectorAll('.apps-link h3')) {
+    for (const heading of list.querySelectorAll('.apps-link .apps-program, .apps-link h3')) {
       if (!heading.textContent.trim()) heading.textContent = 'Graduate application';
     }
 
@@ -435,7 +448,9 @@ import { initApplicantIds } from './applicant-id.js';
       if (destination !== null) move(destination);
       else sync();
     }).observe(list);
-    move(current ? Math.floor(cards.indexOf(current) / capacity()) * capacity() : 0);
+    // Leave room for the next application after Slate reloads the selection.
+    // move() clamps the first and last windows to the available cards.
+    move(current ? cards.indexOf(current) - Math.floor((capacity() - 1) / 2) : 0);
   }
 
   // 5. APPLICATION STARTUP

@@ -5,7 +5,7 @@ export function initSelectorInspector(root, cards) {
   const records = cards.map(card => {
     const read = selector => card.querySelector(selector)?.textContent.trim() || '';
     return {
-      program: card.querySelector('.apps-fallback') ? '' : read('h3'),
+      program: card.querySelector('.apps-fallback') ? '' : read('.apps-program, h3'),
       college: read('.application-college'),
       concentration: read('.apps-concentration'),
       campus: read('.apps-meta span:first-child'),
@@ -20,13 +20,14 @@ export function initSelectorInspector(root, cards) {
     return value.includes('{{') ? 'Unresolved markup' : 'Present (masked)';
   }
 
-  const trigger = document.createElement('button');
+  const trigger = root.querySelector('.apps-data-trigger') || document.createElement('button');
+  trigger.disabled = false;
   trigger.type = 'button';
   trigger.className = 'apps-data-trigger';
   trigger.setAttribute('aria-haspopup','dialog');
   trigger.setAttribute('aria-label','View application selector data');
   trigger.innerHTML = '<span aria-hidden="true">{ }</span> Data';
-  root.querySelector('#apps-heading').after(trigger);
+  if (!trigger.parentElement) root.querySelector('#apps-heading').after(trigger);
 
   const dialog = document.createElement('dialog');
   dialog.className = 'apps-data-dialog';

@@ -1,3 +1,4 @@
+import { reviewSelector } from './selector-review.js';
 // Keep Slate Liquid intact. Only rewrite the explicitly declared application routes.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
@@ -54,7 +55,7 @@ for (const [name, path] of Object.entries(templates)) {
     let html = environment === 'staging' && name === 'application-journey'
       ? stagingJourney(source) : render(source, routes);
     if (name === 'application-selector' && environment === 'staging') {
-      html = html.replace('class="nu-selector"', 'class="nu-selector" data-inspect="staging"')
+      html = reviewSelector(html, 'staging')
         .replace('Graduate application{% else %}', '<span class="apps-fallback">Graduate application</span>{% else %}');
     }
     if (name === 'application-selector' && !html.includes('href="' + routes.status + '"')) {
