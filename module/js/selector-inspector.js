@@ -82,10 +82,10 @@ export function initSelectorInspector(root, cards) {
     const cell = row.insertCell();
     cell.textContent = !value ? 'Blank' : value.includes('{{') ? 'Unresolved markup' : value;
     const behavior = row.insertCell();
-    behavior.textContent = fallback[key] || 'Omitted';
+    behavior.textContent = fallback[key] || '';
     if (!value) {
       cell.className = 'is-blank';
-      behavior.className = 'is-used';
+      if (fallback[key]) behavior.className = 'is-used';
     }
   }
   function render() {

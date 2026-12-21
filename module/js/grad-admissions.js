@@ -358,6 +358,42 @@ import { initApplicantIds } from './applicant-id.js';
     if (connected) list.before(rail);
     else list.after(rail);
 
+    // Keep edge controls outside the scrolling list and reuse the toolbar paging.
+    const viewport = document.createElement('div');
+    viewport.className = 'apps-viewport';
+    list.before(viewport);
+    viewport.append(list);
+    function edgeButton(side, control) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'apps-edge apps-edge-' + side;
+      button.tabIndex = -1; // Keyboard users already have the toolbar controls.
+      button.setAttribute('aria-label', control.getAttribute('aria-label'));
+      button.setAttribute('aria-controls', list.id);
+      button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
+      button.addEventListener('click', () => control.click());
+      viewport.append(button);
+      return button;
+    }
+    const leftEdge = edgeButton('left', previous);
+    const rightEdge = edgeButton('right', next);
+    function hideEdges() {
+      delete viewport.dataset.edge;
+    }
+    viewport.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || rail.hidden) return hideEdges();
+      if (event.buttons) return;
+      const bounds = viewport.getBoundingClientRect();
+      const zone = Math.min(76, Math.max(54, bounds.width * .09));
+      if (event.clientX < bounds.left + zone) viewport.dataset.edge = 'left';
+      else if (event.clientX > bounds.right - zone) viewport.dataset.edge = 'right';
+      else hideEdges();
+    });
+    viewport.addEventListener('pointerleave', hideEdges);
+    viewport.addEventListener('pointercancel', hideEdges);
+    list.addEventListener('pointerdown', hideEdges);
+    list.addEventListener('keydown', hideEdges);
+
     function syncRail() {
       const size = capacity();
       const max = count - size;
@@ -375,8 +411,10 @@ import { initApplicantIds } from './applicant-id.js';
       syncRail();
       const size = capacity();
       paging.hidden = count <= size;
-      if (paging.hidden) return;
       const start = destination ?? first();
+      leftEdge.hidden = paging.hidden || start === 0;
+      rightEdge.hidden = paging.hidden || start + size >= count;
+      if (paging.hidden) return;
       const text = size === 1 ? `${start + 1} of ${count}` : `${start + 1}–${start + size} of ${count}`;
       if (range.textContent !== text) range.textContent = text;
       previous.disabled = start === 0;

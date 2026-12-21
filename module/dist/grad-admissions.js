@@ -126,10 +126,10 @@
       const cell = row.insertCell();
       cell.textContent = !value ? "Blank" : value.includes("{{") ? "Unresolved markup" : value;
       const behavior = row.insertCell();
-      behavior.textContent = fallback[key] || "Omitted";
+      behavior.textContent = fallback[key] || "";
       if (!value) {
         cell.className = "is-blank";
-        behavior.className = "is-used";
+        if (fallback[key]) behavior.className = "is-used";
       }
     }
     function render() {
@@ -617,6 +617,40 @@
       rail.setAttribute("aria-controls", list.id);
       if (connected) list.before(rail);
       else list.after(rail);
+      const viewport = document.createElement("div");
+      viewport.className = "apps-viewport";
+      list.before(viewport);
+      viewport.append(list);
+      function edgeButton(side, control) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "apps-edge apps-edge-" + side;
+        button.tabIndex = -1;
+        button.setAttribute("aria-label", control.getAttribute("aria-label"));
+        button.setAttribute("aria-controls", list.id);
+        button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
+        button.addEventListener("click", () => control.click());
+        viewport.append(button);
+        return button;
+      }
+      const leftEdge = edgeButton("left", previous);
+      const rightEdge = edgeButton("right", next);
+      function hideEdges() {
+        delete viewport.dataset.edge;
+      }
+      viewport.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || rail.hidden) return hideEdges();
+        if (event.buttons) return;
+        const bounds = viewport.getBoundingClientRect();
+        const zone = Math.min(76, Math.max(54, bounds.width * 0.09));
+        if (event.clientX < bounds.left + zone) viewport.dataset.edge = "left";
+        else if (event.clientX > bounds.right - zone) viewport.dataset.edge = "right";
+        else hideEdges();
+      });
+      viewport.addEventListener("pointerleave", hideEdges);
+      viewport.addEventListener("pointercancel", hideEdges);
+      list.addEventListener("pointerdown", hideEdges);
+      list.addEventListener("keydown", hideEdges);
       function syncRail() {
         const size = capacity();
         const max = count - size;
@@ -632,8 +666,10 @@
         syncRail();
         const size = capacity();
         paging.hidden = count <= size;
-        if (paging.hidden) return;
         const start = destination ?? first();
+        leftEdge.hidden = paging.hidden || start === 0;
+        rightEdge.hidden = paging.hidden || start + size >= count;
+        if (paging.hidden) return;
         const text = size === 1 ? `${start + 1} of ${count}` : `${start + 1}\u2013${start + size} of ${count}`;
         if (range.textContent !== text) range.textContent = text;
         previous.disabled = start === 0;

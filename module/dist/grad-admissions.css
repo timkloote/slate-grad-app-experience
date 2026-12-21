@@ -3209,6 +3209,64 @@ footer ul {
   box-shadow: none;
 }
 
+.nu-selector .apps-viewport {
+  position: relative;
+}
+.nu-selector .apps-viewport .apps-edge {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid white;
+  border-radius: 50%;
+  padding: 0;
+  background: #202124;
+  color: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(var(--offset), -50%);
+  transition: transform 0.18s ease-out, opacity 0.16s, background-color 0.15s;
+}
+.nu-selector .apps-viewport .apps-edge svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  pointer-events: none;
+}
+.nu-selector .apps-viewport .apps-edge:hover {
+  background: #b5122b;
+}
+.nu-selector .apps-viewport .apps-edge-left {
+  left: 8px;
+  --offset: -8px;
+}
+.nu-selector .apps-viewport .apps-edge-left svg {
+  transform: rotate(180deg);
+}
+.nu-selector .apps-viewport .apps-edge-right {
+  right: 8px;
+  --offset: 8px;
+}
+.nu-selector .apps-viewport[data-edge=left] .apps-edge-left, .nu-selector .apps-viewport[data-edge=right] .apps-edge-right {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(0, -50%);
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nu-selector .apps-viewport .apps-edge {
+    transition: none;
+  }
+}
+
 .nu-application-placeholder {
   background: #f7f7f6;
   border-left: 4px solid #c8102e;
