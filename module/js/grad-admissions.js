@@ -243,7 +243,10 @@ import { initApplicantIds } from './applicant-id.js';
   // Slate owns navigation and eligibility. Paging only moves the visible cards.
   function initApplicationSelector(root = document.querySelector('.nu-selector'), original) {
     if (!root || root.dataset.initialized) return;
-    const review = ['sample', 'staging'].includes(root.dataset.inspect);
+    // Older staging parts may retain only the Data trigger after editor cleanup.
+    // Production markup has neither an inspector marker nor this trigger.
+    const review = Boolean(root.dataset.inspect || root.querySelector('.apps-data-trigger'));
+    if (review && root.dataset.inspect !== 'sample') root.dataset.inspect = 'staging';
     const remounted = Boolean(original);
     const lifecycle = new AbortController();
     if (review && !original) original = root.dataset.inspect === 'sample' ? root : root.cloneNode(true);
@@ -266,7 +269,7 @@ import { initApplicantIds } from './applicant-id.js';
     const count = cards.length;
     root.querySelector('#apps-heading').textContent =
       count === 1 ? 'Your application' : `Your applications (${count})`;
-    if (root.dataset.inspect || root.querySelector('.apps-data-trigger')) initSelectorInspector(root, cards);
+    if (review) initSelectorInspector(root, cards);
     if (review) initCountPreview(root, original, next => {
       lifecycle.abort();
       initApplicationSelector(next, original);

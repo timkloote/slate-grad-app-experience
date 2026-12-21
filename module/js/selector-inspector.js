@@ -58,6 +58,7 @@ export function initSelectorInspector(root, cards) {
     tools.className = 'apps-dev-tools';
     root.querySelector('.apps-toolbar').before(tools);
   }
+  tools.querySelector('.apps-count-control')?.remove();
   tools.append(trigger);
   if (sample || root.dataset.inspect === 'staging') initDevSwitch(root);
 

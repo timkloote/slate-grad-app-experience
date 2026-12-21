@@ -172,6 +172,7 @@
       tools.className = "apps-dev-tools";
       root.querySelector(".apps-toolbar").before(tools);
     }
+    tools.querySelector(".apps-count-control")?.remove();
     tools.append(trigger);
     if (sample || root.dataset.inspect === "staging") initDevSwitch(root);
     const dialog = document.createElement("dialog");
@@ -646,7 +647,8 @@
     }
     function initApplicationSelector(root = document.querySelector(".nu-selector"), original) {
       if (!root || root.dataset.initialized) return;
-      const review = ["sample", "staging"].includes(root.dataset.inspect);
+      const review = Boolean(root.dataset.inspect || root.querySelector(".apps-data-trigger"));
+      if (review && root.dataset.inspect !== "sample") root.dataset.inspect = "staging";
       const remounted = Boolean(original);
       const lifecycle = new AbortController();
       if (review && !original) original = root.dataset.inspect === "sample" ? root : root.cloneNode(true);
@@ -665,7 +667,7 @@
       }
       const count = cards.length;
       root.querySelector("#apps-heading").textContent = count === 1 ? "Your application" : `Your applications (${count})`;
-      if (root.dataset.inspect || root.querySelector(".apps-data-trigger")) initSelectorInspector(root, cards);
+      if (review) initSelectorInspector(root, cards);
       if (review) initCountPreview(root, original, (next2) => {
         lifecycle.abort();
         initApplicationSelector(next2, original);
