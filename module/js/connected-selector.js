@@ -1,5 +1,5 @@
 // These are navigation links. Only a confirmed Slate response can change the panel.
-export function initConnectedSelector(root, cards) {
+export function initConnectedSelector(root, cards, signal) {
   const all = root.querySelector('.apps-all');
   if (cards.length > 3) {
     all.hidden = false;
@@ -38,7 +38,7 @@ export function initConnectedSelector(root, cards) {
       link.removeAttribute('aria-busy');
     });
   }
-  window.addEventListener('pageshow',clearLoading);
+  window.addEventListener('pageshow',clearLoading, {signal});
   root.addEventListener('click', event => {
     const link = event.target.closest('.apps-link, .apps-directory a');
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

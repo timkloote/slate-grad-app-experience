@@ -63,7 +63,7 @@
   }
 
   // js/connected-selector.js
-  function initConnectedSelector(root, cards) {
+  function initConnectedSelector(root, cards, signal) {
     const all = root.querySelector(".apps-all");
     if (cards.length > 3) {
       all.hidden = false;
@@ -102,7 +102,7 @@
         link.removeAttribute("aria-busy");
       });
     }
-    window.addEventListener("pageshow", clearLoading);
+    window.addEventListener("pageshow", clearLoading, { signal });
     root.addEventListener("click", (event) => {
       const link = event.target.closest(".apps-link, .apps-directory a");
       if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -113,6 +113,33 @@
   }
 
   // js/selector-inspector.js
+  function initDevSwitch(root) {
+    const key = "nu-selector:dev:" + root.dataset.inspect;
+    let toggle = root.previousElementSibling;
+    if (!toggle?.matches(".apps-dev-switch")) {
+      toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "apps-dev-switch";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-label", "Dev tools for application selector");
+      toggle.innerHTML = 'Dev <span aria-hidden="true"></span>';
+      let enabled = true;
+      try {
+        enabled = sessionStorage.getItem(key) !== "off";
+      } catch {
+      }
+      toggle.setAttribute("aria-checked", String(enabled));
+      toggle.addEventListener("click", () => {
+        const on = toggle.getAttribute("aria-checked") !== "true";
+        toggle.setAttribute("aria-checked", String(on));
+        try {
+          sessionStorage.setItem(key, on ? "on" : "off");
+        } catch {
+        }
+      });
+      root.before(toggle);
+    }
+  }
   function initSelectorInspector(root, cards) {
     const sample = root.dataset.inspect === "sample";
     const records = cards.map((card) => {
@@ -146,6 +173,7 @@
       root.querySelector(".apps-toolbar").before(tools);
     }
     tools.append(trigger);
+    if (sample || root.dataset.inspect === "staging") initDevSwitch(root);
     const dialog = document.createElement("dialog");
     dialog.className = "apps-data-dialog";
     dialog.setAttribute("aria-labelledby", "apps-data-title");
@@ -213,6 +241,41 @@
     select.addEventListener("change", render);
     close.addEventListener("click", () => dialog.close());
     dialog.addEventListener("close", () => trigger.focus({ preventScroll: true }));
+  }
+  function initCountPreview(root, original, mount) {
+    const sample = root.dataset.inspect === "sample";
+    const total = original.querySelectorAll("#apps > .application-card").length;
+    const count = root.querySelectorAll("#apps > .application-card").length;
+    const label = document.createElement("label");
+    label.className = "apps-count-control";
+    label.textContent = "Applications";
+    const select = document.createElement("select");
+    select.setAttribute("aria-controls", "apps");
+    if (!sample) select.add(new Option("All (" + total + ")", String(total)));
+    const choices = sample ? [0, 1, 2, 3, 4, 5, 8, 14] : Array.from({ length: total }, (_, i) => i);
+    for (const n of choices) select.add(new Option(String(n), String(n)));
+    select.value = String(count);
+    select.disabled = select.length < 2;
+    label.append(select);
+    root.querySelector(".apps-dev-tools").append(label);
+    select.addEventListener("change", () => {
+      if (sample) {
+        location.search = "?count=" + select.value;
+        return;
+      }
+      const size = Number(select.value);
+      const next = original.cloneNode(true);
+      const cards = [...next.querySelectorAll("#apps > .application-card")];
+      const selected = root.querySelector("#apps .is-requested")?.dataset.guid || root.querySelector("#apps .is-active")?.dataset.guid || new URLSearchParams(location.search).get("id") || original.dataset.current;
+      const index = selected ? cards.findIndex((card) => card.dataset.guid?.toLowerCase() === selected.toLowerCase()) : -1;
+      const start = Math.max(0, index - size + 1);
+      cards.forEach((card, i) => {
+        if (i < start || i >= start + size) card.remove();
+      });
+      root.replaceWith(next);
+      mount(next);
+      next.querySelector(".apps-count-control select").focus({ preventScroll: true });
+    });
   }
 
   // js/cheat-sheet.js
@@ -581,9 +644,12 @@
         }
       }
     }
-    function initApplicationSelector() {
-      const root = document.querySelector(".nu-selector");
+    function initApplicationSelector(root = document.querySelector(".nu-selector"), original) {
       if (!root || root.dataset.initialized) return;
+      const review = ["sample", "staging"].includes(root.dataset.inspect);
+      const remounted = Boolean(original);
+      const lifecycle = new AbortController();
+      if (review && !original) original = root.dataset.inspect === "sample" ? root : root.cloneNode(true);
       root.dataset.initialized = "true";
       const list = root.querySelector("#apps");
       const cards = Array.from(list.children);
@@ -600,6 +666,10 @@
       const count = cards.length;
       root.querySelector("#apps-heading").textContent = count === 1 ? "Your application" : `Your applications (${count})`;
       if (root.dataset.inspect || root.querySelector(".apps-data-trigger")) initSelectorInspector(root, cards);
+      if (review) initCountPreview(root, original, (next2) => {
+        lifecycle.abort();
+        initApplicationSelector(next2, original);
+      });
       if (!count) return;
       for (const heading of list.querySelectorAll(".apps-link .apps-program, .apps-link h3")) {
         if (!heading.textContent.trim()) heading.textContent = "Graduate application";
@@ -611,7 +681,7 @@
       const requestedId = normalize(new URLSearchParams(location.search).get("id"));
       const findCard = (id) => id ? cards.find((card) => normalize(card.dataset.guid) === id) : null;
       let requested = findCard(requestedId);
-      if (staging && root.dataset.inspect !== "sample") {
+      if (staging && !remounted && root.dataset.inspect !== "sample") {
         const firstCard = cards[0];
         const guid = normalize(firstCard.dataset.guid);
         const link = firstCard.querySelector(".apps-link[href]");
@@ -660,7 +730,7 @@
         current.querySelector(".apps-action").textContent = "Current application";
       }
       const connected = root.classList.contains("nu-connected");
-      if (connected) initConnectedSelector(root, cards);
+      if (connected) initConnectedSelector(root, cards, lifecycle.signal);
       if (count === 1) return;
       const paging = root.querySelector(".apps-paging");
       const [previous, next] = paging.querySelectorAll("button");
@@ -864,12 +934,17 @@
         if (index >= 0 && (index < first() || index >= first() + capacity())) move(index);
       });
       let lastWidth = list.clientWidth;
-      new ResizeObserver(() => {
+      const observer = new ResizeObserver(() => {
         if (list.clientWidth === lastWidth) return;
         lastWidth = list.clientWidth;
         if (destination !== null) move(destination);
         else sync();
-      }).observe(list);
+      });
+      observer.observe(list);
+      lifecycle.signal.addEventListener("abort", () => {
+        observer.disconnect();
+        stopSlide();
+      });
       const visibleCard = staging && requested ? requested : current;
       const priorPosition = applicationTransition(root, cards, list, visibleCard, reducedMotion);
       if (priorPosition !== null) {

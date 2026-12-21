@@ -1,3 +1,27 @@
+// Keep the switch outside the selector so count changes can replace the
+// carousel without recreating the switch or losing the review preference.
+function initDevSwitch(root) {
+  const key = 'nu-selector:dev:' + root.dataset.inspect;
+  let toggle = root.previousElementSibling;
+  if (!toggle?.matches('.apps-dev-switch')) {
+    toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'apps-dev-switch';
+    toggle.setAttribute('role', 'switch');
+    toggle.setAttribute('aria-label', 'Dev tools for application selector');
+    toggle.innerHTML = 'Dev <span aria-hidden="true"></span>';
+    let enabled = true;
+    try { enabled = sessionStorage.getItem(key) !== 'off'; } catch { /* Optional preference. */ }
+    toggle.setAttribute('aria-checked', String(enabled));
+    toggle.addEventListener('click', () => {
+      const on = toggle.getAttribute('aria-checked') !== 'true';
+      toggle.setAttribute('aria-checked', String(on));
+      try { sessionStorage.setItem(key, on ? 'on' : 'off'); } catch { /* Page only. */ }
+    });
+    root.before(toggle);
+  }
+}
+
 // Snapshot the selector's own display fields before JS supplies fallback text.
 // Never duplicate application IDs or read the page-wide cheat sheet.
 export function initSelectorInspector(root, cards) {
@@ -35,6 +59,7 @@ export function initSelectorInspector(root, cards) {
     root.querySelector('.apps-toolbar').before(tools);
   }
   tools.append(trigger);
+  if (sample || root.dataset.inspect === 'staging') initDevSwitch(root);
 
   const dialog = document.createElement('dialog');
   dialog.className = 'apps-data-dialog';
@@ -108,4 +133,45 @@ export function initSelectorInspector(root, cards) {
   select.addEventListener('change',render);
   close.addEventListener('click',() => dialog.close());
   dialog.addEventListener('close',() => trigger.focus({preventScroll:true}));
+}
+
+// Keep the count experiment local to the review selector. Only the standalone
+// fixtures can create new records. Slate previews use a subset of real rows.
+export function initCountPreview(root, original, mount) {
+  const sample = root.dataset.inspect === 'sample';
+  const total = original.querySelectorAll('#apps > .application-card').length;
+  const count = root.querySelectorAll('#apps > .application-card').length;
+  const label = document.createElement('label');
+  label.className = 'apps-count-control';
+  label.textContent = 'Applications';
+  const select = document.createElement('select');
+  select.setAttribute('aria-controls', 'apps');
+  if (!sample) select.add(new Option('All (' + total + ')', String(total)));
+  const choices = sample ? [0,1,2,3,4,5,8,14] : Array.from({length: total}, (_, i) => i);
+  for (const n of choices) select.add(new Option(String(n), String(n)));
+  select.value = String(count);
+  select.disabled = select.length < 2;
+  label.append(select);
+  root.querySelector('.apps-dev-tools').append(label);
+  select.addEventListener('change', () => {
+    if (sample) {
+      location.search = '?count=' + select.value;
+      return;
+    }
+    const size = Number(select.value);
+    const next = original.cloneNode(true);
+    const cards = [...next.querySelectorAll('#apps > .application-card')];
+    const selected = root.querySelector('#apps .is-requested')?.dataset.guid ||
+      root.querySelector('#apps .is-active')?.dataset.guid ||
+      new URLSearchParams(location.search).get('id') || original.dataset.current;
+    const index = selected ? cards.findIndex(card =>
+      card.dataset.guid?.toLowerCase() === selected.toLowerCase()) : -1;
+    const start = Math.max(0, index - size + 1);
+    cards.forEach((card, i) => {
+      if (i < start || i >= start + size) card.remove();
+    });
+    root.replaceWith(next);
+    mount(next);
+    next.querySelector('.apps-count-control select').focus({preventScroll:true});
+  });
 }

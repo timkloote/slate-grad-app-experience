@@ -107,7 +107,6 @@ const local = `<!doctype html>
 </head>
 <body>
 <header><a href="preview.html">← Original selector</a><strong>Connected tabs / Sample data</strong></header>
-<nav aria-label="Number of applications"><span>Applications</span></nav>
 <main class="part full-width application-selector">
 ${start.replace('data-inspect="staging"', 'data-inspect="sample"').replace('{{current_application_guid}}','')}
 ${end.replace(/<h2>.*<\/h2>/,'<h2></h2>')}

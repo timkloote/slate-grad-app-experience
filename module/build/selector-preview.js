@@ -16,9 +16,6 @@ const preview = `<!doctype html>
 <link rel="stylesheet" href="../dist/grad-admissions.css">
 <style>
 body { margin: auto; max-width: 1200px; padding: 4vw; }
-nav { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:16px; background:#f4f4f2; margin:16px 0 32px; }
-nav a { color:#222; padding:8px 12px; background:white; }
-nav [aria-current] { background:#242424; color:white; }
 </style>
 <script defer src="../dist/grad-admissions.js"></script>
 </head>
@@ -26,7 +23,6 @@ nav [aria-current] { background:#242424; color:white; }
 <h1>Application selector</h1>
 <a href="connected.html">Compare with connected tabs →</a>
 <p>Local preview with sample data. Choose an application count or select a card to change the current program.</p>
-<nav aria-label="Number of applications">Applications</nav>
 <main class="part full-width application-selector">
 ${reviewSelector(before.replace('{{current_application_guid}}',''), 'sample')}${after}
 </main>
@@ -37,13 +33,6 @@ ${reviewSelector(before.replace('{{current_application_guid}}',''), 'sample')}${
 const params = new URLSearchParams(location.search);
 const counts = [0,1,2,3,4,5,8,14];
 const count = counts.includes(Number(params.get('count') ?? 5)) ? Number(params.get('count') ?? 5) : 5;
-for (const n of counts) {
-  const link = document.createElement('a');
-  link.textContent = n;
-  link.href = '?count=' + n;
-  if (count === n) link.setAttribute('aria-current','page');
-  document.querySelector('nav').append(link);
-}
 const samples = applicantViews['application-overflow'];
 document.querySelector('.nu-selector').dataset.current = params.get('current') || (params.has('id') ? '' : 'demo-1');
 for (let i = 0; i < count; i++) {

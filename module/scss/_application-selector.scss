@@ -191,12 +191,72 @@
 }
 
 // The review control is enabled only by preview and staging markup.
+.apps-dev-switch[role="switch"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px auto;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #424953;
+  font: 600 14px/1.3 Arial, sans-serif;
+  cursor: pointer;
+  &:focus-visible { outline: 2px solid #004b89; }
+  span {
+    display: block;
+    box-sizing: border-box;
+    width: 32px;
+    padding: 3px;
+    background: #626971;
+    &::before {
+      content: '';
+      display: block;
+      width: 12px;
+      height: 12px;
+      background: white;
+    }
+  }
+  &[aria-checked="true"] span {
+    background: var(--red);
+    &::before { transform: translateX(14px); }
+  }
+  &[aria-checked="false"] + .nu-selector[data-inspect] {
+    outline: none;
+    .apps-dev-tools { display: none; }
+  }
+}
 .nu-selector[data-inspect] {
   // Outline leaves the carousel width and container breakpoints intact.
   outline: 1px dashed #8995a1;
   outline-offset: 4px;
+  .apps-count-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #272b31;
+    font: 600 14px/1.3 Arial, sans-serif;
+    select {
+      width: auto;
+      min-width: 5rem;
+      height: 36px;
+      margin: 0;
+      padding: 0 8px;
+      border: 1px solid #b5bac0;
+      border-radius: 0;
+      background-color: white;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+  }
   .apps-dev-tools {
     display: flex;
+    gap: 8px 16px;
+    align-items: center;
+    flex-wrap: wrap;
     justify-content: flex-start;
     margin-bottom: 1rem;
   }
@@ -324,5 +384,33 @@
   html:has(.nu-selector)::view-transition-old(root),
   html:has(.nu-selector)::view-transition-new(root) {
     animation-duration: 170ms;
+  }
+}
+
+// Dashboard reference: a single application reads as one wide program header.
+// Keep the link and any status text supplied by the existing query.
+.nu-selector #apps > .application-card:only-child .apps-link {
+  background: var(--application-canvas);
+  border-top-color: var(--red);
+  box-shadow: none;
+  padding: 1.375rem clamp(1rem, 3cqw, 1.875rem) 1.1875rem;
+  gap: 5px 24px;
+  .application-college { font-size: .75rem; letter-spacing: .105em; }
+  .apps-program { font-size: clamp(1.375rem, 3cqw, 1.8125rem); letter-spacing: -.025em; }
+  .application-status:has(strong:empty):not(:has(span:not(:empty))) { display: none; }
+  .application-status span { display: block; color: #545454; font-size: .875rem; }
+  .application-status strong { font-weight: 700; }
+  @container (min-width: 801px) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(40%);
+    > span { grid-column: 1; }
+    .application-status {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      align-self: center;
+      padding-left: 26px;
+      border-left: 1px solid var(--gray);
+      font-size: 1rem;
+    }
   }
 }

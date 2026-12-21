@@ -1,76 +1,95 @@
-// Reuse the FCE marker, connector and check animations without changing FCE.
+// The Slate markup still exposes the step count and state to screen readers.
+// Keep the detailed credential evaluation tracker independent.
 :is(.nu-journey, .nu-journey-preview) {
-  --tracker-ink: #191919;
-  --tracker-done: #191919;
-  --tracker-current: #bb1429;
-  --tracker-line: #d6d5d2;
   container-type: inline-size;
   box-sizing: border-box;
   min-width: 0;
-  background: white;
-  border: 1px solid #dededb;
-  padding: clamp(1rem, 2vw, 1.75rem);
+  padding: 1.25rem clamp(1rem, 2vw, 1.875rem);
+  background: var(--application-canvas);
   &[hidden] { display: none; }
 
-  .journey-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .75rem;
-    flex-wrap: wrap;
-    margin-bottom: 1.75rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid #e4e3df;
-    h2 { margin: 0; color: #191919; font: 500 clamp(1.35rem, 3cqi, 1.75rem)/1.2 'Noe Display', Georgia, serif; }
+  .journey-heading h2 {
+    margin: 0;
+    font: 600 1.4375rem/1.16 'ff-real-headline-pro', Arial, sans-serif;
+    color: var(--black);
+    letter-spacing: -.025em;
   }
   .journey-count {
-    padding: .35rem .7rem;
-    border-radius: 2rem;
-    background: #fbecef;
-    color: #a01426;
-    font: 700 .75rem/1.4 system-ui, sans-serif;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
     white-space: nowrap;
   }
-  .fce-tracker__steps { padding: 0; margin: 0; list-style: none; }
+  .fce-tracker__steps {
+    display: flex;
+    margin: 14px 0 0;
+    padding: 0;
+  }
   .fce-tracker__step {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+    text-align: center;
     margin: 0;
-    overflow-wrap: anywhere;
-    padding-inline: .2rem;
-    padding-bottom: 0;
-    @for $i from 1 through 6 {
-      &:nth-child(#{$i}) {
-        z-index: #{7 - $i};
-        --connector-delay: #{max(0, $i - 2) * 180 + 60}ms;
-        --node-delay: #{($i - 1) * 180}ms;
+    padding: 0;
+    min-height: 0;
+    color: #555;
+    z-index: auto;
+    &:not(:first-child)::after {
+      inset: 8px 50% auto auto;
+      width: 100%;
+      height: 2px;
+      background: #d4d4d0;
+      animation: none;
+    }
+    .fce-tracker__node {
+      flex: 0 0 10px;
+      width: 10px;
+      height: 10px;
+      margin: 4px 0 10px;
+      background: #bdbdb9;
+      border: 0;
+      animation: none;
+      &::before { content: none; }
+    }
+    .fce-tracker__label {
+      padding: 0 2px;
+      font: 500 clamp(.75rem, 2.2cqi, .875rem)/1.35 'ff-real-headline-pro', Arial, sans-serif;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+      &::after { content: none; }
+    }
+    &.is-current {
+      .fce-tracker__node {
+        background: var(--red);
+        box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--red);
       }
+      .fce-tracker__label { font-weight: 700; color: #a31627; }
     }
-    &:not(:first-child)::after { animation-duration: 200ms; }
   }
-  .is-current .fce-tracker__node { animation-iteration-count: 1, 1; }
-  .is-current .fce-tracker__label { font-weight: 750; }
-  .is-current .fce-tracker__label::after { content: none; }
-  @container (max-width: 580px) {
-    .fce-tracker__step {
-      align-items: center;
-      padding: 0 0 1.25rem;
-      min-height: 0;
-      &:last-child { padding-bottom: 0; }
-      &:not(:first-child)::after { top: -1.25rem; height: 1.25rem; }
-    }
-    .fce-tracker__label { padding-top: 0; }
-  }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  :is(.nu-journey, .nu-journey-preview) .fce-tracker__step {
-    &, &::after, .fce-tracker__node { animation: none !important; transition: none; }
+  // Use a compact list only when the longest labels would break mid-word.
+  @container (max-width: 470px) {
+    .fce-tracker__steps { flex-direction: column; }
+    .fce-tracker__step {
+      flex: none;
+      flex-direction: row;
+      text-align: left;
+      gap: 12px;
+      padding-left: 5px;
+      &:not(:last-child) { padding-bottom: 12px; }
+      &:not(:first-child)::after { inset: auto auto calc(100% - 9px) 9px; width: 2px; height: 33px; }
+      .fce-tracker__node { margin: 0; }
+      .fce-tracker__label { font-size: .875rem; max-width: none; }
+    }
   }
-}
-:is(.nu-journey, .nu-journey-preview) .journey-sample {
-  margin: 0 0 1rem;
-  padding: .75rem;
-  background: #fff3d6;
-  color: #573b00;
-  font: 600 .875rem/1.45 system-ui, sans-serif;
-  &[hidden] { display: none; }
+  .journey-sample {
+    margin: 0 0 1rem;
+    color: #614600;
+    font: 600 .875rem/1.45 'ff-real-headline-pro', Arial, sans-serif;
+    &[hidden] { display: none; }
+  }
 }

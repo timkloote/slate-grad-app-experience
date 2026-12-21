@@ -31,6 +31,7 @@
   --black: #000000;
   --gray: #C4C4C4;
   --light-gray: #e3e3e3;
+  --application-canvas: #f6f6f4;
   --white: #ffffff;
 }
 
@@ -3090,12 +3091,79 @@ footer ul {
   cursor: grabbing;
 }
 
+.apps-dev-switch[role=switch] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px auto;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #424953;
+  font: 600 14px/1.3 Arial, sans-serif;
+  cursor: pointer;
+}
+.apps-dev-switch[role=switch]:focus-visible {
+  outline: 2px solid #004b89;
+}
+.apps-dev-switch[role=switch] span {
+  display: block;
+  box-sizing: border-box;
+  width: 32px;
+  padding: 3px;
+  background: #626971;
+}
+.apps-dev-switch[role=switch] span::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: white;
+}
+.apps-dev-switch[role=switch][aria-checked=true] span {
+  background: var(--red);
+}
+.apps-dev-switch[role=switch][aria-checked=true] span::before {
+  transform: translateX(14px);
+}
+.apps-dev-switch[role=switch][aria-checked=false] + .nu-selector[data-inspect] {
+  outline: none;
+}
+.apps-dev-switch[role=switch][aria-checked=false] + .nu-selector[data-inspect] .apps-dev-tools {
+  display: none;
+}
+
 .nu-selector[data-inspect] {
   outline: 1px dashed #8995a1;
   outline-offset: 4px;
 }
+.nu-selector[data-inspect] .apps-count-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #272b31;
+  font: 600 14px/1.3 Arial, sans-serif;
+}
+.nu-selector[data-inspect] .apps-count-control select {
+  width: auto;
+  min-width: 5rem;
+  height: 36px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid #b5bac0;
+  border-radius: 0;
+  background-color: white;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
 .nu-selector[data-inspect] .apps-dev-tools {
   display: flex;
+  gap: 8px 16px;
+  align-items: center;
+  flex-wrap: wrap;
   justify-content: flex-start;
   margin-bottom: 1rem;
 }
@@ -3297,9 +3365,53 @@ footer ul {
     animation-duration: 170ms;
   }
 }
+.nu-selector #apps > .application-card:only-child .apps-link {
+  background: var(--application-canvas);
+  border-top-color: var(--red);
+  box-shadow: none;
+  padding: 1.375rem clamp(1rem, 3cqw, 1.875rem) 1.1875rem;
+  gap: 5px 24px;
+}
+.nu-selector #apps > .application-card:only-child .apps-link .application-college {
+  font-size: 0.75rem;
+  letter-spacing: 0.105em;
+}
+.nu-selector #apps > .application-card:only-child .apps-link .apps-program {
+  font-size: clamp(1.375rem, 3cqw, 1.8125rem);
+  letter-spacing: -0.025em;
+}
+.nu-selector #apps > .application-card:only-child .apps-link .application-status:has(strong:empty):not(:has(span:not(:empty))) {
+  display: none;
+}
+.nu-selector #apps > .application-card:only-child .apps-link .application-status span {
+  display: block;
+  color: #545454;
+  font-size: 0.875rem;
+}
+.nu-selector #apps > .application-card:only-child .apps-link .application-status strong {
+  font-weight: 700;
+}
+@container (min-width: 801px) {
+  .nu-selector #apps > .application-card:only-child .apps-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(40%);
+  }
+  .nu-selector #apps > .application-card:only-child .apps-link > span {
+    grid-column: 1;
+  }
+  .nu-selector #apps > .application-card:only-child .apps-link .application-status {
+    grid-column: 2;
+    grid-row: 1/4;
+    align-self: center;
+    padding-left: 26px;
+    border-left: 1px solid var(--gray);
+    font-size: 1rem;
+  }
+}
+
 .nu-application-placeholder {
-  background: #f7f7f6;
-  border-left: 4px solid #c8102e;
+  background: var(--application-canvas);
+  border-left: 4px solid var(--red);
   padding: clamp(1rem, 3vw, 2rem);
   overflow-wrap: anywhere;
 }
@@ -3427,8 +3539,8 @@ footer ul {
   background: white;
 }
 .nu-selector.nu-connected .nu-application-placeholder h2 {
-  font: 400 clamp(1.8rem, 4cqw, 3rem)/1.12 Georgia, serif;
-  margin-bottom: 14px;
+  font: 600 1.4375rem/1.16 "ff-real-headline-pro", Arial, sans-serif;
+  margin-bottom: 10px;
 }
 .nu-selector.nu-connected .apps-directory ul {
   margin: 0;
@@ -3506,126 +3618,113 @@ footer ul {
   }
 }
 :is(.nu-journey, .nu-journey-preview) {
-  --tracker-ink: #191919;
-  --tracker-done: #191919;
-  --tracker-current: #bb1429;
-  --tracker-line: #d6d5d2;
   container-type: inline-size;
   box-sizing: border-box;
   min-width: 0;
-  background: white;
-  border: 1px solid #dededb;
-  padding: clamp(1rem, 2vw, 1.75rem);
+  padding: 1.25rem clamp(1rem, 2vw, 1.875rem);
+  background: var(--application-canvas);
 }
 :is(.nu-journey, .nu-journey-preview)[hidden] {
   display: none;
 }
-:is(.nu-journey, .nu-journey-preview) .journey-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.75rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #e4e3df;
-}
 :is(.nu-journey, .nu-journey-preview) .journey-heading h2 {
   margin: 0;
-  color: #191919;
-  font: 500 clamp(1.35rem, 3cqi, 1.75rem)/1.2 "Noe Display", Georgia, serif;
+  font: 600 1.4375rem/1.16 "ff-real-headline-pro", Arial, sans-serif;
+  color: var(--black);
+  letter-spacing: -0.025em;
 }
 :is(.nu-journey, .nu-journey-preview) .journey-count {
-  padding: 0.35rem 0.7rem;
-  border-radius: 2rem;
-  background: #fbecef;
-  color: #a01426;
-  font: 700 0.75rem/1.4 system-ui, sans-serif;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 :is(.nu-journey, .nu-journey-preview) .fce-tracker__steps {
+  display: flex;
+  margin: 14px 0 0;
   padding: 0;
-  margin: 0;
-  list-style: none;
 }
 :is(.nu-journey, .nu-journey-preview) .fce-tracker__step {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0;
+  align-items: center;
+  text-align: center;
   margin: 0;
-  overflow-wrap: anywhere;
-  padding-inline: 0.2rem;
-  padding-bottom: 0;
-}
-:is(.nu-journey, .nu-journey-preview) .fce-tracker__step:nth-child(1) {
-  z-index: 6;
-  --connector-delay: 60ms;
-  --node-delay: 0ms;
-}
-:is(.nu-journey, .nu-journey-preview) .fce-tracker__step:nth-child(2) {
-  z-index: 5;
-  --connector-delay: 60ms;
-  --node-delay: 180ms;
-}
-:is(.nu-journey, .nu-journey-preview) .fce-tracker__step:nth-child(3) {
-  z-index: 4;
-  --connector-delay: 240ms;
-  --node-delay: 360ms;
-}
-:is(.nu-journey, .nu-journey-preview) .fce-tracker__step:nth-child(4) {
-  z-index: 3;
-  --connector-delay: 420ms;
-  --node-delay: 540ms;
-}
-:is(.nu-journey, .nu-journey-preview) .fce-tracker__step:nth-child(5) {
-  z-index: 2;
-  --connector-delay: 600ms;
-  --node-delay: 720ms;
-}
-:is(.nu-journey, .nu-journey-preview) .fce-tracker__step:nth-child(6) {
-  z-index: 1;
-  --connector-delay: 780ms;
-  --node-delay: 900ms;
+  padding: 0;
+  min-height: 0;
+  color: #555;
+  z-index: auto;
 }
 :is(.nu-journey, .nu-journey-preview) .fce-tracker__step:not(:first-child)::after {
-  animation-duration: 200ms;
+  inset: 8px 50% auto auto;
+  width: 100%;
+  height: 2px;
+  background: #d4d4d0;
+  animation: none;
 }
-:is(.nu-journey, .nu-journey-preview) .is-current .fce-tracker__node {
-  animation-iteration-count: 1, 1;
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step .fce-tracker__node {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  margin: 4px 0 10px;
+  background: #bdbdb9;
+  border: 0;
+  animation: none;
 }
-:is(.nu-journey, .nu-journey-preview) .is-current .fce-tracker__label {
-  font-weight: 750;
-}
-:is(.nu-journey, .nu-journey-preview) .is-current .fce-tracker__label::after {
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step .fce-tracker__node::before {
   content: none;
 }
-@container (max-width: 580px) {
-  :is(.nu-journey, .nu-journey-preview) .fce-tracker__step {
-    align-items: center;
-    padding: 0 0 1.25rem;
-    min-height: 0;
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step .fce-tracker__label {
+  padding: 0 2px;
+  font: 500 clamp(0.75rem, 2.2cqi, 0.875rem)/1.35 "ff-real-headline-pro", Arial, sans-serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step .fce-tracker__label::after {
+  content: none;
+}
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step.is-current .fce-tracker__node {
+  background: var(--red);
+  box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--red);
+}
+:is(.nu-journey, .nu-journey-preview) .fce-tracker__step.is-current .fce-tracker__label {
+  font-weight: 700;
+  color: #a31627;
+}
+@container (max-width: 470px) {
+  :is(.nu-journey, .nu-journey-preview) .fce-tracker__steps {
+    flex-direction: column;
   }
-  :is(.nu-journey, .nu-journey-preview) .fce-tracker__step:last-child {
-    padding-bottom: 0;
+  :is(.nu-journey, .nu-journey-preview) .fce-tracker__step {
+    flex: none;
+    flex-direction: row;
+    text-align: left;
+    gap: 12px;
+    padding-left: 5px;
+  }
+  :is(.nu-journey, .nu-journey-preview) .fce-tracker__step:not(:last-child) {
+    padding-bottom: 12px;
   }
   :is(.nu-journey, .nu-journey-preview) .fce-tracker__step:not(:first-child)::after {
-    top: -1.25rem;
-    height: 1.25rem;
+    inset: auto auto calc(100% - 9px) 9px;
+    width: 2px;
+    height: 33px;
   }
-  :is(.nu-journey, .nu-journey-preview) .fce-tracker__label {
-    padding-top: 0;
+  :is(.nu-journey, .nu-journey-preview) .fce-tracker__step .fce-tracker__node {
+    margin: 0;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :is(.nu-journey, .nu-journey-preview) .fce-tracker__step, :is(.nu-journey, .nu-journey-preview) .fce-tracker__step::after, :is(.nu-journey, .nu-journey-preview) .fce-tracker__step .fce-tracker__node {
-    animation: none !important;
-    transition: none;
+  :is(.nu-journey, .nu-journey-preview) .fce-tracker__step .fce-tracker__label {
+    font-size: 0.875rem;
+    max-width: none;
   }
 }
 :is(.nu-journey, .nu-journey-preview) .journey-sample {
   margin: 0 0 1rem;
-  padding: 0.75rem;
-  background: #fff3d6;
-  color: #573b00;
-  font: 600 0.875rem/1.45 system-ui, sans-serif;
+  color: #614600;
+  font: 600 0.875rem/1.45 "ff-real-headline-pro", Arial, sans-serif;
 }
 :is(.nu-journey, .nu-journey-preview) .journey-sample[hidden] {
   display: none;

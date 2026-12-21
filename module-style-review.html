@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Module style review | Northeastern Graduate Applicant Experience</title>
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="css/module-evaluation.css">
+    <link rel="stylesheet" href="css/module-review.css">
+    <script defer src="js/module-review.js"></script>
+  </head>
+  <body class="evaluation">
+    <header class="bar">
+      <div class="wrap">
+        <strong>Northeastern Graduate Applicant Experience</strong>
+      </div>
+    </header>
+    <main class="wrap team-questions">
+      <h1>Module style review</h1>
+      <p class="evaluation-intro">Kris’s dashboard puts the program and its status first. The journey answers one question, “Where am I?” The checklist below carries the detail about what to do next.</p>
+      <p>Compared NU Grad Apply.html and both NU Grad Dashboard files. The two dashboard files are identical. The previews below use sample records. <a href="module-gallery.html">Back to the module gallery</a></p>
+      <div class="review-document-sections">
+        <article>
+          <h2>Updated · Application journey</h2>
+          <p>The previous tracker used large numbered circles, completion checks, a dark progress line, a pulsing current step and a step count. These competed with the program status.</p>
+          <p>The new version uses a 23px sans-serif heading, 10px gray dots and a 2px neutral line on a flat, warm gray background. A red ring and bold label mark the current step. The count remains available to screen readers. The separate credential evaluation tracker retains its detailed progress treatment.</p>
+          <p>Kris keeps the row horizontal on small screens. In a module 470px wide or narrower, the steps stack so longer labels stay readable. All four paths and the staging sample notice remain available.</p>
+          <p><a href="module/application-journey/preview.html?path=standard&amp;step=3">Review the standard journey</a> · <a href="module/application-journey/preview.html?path=online&amp;step=3">Compare longer online labels</a></p>
+        </article>
+        <article>
+          <h2>Updated · Application selector</h2>
+          <p>Kris shows one wide program header. A single application now uses a 4px red top rule, a small uppercase college label, a 22–29px program name and a flat gray background. Above 800px of available width, a thin vertical rule separates the status on the right. At smaller widths the status sits below the program details.</p>
+          <p>The reference pairs a clock with a pending status. The selector uses the status and detail Slate supplies. A missing status stays blank. A clock could imply a waiting period for an application that already has a decision.</p>
+          <p>The supplied example does not establish how to handle zero or multiple applications. We kept the empty state, program fallback, active card, square arrow controls, drag behavior, bottom rail and connected tab alternative. The developer tools stay separate from applicant content.</p>
+          <p><a href="module/application-selector/preview.html?count=1">One application</a> · <a href="module/application-selector/preview.html?count=5">Multiple applications</a> · <a href="module/application-selector/connected.html?count=5">Connected tabs</a></p>
+        </article>
+        <article>
+          <h2>Updated · Welcome placeholder</h2>
+          <p>The test placeholder now shares the application background and university red. The connected version uses a sans-serif heading. Kris places a personalized greeting above the selector and uses the space below for details and next steps. Keep the placeholder for testing application changes and avoid a second welcome in the finished dashboard.</p>
+          <p><a href="module/application-placeholder/preview.html">Open the placeholder</a></p>
+        </article>
+        <article>
+          <h2>Retained · Northeastern design system</h2>
+          <p>Both references use black university bars, white branding, a menu button, utility links, thin dividers and a centered 88% layout capped at 1140px. Our shared wrapper allows up to 1600px. Keep the shared header, footer and wrapper. Check line lengths when assembling the full page.</p>
+          <p>The reference uses a 39–60px display headline with red emphasis and 18–20px introductory copy. Reserve Noe Display for page-level greetings and use FF Real for modules. The grayscale gallery prototype uses a smaller sans-serif page heading and remains a layout reference.</p>
+          <p>Keep the project red (#d41b2c), square buttons, arrow-link SVGs and visible keyboard focus. The reference uses #c8102e and slightly rounded actions. The warm gray (#f6f6f4) is shared only by the application surfaces.</p>
+        </article>
+        <article>
+          <h2>For dashboard assembly · Details and navigation</h2>
+          <p>The existing prototype and Kris’s dashboard both give the left column about 24% of the layout, with a 28–30px gap. Kris groups campus and term in bold, then modality and attendance, then a quieter application ID. Keep those details beside the journey and check for repetition with the selector.</p>
+          <p>Use white for the current navigation item with a 3px red left edge. At 800px and below, Kris moves navigation into a horizontal row and support below the main content. Check long navigation labels and keyboard access at that width.</p>
+        </article>
+        <article>
+          <h2>For dashboard assembly · Checklist and supporting content</h2>
+          <p>Kris uses flat white sections on gray, about 24px by 28px of padding and 22px between sections. The checklist leads with a 29px heading. Thin rules separate 44px rows with 24px status icons. Use status text for information and red arrows for actions.</p>
+          <p>The community feature gives the image roughly 43% of the row. Video and events share two columns, stacking around 1000px. The video has a play affordance over its thumbnail. Events emphasize the month in red above the day.</p>
+          <p>Application details, uploads, costs and funding, enrollment, community, admitted student and international resources, and requests reuse the same heading and section pattern. Detail labels take about 35% of the row. Tables use thin rules, forms use clear labels and bordered controls, and dialogs use a white panel over a dimmed page. These examples do not establish eligibility, upload permissions or decision rules.</p>
+        </article>
+        <article>
+          <h2>Separate public page · Apply</h2>
+          <p>The Apply reference serves first-time and returning visitors before they enter the dashboard. It pairs a warm gray sign-in area with an edge-to-edge image in equal columns. A tracked 12px eyebrow, 31px headings and a divider distinguish the two paths. Filled and outlined 48px actions establish priority.</p>
+          <p>Below, “Connect with us” and “Before you apply” use bordered white panels, 26px headings, divided link rows and red arrows. The panels have a 24px gap and the layout stacks below about 850px. The support dialog and floating Ask AI control are separate services to confirm before implementation.</p>
+          <p>These page layouts remain references for future work. The module updates cover presentation only. Slate still determines which application, status and journey data load.</p>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

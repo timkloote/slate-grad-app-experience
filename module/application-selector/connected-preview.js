@@ -20,13 +20,6 @@ const counts = [0,1,2,3,4,5,8,14];
 const count = counts.includes(Number(params.get('count') ?? 5)) ? Number(params.get('count') ?? 5) : 5;
 const chosen = rows.slice(0,count).findIndex((_,i) => params.get('current') === 'demo-' + (i+1));
 const index = chosen < 0 ? Math.min(count-1,1) : chosen;
-for (const n of counts) {
-  const link = document.createElement('a');
-  link.href = '?count=' + n;
-  link.textContent = n;
-  if (count === n) link.setAttribute('aria-current','page');
-  document.querySelector('nav').append(link);
-}
 document.querySelector('header a').search = location.search;
 rows.slice(0,count).forEach(([program,college,campus,term,status],i) => {
   const card = document.querySelector('template').content.firstElementChild.cloneNode(true);

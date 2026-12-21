@@ -1,6 +1,6 @@
 import { applicationTransition } from './application-transition.js';
 import { initConnectedSelector } from './connected-selector.js';
-import { initSelectorInspector } from './selector-inspector.js';
+import { initCountPreview, initSelectorInspector } from './selector-inspector.js';
 import { initCheatSheets } from './cheat-sheet.js';
 import { initApplicationJourneys } from './application-journey.js';
 import { initApplicantIds } from './applicant-id.js';
@@ -241,9 +241,12 @@ import { initApplicantIds } from './applicant-id.js';
 
   // 4. APPLICATION SELECTOR
   // Slate owns navigation and eligibility. Paging only moves the visible cards.
-  function initApplicationSelector() {
-    const root = document.querySelector('.nu-selector');
+  function initApplicationSelector(root = document.querySelector('.nu-selector'), original) {
     if (!root || root.dataset.initialized) return;
+    const review = ['sample', 'staging'].includes(root.dataset.inspect);
+    const remounted = Boolean(original);
+    const lifecycle = new AbortController();
+    if (review && !original) original = root.dataset.inspect === 'sample' ? root : root.cloneNode(true);
     root.dataset.initialized = 'true';
     const list = root.querySelector('#apps');
     const cards = Array.from(list.children);
@@ -264,6 +267,10 @@ import { initApplicantIds } from './applicant-id.js';
     root.querySelector('#apps-heading').textContent =
       count === 1 ? 'Your application' : `Your applications (${count})`;
     if (root.dataset.inspect || root.querySelector('.apps-data-trigger')) initSelectorInspector(root, cards);
+    if (review) initCountPreview(root, original, next => {
+      lifecycle.abort();
+      initApplicationSelector(next, original);
+    });
     if (!count) return;
 
     // Some Slate records return whitespace instead of an empty program.
@@ -282,7 +289,7 @@ import { initApplicantIds } from './applicant-id.js';
     let requested = findCard(requestedId);
     // Only navigate from the staging portal itself, never the editor or /apply/.
     // If Slate strips the ID, keep the first card selected without retrying.
-    if (staging && root.dataset.inspect !== 'sample') {
+    if (staging && !remounted && root.dataset.inspect !== 'sample') {
       const firstCard = cards[0];
       const guid = normalize(firstCard.dataset.guid);
       const link = firstCard.querySelector('.apps-link[href]');
@@ -334,7 +341,7 @@ import { initApplicantIds } from './applicant-id.js';
       current.querySelector('.apps-action').textContent = 'Current application';
     }
     const connected = root.classList.contains('nu-connected');
-    if (connected) initConnectedSelector(root, cards);
+    if (connected) initConnectedSelector(root, cards, lifecycle.signal);
     if (count === 1) return;
 
     const paging = root.querySelector('.apps-paging');
@@ -553,13 +560,18 @@ import { initApplicantIds } from './applicant-id.js';
       if (index >= 0 && (index < first() || index >= first() + capacity())) move(index);
     });
     let lastWidth = list.clientWidth;
-    new ResizeObserver(() => {
+    const observer = new ResizeObserver(() => {
       // The initial observer callback must not interrupt the arrival animation.
       if (list.clientWidth === lastWidth) return;
       lastWidth = list.clientWidth;
       if (destination !== null) move(destination);
       else sync();
-    }).observe(list);
+    });
+    observer.observe(list);
+    lifecycle.signal.addEventListener('abort', () => {
+      observer.disconnect();
+      stopSlide();
+    });
     // Leave room for the next application after Slate reloads the selection.
     // move() clamps the first and last windows to the available cards.
     const visibleCard = staging && requested ? requested : current;

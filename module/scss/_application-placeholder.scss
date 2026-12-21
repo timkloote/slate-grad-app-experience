@@ -1,6 +1,6 @@
 .nu-application-placeholder {
-  background: #f7f7f6;
-  border-left: 4px solid #c8102e;
+  background: var(--application-canvas);
+  border-left: 4px solid var(--red);
   padding: clamp(1rem, 3vw, 2rem);
   overflow-wrap: anywhere;
   h2 {
