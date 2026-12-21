@@ -93,7 +93,7 @@ export function initSelectorInspector(root, cards) {
     select.add(new Option(`${i+1}. ${name}`, String(i)));
   });
   const fallback = {
-    'result.program': 'Graduate application',
+    'result.program': 'Program not selected',
     'result.guid': 'No application ID for the link',
     'current_application_guid': 'Current application unconfirmed',
   };

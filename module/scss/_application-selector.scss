@@ -120,6 +120,8 @@
     }
     .application-college { color: #555; }
     .apps-program, h3 { margin: 0; font: 600 1.25rem/1.2 'ff-real-headline-pro', Arial, sans-serif; }
+    // A blank program reads as a missing value, not as another program name.
+    .apps-fallback { color: #595959; font-weight: 400; letter-spacing: normal; }
     .apps-concentration:empty { display: none; }
     .apps-concentration, .apps-meta, .application-status { font-size: .9rem; }
     .apps-meta { color: #555; }

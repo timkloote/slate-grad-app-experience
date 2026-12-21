@@ -62,6 +62,15 @@
     return previous.position;
   }
 
+  // js/program-label.js
+  var NO_PROGRAM = "Program not selected";
+  function showNoProgram(element) {
+    const label = document.createElement("span");
+    label.className = "apps-fallback";
+    label.textContent = NO_PROGRAM;
+    element.replaceChildren(label);
+  }
+
   // js/connected-selector.js
   function initConnectedSelector(root, cards, signal) {
     const all = root.querySelector(".apps-all");
@@ -80,7 +89,8 @@
         if (card.classList.contains("is-active")) link.setAttribute("aria-current", "page");
         const read = (selector) => card.querySelector(selector)?.textContent.trim();
         const title = document.createElement("strong");
-        title.textContent = read(".apps-program") || "Graduate application";
+        title.textContent = read(".apps-program") || NO_PROGRAM;
+        if (title.textContent === NO_PROGRAM) title.className = "apps-fallback";
         const meta = document.createElement("span");
         meta.textContent = [read(".apps-meta span"), read(".apps-meta span + span"), read(".apps-concentration")].filter(Boolean).join(" \xB7 ");
         const status = document.createElement("span");
@@ -203,7 +213,7 @@
       select.add(new Option(`${i + 1}. ${name}`, String(i)));
     });
     const fallback = {
-      "result.program": "Graduate application",
+      "result.program": "Program not selected",
       "result.guid": "No application ID for the link",
       "current_application_guid": "Current application unconfirmed"
     };
@@ -324,7 +334,7 @@
     const active = requested || cards.find((card) => card.classList.contains("is-active"));
     const read = (selector) => active.querySelector(selector)?.textContent.trim() || "";
     const selected = panel.dataset.example ? apps[0]?.fields : active && {
-      program: read(".apps-program, h3") === "Graduate application" ? "" : read(".apps-program, h3"),
+      program: active.querySelector(".apps-fallback") ? "" : read(".apps-program, h3"),
       college: read(".application-college"),
       campus: read(".apps-meta span:first-child"),
       term: read(".apps-meta span:last-child"),
@@ -674,7 +684,7 @@
       });
       if (!count) return;
       for (const heading of list.querySelectorAll(".apps-link .apps-program, .apps-link h3")) {
-        if (!heading.textContent.trim()) heading.textContent = "Graduate application";
+        if (!heading.textContent.trim()) showNoProgram(heading);
       }
       const normalize = (value) => (value || "").trim().toLowerCase();
       const exported = normalize(root.dataset.current);
@@ -714,16 +724,16 @@
       let current = findCard(confirmed);
       if (!staging && !confirmed) current = requestedId ? requested : count === 1 ? cards[0] : null;
       if (staging) {
-        const program = (card) => card?.querySelector(".apps-program, h3")?.textContent.trim() || "";
+        const program = (card) => card?.querySelector(".apps-fallback") ? "" : card?.querySelector(".apps-program, h3")?.textContent.trim() || "";
         const heading = root.querySelector(".nu-application-placeholder h2") || document.querySelector(".nu-application-placeholder h2");
         const page = heading?.textContent.trim();
-        const comparable = (name) => name && name !== "Graduate application" && !name.includes("{{");
+        const comparable = (name) => name && name !== NO_PROGRAM && !name.includes("{{");
         const differs = (card) => comparable(page) && comparable(program(card)) && normalize(page) !== normalize(program(card));
         if (differs(current)) current = null;
         if (requested && requested !== current) {
           requested.classList.add("is-requested");
           requested.querySelector(".apps-action").textContent = "Selected application";
-          if (heading) heading.textContent = program(requested) || "Graduate application";
+          if (heading) heading.textContent = program(requested) || NO_PROGRAM;
         }
       }
       if (current) {

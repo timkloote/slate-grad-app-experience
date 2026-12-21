@@ -19,7 +19,7 @@
         <li class="application-card" data-guid="{{result.guid}}">
           <a class="apps-link" href="/portal/graduate_applicant_experience?id={{result.guid}}">
             <span class="application-college">{{result.college}}</span>
-            <span class="apps-program">{% if {{result.program}} == null or {{result.program}} == empty %}<span class="apps-fallback">Graduate application</span>{% else %}{{result.program}}{% endif %}</span>
+            <span class="apps-program">{% if {{result.program}} == null or {{result.program}} == empty %}<span class="apps-fallback">Program not selected</span>{% else %}{{result.program}}{% endif %}</span>
             {% if {{result.concentration}} != empty %}<span class="apps-concentration">{{result.concentration}}</span>{% endif %}
             <span class="apps-meta"><span>{{result.campus}}</span><span>{{result.term}}</span></span>
             <span class="application-status">

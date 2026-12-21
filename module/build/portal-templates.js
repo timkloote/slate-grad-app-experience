@@ -57,8 +57,7 @@ for (const [name, path] of Object.entries(templates)) {
     let html = environment === 'staging' && name === 'application-journey'
       ? stagingJourney(source) : render(source, routes);
     if (name === 'application-selector' && environment === 'staging') {
-      html = reviewSelector(html, 'staging')
-        .replace('Graduate application{% else %}', '<span class="apps-fallback">Graduate application</span>{% else %}');
+      html = reviewSelector(html, 'staging');
     }
     if (name === 'application-selector' && !html.includes('href="' + routes.status + '"')) {
       throw new Error('Missing selector link for ' + environment);

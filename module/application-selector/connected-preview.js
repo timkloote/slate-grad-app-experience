@@ -33,6 +33,6 @@ rows.slice(0,count).forEach(([program,college,campus,term,status],i) => {
   document.querySelector('#apps').append(card);
   if (index === i) {
     document.querySelector('.nu-selector').dataset.current = card.dataset.guid;
-    document.querySelector('.nu-application-placeholder h2').textContent = program || 'Graduate application';
+    document.querySelector('.nu-application-placeholder h2').textContent = program || 'Program not selected';
   }
 });

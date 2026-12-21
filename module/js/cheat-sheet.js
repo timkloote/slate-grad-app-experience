@@ -46,7 +46,7 @@ function compareApplications(root, apps) {
   const active = requested || cards.find(card => card.classList.contains('is-active'));
   const read = selector => active.querySelector(selector)?.textContent.trim() || '';
   const selected = panel.dataset.example ? apps[0]?.fields : active && {
-    program: read('.apps-program, h3') === 'Graduate application' ? '' : read('.apps-program, h3'),
+    program: active.querySelector('.apps-fallback') ? '' : read('.apps-program, h3'),
     college: read('.application-college'), campus: read('.apps-meta span:first-child'),
     term: read('.apps-meta span:last-child'), concentration: read('.apps-concentration')
   };

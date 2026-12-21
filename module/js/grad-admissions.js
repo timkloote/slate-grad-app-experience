@@ -4,6 +4,7 @@ import { initCountPreview, initSelectorInspector } from './selector-inspector.js
 import { initCheatSheets } from './cheat-sheet.js';
 import { initApplicationJourneys } from './application-journey.js';
 import { initApplicantIds } from './applicant-id.js';
+import { NO_PROGRAM, showNoProgram } from './program-label.js';
 
 /**
  * Slate portal application — the single script loaded by Slate.
@@ -278,7 +279,7 @@ import { initApplicantIds } from './applicant-id.js';
 
     // Some Slate records return whitespace instead of an empty program.
     for (const heading of list.querySelectorAll('.apps-link .apps-program, .apps-link h3')) {
-      if (!heading.textContent.trim()) heading.textContent = 'Graduate application';
+      if (!heading.textContent.trim()) showNoProgram(heading);
     }
 
     // Only match IDs against the cards Slate rendered. A URL selection alone
@@ -322,11 +323,12 @@ import { initApplicantIds } from './applicant-id.js';
     if (!staging && !confirmed) current = requestedId ? requested : count === 1 ? cards[0] : null;
 
     if (staging) {
-      const program = card => card?.querySelector('.apps-program, h3')?.textContent.trim() || '';
+      const program = card => card?.querySelector('.apps-fallback') ? '' :
+        card?.querySelector('.apps-program, h3')?.textContent.trim() || '';
       const heading = root.querySelector('.nu-application-placeholder h2') ||
         document.querySelector('.nu-application-placeholder h2');
       const page = heading?.textContent.trim();
-      const comparable = name => name && name !== 'Graduate application' && !name.includes('{{');
+      const comparable = name => name && name !== NO_PROGRAM && !name.includes('{{');
       const differs = card => comparable(page) && comparable(program(card)) &&
         normalize(page) !== normalize(program(card));
       // Compare the original Liquid value before showing a preview. A label cannot
@@ -335,7 +337,7 @@ import { initApplicantIds } from './applicant-id.js';
       if (requested && requested !== current) {
         requested.classList.add('is-requested');
         requested.querySelector('.apps-action').textContent = 'Selected application';
-        if (heading) heading.textContent = program(requested) || 'Graduate application';
+        if (heading) heading.textContent = program(requested) || NO_PROGRAM;
       }
     }
     if (current) {

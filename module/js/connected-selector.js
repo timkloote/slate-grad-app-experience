@@ -1,3 +1,5 @@
+import { NO_PROGRAM } from './program-label.js';
+
 // These are navigation links. Only a confirmed Slate response can change the panel.
 export function initConnectedSelector(root, cards, signal) {
   const all = root.querySelector('.apps-all');
@@ -16,7 +18,8 @@ export function initConnectedSelector(root, cards, signal) {
       if (card.classList.contains('is-active')) link.setAttribute('aria-current','page');
       const read = selector => card.querySelector(selector)?.textContent.trim();
       const title = document.createElement('strong');
-      title.textContent = read('.apps-program') || 'Graduate application';
+      title.textContent = read('.apps-program') || NO_PROGRAM;
+      if (title.textContent === NO_PROGRAM) title.className = 'apps-fallback';
       const meta = document.createElement('span');
       meta.textContent = [read('.apps-meta span'),read('.apps-meta span + span'),read('.apps-concentration')].filter(Boolean).join(' · ');
       const status = document.createElement('span');
