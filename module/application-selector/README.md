@@ -42,3 +42,9 @@ See [Technolutions custom parameters](https://knowledge.technolutions.net/docs/c
 - **Narrow screens** — verify two cards at tablet width and one on phones. Test touch scrolling and tab through the links. Verify long names wrap and the current card is announced.
 
 The preview substitutes sample values locally. Slate must validate the Liquid, query exports and routing.
+
+## Connected tabs alternative
+
+[Compare the local sample](connected.html) with the original selector. In a staging view, use [the connected selector](../dist/staging/application-selector-connected.html) in place of both the original selector and standalone placeholder. It includes its own welcome panel. Keep only one selector per page. Load the shared stylesheet and script together.
+
+The preview uses synthetic records. Staging reads the panel from the page program and connects the tab only when the current application export confirms it. Verify switching and routing in Slate before review. The list opens for more than three applications. Left and right arrows move focus, Home and End jump to either end, and Enter follows the focused link.

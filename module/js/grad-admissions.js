@@ -1,3 +1,4 @@
+import { initConnectedSelector } from './connected-selector.js';
 import { initSelectorInspector } from './selector-inspector.js';
 import { initCheatSheets } from './cheat-sheet.js';
 import { initApplicationJourneys } from './application-journey.js';
@@ -318,6 +319,8 @@ import { initApplicantIds } from './applicant-id.js';
       current.querySelector('.apps-link').setAttribute('aria-current', 'page');
       current.querySelector('.apps-action').textContent = 'Current application';
     }
+    const connected = root.classList.contains('nu-connected');
+    if (connected) initConnectedSelector(root, cards);
     if (count === 1) return;
 
     const paging = root.querySelector('.apps-paging');
@@ -339,7 +342,8 @@ import { initApplicantIds } from './applicant-id.js';
     rail.step = 'any';
     rail.setAttribute('aria-label', 'Scroll applications');
     rail.setAttribute('aria-controls', list.id);
-    list.after(rail);
+    if (connected) list.before(rail);
+    else list.after(rail);
 
     function syncRail() {
       const size = capacity();
@@ -378,7 +382,8 @@ import { initApplicantIds } from './applicant-id.js';
       cancelAnimationFrame(frame);
       const from = list.scrollLeft;
       destination = Math.max(0, Math.min(index, count - capacity()));
-      const to = Math.min(destination * stride(), list.scrollWidth - list.clientWidth);
+      const limit = list.scrollWidth - list.clientWidth;
+      const to = connected && destination === count - capacity() ? limit : Math.min(destination * stride(), limit);
       if (!animate || reducedMotion.matches || Math.abs(to - from) < 1) {
         list.scrollLeft = to;
         stopSlide();
@@ -461,6 +466,19 @@ import { initApplicantIds } from './applicant-id.js';
         event.stopPropagation();
       }
     }, true);
+
+    if (connected) {
+      list.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const i = cards.indexOf(event.target.closest('.application-card'));
+        const targets = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:count-1};
+        if (i < 0 || !Object.hasOwn(targets,event.key)) return;
+        event.preventDefault();
+        const index = Math.max(0,Math.min(count-1,targets[event.key]));
+        cards[index].querySelector('a').focus({preventScroll:true});
+        move(index - Math.floor((capacity()-1)/2),true);
+      });
+    }
 
     // A second click advances from the requested page, even during a slide.
     previous.addEventListener('click', () => move((Math.ceil((destination ?? first()) / capacity()) - 1) * capacity(), true));

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connected tabs | Application selector</title>
+<link rel="stylesheet" href="../dist/grad-admissions.css">
+<link rel="stylesheet" href="connected-preview.css">
+<script defer src="connected-preview.js"></script>
+<script defer src="../dist/grad-admissions.js"></script>
+</head>
+<body>
+<header><a href="preview.html">← Original selector</a><strong>Connected tabs / Sample data</strong></header>
+<nav aria-label="Number of applications"><span>Applications</span></nav>
+<main class="part full-width application-selector">
+
+    <section class="nu-selector nu-connected" data-inspect="sample" aria-labelledby="apps-heading" data-selection="export" data-current="">
+      <div class="apps-toolbar">
+        <h2 id="apps-heading">Your applications</h2>
+        <button type="button" class="apps-data-trigger" aria-haspopup="dialog" disabled="disabled">Data unavailable — check grad-admissions.js</button>
+        <button type="button" class="apps-all" aria-haspopup="dialog" hidden="hidden">View all</button>
+        <div class="apps-paging" hidden="hidden">
+          <span aria-live="polite" aria-atomic="true"></span>
+          <button type="button" aria-label="Previous applications" aria-controls="apps">&#8592;</button>
+          <button type="button" aria-label="Next applications" aria-controls="apps">&#8594;</button>
+        </div>
+
+      </div>
+      <ul class="application-cards" id="apps" aria-labelledby="apps-heading">
+        
+
+      </ul>
+      <section class="nu-application-placeholder">
+      <h2></h2>
+      <p>Welcome to your graduate application portal. You can review your application details and next steps here.</p>
+    </section>
+      <div class="apps-empty">
+        <h3>Start your application</h3>
+        <p>Choose the graduate program you’d like to apply to and begin your application.</p>
+        <span class="apps-preview-note">Start an application (preview only)</span>
+      </div>
+    </section>
+  
+</main>
+<template>
+        <li class="application-card" data-guid="">
+          <a class="apps-link" href="#">
+            <span class="application-college"></span>
+            <span class="apps-program"></span>
+            <span class="apps-concentration"></span>
+            <span class="apps-meta"><span></span><span></span></span>
+            <span class="application-status">
+              <strong></strong>
+              <span></span>
+            </span>
+            <span class="apps-action">View application <span aria-hidden="true">&#8594;</span></span>
+          </a>
+        </li>
+        </template>
+</body>
+</html>

@@ -1,4 +1,54 @@
 (() => {
+  // js/connected-selector.js
+  function initConnectedSelector(root, cards) {
+    const all = root.querySelector(".apps-all");
+    if (cards.length > 3) {
+      all.hidden = false;
+      all.textContent = "View all " + cards.length;
+      const dialog = document.createElement("dialog");
+      dialog.className = "apps-data-dialog apps-directory";
+      dialog.setAttribute("aria-labelledby", "directory-title");
+      dialog.innerHTML = `<div class="apps-data-head"><h2 id="directory-title">All applications</h2>
+      <button type="button" aria-label="Close application list">\xD7</button></div><ul></ul>`;
+      const list = dialog.querySelector("ul");
+      for (const card of cards) {
+        const link = document.createElement("a");
+        link.href = card.querySelector(".apps-link").href;
+        if (card.classList.contains("is-active")) link.setAttribute("aria-current", "page");
+        const read = (selector) => card.querySelector(selector)?.textContent.trim();
+        const title = document.createElement("strong");
+        title.textContent = read(".apps-program") || "Graduate application";
+        const meta = document.createElement("span");
+        meta.textContent = [read(".apps-meta span"), read(".apps-meta span + span"), read(".apps-concentration")].filter(Boolean).join(" \xB7 ");
+        const status = document.createElement("span");
+        status.textContent = read(".application-status strong") || "\u2014";
+        const action = document.createElement("span");
+        action.textContent = link.hasAttribute("aria-current") ? "\u2713 Current" : "View \u2192";
+        link.append(title, meta, status, action);
+        const li = document.createElement("li");
+        li.append(link);
+        list.append(li);
+      }
+      root.append(dialog);
+      all.addEventListener("click", () => dialog.showModal());
+      dialog.querySelector("button").addEventListener("click", () => dialog.close());
+    }
+    function clearLoading() {
+      root.querySelectorAll(".is-opening").forEach((link) => {
+        link.classList.remove("is-opening");
+        link.removeAttribute("aria-busy");
+      });
+    }
+    window.addEventListener("pageshow", clearLoading);
+    root.addEventListener("click", (event) => {
+      const link = event.target.closest(".apps-link, .apps-directory a");
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      clearLoading();
+      link.classList.add("is-opening");
+      link.setAttribute("aria-busy", "true");
+    });
+  }
+
   // js/selector-inspector.js
   function initSelectorInspector(root, cards) {
     const sample = root.dataset.inspect === "sample";
@@ -40,7 +90,7 @@
       <label>Inspect application<select></select></label>
       <p class="apps-data-hint"></p>
       <div aria-live="polite" class="apps-data-summary"></div>
-      <table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody></tbody></table>
+      <table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th><th scope="col">If blank</th></tr></thead><tbody></tbody></table>
       <p>Blank can mean an empty value or an unavailable export. Identifiers are masked.</p>
     </div>`;
     root.append(dialog);
@@ -54,6 +104,11 @@
       const name = [record.program || record.college || "Untitled application", record.campus, record.term].filter(Boolean).join(" \xB7 ");
       select.add(new Option(`${i + 1}. ${name}`, String(i)));
     });
+    const fallback = {
+      "result.program": "Graduate application",
+      "result.guid": "No application ID for the link",
+      "current_application_guid": "Current application unconfirmed"
+    };
     function addRow(key, value) {
       const row = tbody.insertRow();
       const th = document.createElement("th");
@@ -64,7 +119,12 @@
       row.append(th);
       const cell = row.insertCell();
       cell.textContent = !value ? "Blank" : value.includes("{{") ? "Unresolved markup" : value;
-      if (!value) cell.className = "is-blank";
+      const behavior = row.insertCell();
+      behavior.textContent = fallback[key] || "Omitted";
+      if (!value) {
+        cell.className = "is-blank";
+        behavior.className = "is-used";
+      }
     }
     function render() {
       const index = select.selectedIndex;
@@ -516,6 +576,8 @@
         current.querySelector(".apps-link").setAttribute("aria-current", "page");
         current.querySelector(".apps-action").textContent = "Current application";
       }
+      const connected = root.classList.contains("nu-connected");
+      if (connected) initConnectedSelector(root, cards);
       if (count === 1) return;
       const paging = root.querySelector(".apps-paging");
       const [previous, next] = paging.querySelectorAll("button");
@@ -533,7 +595,8 @@
       rail.step = "any";
       rail.setAttribute("aria-label", "Scroll applications");
       rail.setAttribute("aria-controls", list.id);
-      list.after(rail);
+      if (connected) list.before(rail);
+      else list.after(rail);
       function syncRail() {
         const size = capacity();
         const max = count - size;
@@ -567,7 +630,8 @@
         cancelAnimationFrame(frame);
         const from = list.scrollLeft;
         destination = Math.max(0, Math.min(index, count - capacity()));
-        const to = Math.min(destination * stride(), list.scrollWidth - list.clientWidth);
+        const limit = list.scrollWidth - list.clientWidth;
+        const to = connected && destination === count - capacity() ? limit : Math.min(destination * stride(), limit);
         if (!animate || reducedMotion.matches || Math.abs(to - from) < 1) {
           list.scrollLeft = to;
           stopSlide();
@@ -650,6 +714,18 @@
           event.stopPropagation();
         }
       }, true);
+      if (connected) {
+        list.addEventListener("keydown", (event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
+          const i = cards.indexOf(event.target.closest(".application-card"));
+          const targets = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: count - 1 };
+          if (i < 0 || !Object.hasOwn(targets, event.key)) return;
+          event.preventDefault();
+          const index = Math.max(0, Math.min(count - 1, targets[event.key]));
+          cards[index].querySelector("a").focus({ preventScroll: true });
+          move(index - Math.floor((capacity() - 1) / 2), true);
+        });
+      }
       previous.addEventListener("click", () => move((Math.ceil((destination ?? first()) / capacity()) - 1) * capacity(), true));
       next.addEventListener("click", () => move((Math.floor((destination ?? first()) / capacity()) + 1) * capacity(), true));
       for (const event of ["pointerdown", "wheel", "keydown"]) {

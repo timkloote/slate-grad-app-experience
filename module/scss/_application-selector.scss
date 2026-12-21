@@ -192,7 +192,7 @@
     position: fixed;
     inset: 0;
     margin: auto;
-    width: min(640px, 94vw);
+    width: min(800px, 94vw);
     max-width: 94vw;
     max-height: 88vh;
     max-height: 88dvh;
@@ -225,7 +225,11 @@
     table { table-layout: fixed; width: 100%; border-collapse: collapse; margin: 8px 0; }
     th, td { text-align: left; vertical-align: top; padding: 8px; font: 14px/1.4 Arial, sans-serif; overflow-wrap: anywhere; border-bottom: 1px solid #dde2e6; }
     thead th { background: #edf1f4; color: #20262d; font-weight: bold; }
-    th:first-child { width: 54%; }
+    th:first-child { width: 40%; }
+    td.is-used { background: #f3f6f9; color: #243d54; }
+    @media (max-width: 520px) {
+      th, td { padding: 7px 4px; font-size: 13px; }
+    }
     code { color: #134b79; background: none; font: 13px/1.45 monospace; user-select: all; }
     .is-blank { color: #646d76; font-style: italic; }
   }

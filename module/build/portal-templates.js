@@ -84,3 +84,40 @@ if (process.argv.includes('--check')) {
 } else {
   await writeFile(previewFile, preview);
 }
+
+// Reuse the generated staging routes and card loop. Never publish this concept to production.
+const stage = new URL('../dist/staging/', import.meta.url);
+const original = await readFile(new URL('application-selector.html',stage),'utf8');
+const panel = placeholder.split('<body>')[1].split('</body>')[0].trim();
+const connected = original.replace('class="nu-selector"', 'class="nu-selector nu-connected"')
+  .replace('</ul>', '</ul>\n      ' + panel)
+  .replace('<div class="apps-paging"', '<button type="button" class="apps-all" aria-haspopup="dialog" hidden="hidden">View all</button>\n        <div class="apps-paging"')
+  .replace(/        <span class="apps-preview-note">Start another application.*?<\/span>/, '');
+const [start,item,end] = connected.split('<body>')[1].split('</body>')[0].split(/{% for result in {{apps}} %}|{% endfor %}/);
+const local = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connected tabs | Application selector</title>
+<link rel="stylesheet" href="../dist/grad-admissions.css">
+<link rel="stylesheet" href="connected-preview.css">
+<script defer src="connected-preview.js"></script>
+<script defer src="../dist/grad-admissions.js"></script>
+</head>
+<body>
+<header><a href="preview.html">← Original selector</a><strong>Connected tabs / Sample data</strong></header>
+<nav aria-label="Number of applications"><span>Applications</span></nav>
+<main class="part full-width application-selector">
+${start.replace('data-inspect="staging"', 'data-inspect="sample"').replace('{{current_application_guid}}','')}
+${end.replace(/<h2>.*<\/h2>/,'<h2></h2>')}
+</main>
+<template>${item.replace(/<span class="apps-fallback">.*?<\/span>/,'').replace(/{%.*?%}/g,'').replace(/href="[^"]+"/,'href="#"').replace(/{{.*?}}/g,'')}</template>
+</body>
+</html>`;
+for (const [file,html] of [[new URL('application-selector-connected.html',stage),connected],
+  [new URL('../application-selector/connected.html',import.meta.url),local]]) {
+  if (process.argv.includes('--check')) {
+    if (html !== await readFile(file,'utf8')) throw new Error('Rebuild ' + file.pathname);
+  } else await writeFile(file,html);
+}

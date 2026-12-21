@@ -42,7 +42,7 @@ export function initSelectorInspector(root, cards) {
       <label>Inspect application<select></select></label>
       <p class="apps-data-hint"></p>
       <div aria-live="polite" class="apps-data-summary"></div>
-      <table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th></tr></thead><tbody></tbody></table>
+      <table><thead><tr><th scope="col">Liquid expression</th><th scope="col">Result</th><th scope="col">If blank</th></tr></thead><tbody></tbody></table>
       <p>Blank can mean an empty value or an unavailable export. Identifiers are masked.</p>
     </div>`;
   root.append(dialog);
@@ -59,6 +59,11 @@ export function initSelectorInspector(root, cards) {
       .filter(Boolean).join(' · ');
     select.add(new Option(`${i+1}. ${name}`, String(i)));
   });
+  const fallback = {
+    'result.program': 'Graduate application',
+    'result.guid': 'No application ID for the link',
+    'current_application_guid': 'Current application unconfirmed',
+  };
   function addRow(key,value) {
     const row = tbody.insertRow();
     const th = document.createElement('th');
@@ -69,7 +74,12 @@ export function initSelectorInspector(root, cards) {
     row.append(th);
     const cell = row.insertCell();
     cell.textContent = !value ? 'Blank' : value.includes('{{') ? 'Unresolved markup' : value;
-    if (!value) cell.className = 'is-blank';
+    const behavior = row.insertCell();
+    behavior.textContent = fallback[key] || 'Omitted';
+    if (!value) {
+      cell.className = 'is-blank';
+      behavior.className = 'is-used';
+    }
   }
   function render() {
     const index = select.selectedIndex;

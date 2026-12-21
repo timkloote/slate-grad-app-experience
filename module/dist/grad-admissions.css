@@ -3085,7 +3085,7 @@ footer ul {
   position: fixed;
   inset: 0;
   margin: auto;
-  width: min(640px, 94vw);
+  width: min(800px, 94vw);
   max-width: 94vw;
   max-height: 88vh;
   max-height: 88dvh;
@@ -3165,7 +3165,17 @@ footer ul {
   font-weight: bold;
 }
 .nu-selector[data-inspect] .apps-data-dialog th:first-child {
-  width: 54%;
+  width: 40%;
+}
+.nu-selector[data-inspect] .apps-data-dialog td.is-used {
+  background: #f3f6f9;
+  color: #243d54;
+}
+@media (max-width: 520px) {
+  .nu-selector[data-inspect] .apps-data-dialog th, .nu-selector[data-inspect] .apps-data-dialog td {
+    padding: 7px 4px;
+    font-size: 13px;
+  }
 }
 .nu-selector[data-inspect] .apps-data-dialog code {
   color: #134b79;
@@ -3211,6 +3221,199 @@ footer ul {
   font: 1rem/1.5 "ff-real-headline-pro-2", Arial, sans-serif;
 }
 
+.nu-selector.nu-connected .apps-toolbar {
+  margin-bottom: 0;
+}
+.nu-selector.nu-connected .apps-all {
+  font: 600 0.9rem Arial, sans-serif;
+  color: #a31627;
+  padding: 0.6rem 0.2rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nu-selector.nu-connected .apps-paging button {
+  border-radius: 50%;
+}
+.nu-selector.nu-connected input.apps-rail {
+  display: block;
+  margin: 0;
+  height: 36px;
+  --handle: #626262;
+}
+.nu-selector.nu-connected input.apps-rail::-webkit-slider-runnable-track {
+  height: 4px;
+}
+.nu-selector.nu-connected input.apps-rail::-webkit-slider-thumb {
+  height: 8px;
+  margin-top: -2px;
+}
+.nu-selector.nu-connected input.apps-rail::-moz-range-track {
+  height: 4px;
+}
+.nu-selector.nu-connected input.apps-rail::-moz-range-thumb {
+  height: 8px;
+}
+.nu-selector.nu-connected:not(:has(.can-drag)) .apps-toolbar {
+  margin-bottom: 16px;
+}
+.nu-selector.nu-connected:not(:has(.application-card)) .nu-application-placeholder {
+  display: none;
+}
+.nu-selector.nu-connected #apps {
+  position: relative;
+  z-index: 1;
+  gap: 8px;
+  grid-auto-columns: calc((100% - 16px) / 3);
+}
+.nu-selector.nu-connected #apps:has(> :nth-child(2):last-child) {
+  grid-auto-columns: calc((100% - 8px) / 2);
+}
+.nu-selector.nu-connected #apps.can-drag {
+  grid-auto-columns: calc((96% - 24px) / 3);
+}
+@container (max-width: 48rem) {
+  .nu-selector.nu-connected #apps.can-drag {
+    grid-auto-columns: calc((94% - 16px) / 2);
+  }
+}
+@container (max-width: 32rem) {
+  .nu-selector.nu-connected #apps.can-drag {
+    grid-auto-columns: calc(91% - 8px);
+  }
+  .nu-selector.nu-connected #apps:has(> :nth-child(2):last-child) {
+    grid-auto-columns: calc(91% - 8px);
+  }
+}
+.nu-selector.nu-connected #apps .application-card:last-child {
+  scroll-snap-align: end;
+}
+.nu-selector.nu-connected #apps .apps-link {
+  background: #f4f4f3;
+  border: 1px solid #dededb;
+  border-top: 4px solid #c7c7c4;
+  border-bottom-color: #aaa;
+  padding: clamp(14px, 2cqw, 24px);
+  gap: 0.4rem;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.nu-selector.nu-connected #apps .apps-link:hover {
+  background: #eaeae8;
+  border-top-color: #c8102e;
+}
+.nu-selector.nu-connected #apps .apps-link .apps-action span {
+  transition: transform 0.2s;
+}
+.nu-selector.nu-connected #apps .apps-link:hover .apps-action span {
+  transform: translateX(5px);
+}
+.nu-selector.nu-connected #apps .apps-link[aria-current] {
+  background: white;
+  border-color: #aaa;
+  border-top-color: #c8102e;
+  border-bottom-color: white;
+  box-shadow: none;
+}
+.nu-selector.nu-connected #apps .apps-program {
+  font-size: 1.3rem;
+}
+.nu-selector.nu-connected #apps .application-status {
+  margin-bottom: 0.4rem;
+}
+.nu-selector.nu-connected #apps .application-status strong {
+  font-weight: 500;
+  color: #444;
+}
+.nu-selector.nu-connected #apps .apps-action {
+  padding-top: 0.75rem;
+}
+.nu-selector.nu-connected .nu-application-placeholder {
+  margin-top: -1px;
+  border: 1px solid #aaa;
+  padding: clamp(22px, 4cqw, 48px);
+  background: white;
+}
+.nu-selector.nu-connected .nu-application-placeholder h2 {
+  font: 400 clamp(1.8rem, 4cqw, 3rem)/1.12 Georgia, serif;
+  margin-bottom: 14px;
+}
+.nu-selector.nu-connected .apps-directory ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nu-selector.nu-connected .apps-directory li {
+  margin: 0;
+  padding: 0;
+}
+.nu-selector.nu-connected .apps-directory li a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 16px 5%;
+  border-bottom: 1px solid #ddd;
+  color: #222;
+  font: 15px/1.4 Arial, sans-serif;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.nu-selector.nu-connected .apps-directory li a:hover {
+  background: #f5f5f5;
+}
+.nu-selector.nu-connected .apps-directory li a:focus-visible {
+  outline: 2px solid #004b89;
+  outline-offset: -3px;
+}
+.nu-selector.nu-connected .apps-directory li a[aria-current] {
+  background: #fff5f5;
+  box-shadow: inset 4px 0 #c8102e;
+}
+.nu-selector.nu-connected .apps-directory li a span:first-of-type {
+  grid-row: 2;
+  color: #555;
+  font-size: 14px;
+}
+.nu-selector.nu-connected .apps-directory li a span:last-child {
+  color: #a31627;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .nu-selector.nu-connected .apps-directory li a {
+    grid-template-columns: 1fr auto;
+  }
+  .nu-selector.nu-connected .apps-directory li a span:nth-of-type(2) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .nu-selector.nu-connected .apps-directory li a span:last-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+.nu-selector.nu-connected #apps .is-opening .apps-action, .nu-selector.nu-connected .apps-directory a.is-opening span:last-child {
+  font-size: 0;
+}
+.nu-selector.nu-connected #apps .is-opening .apps-action::after, .nu-selector.nu-connected .apps-directory a.is-opening span:last-child::after {
+  content: "Opening…";
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nu-selector.nu-connected #apps .apps-link, .nu-selector.nu-connected #apps .apps-link .apps-action span {
+    transition: none;
+  }
+}
+
+@container (max-width: 32rem) {
+  .nu-selector.nu-connected .apps-paging {
+    flex: 1 0 100%;
+  }
+  .nu-selector.nu-connected .apps-paging span {
+    margin-right: auto;
+  }
+}
 :is(.nu-journey, .nu-journey-preview) {
   --tracker-ink: #191919;
   --tracker-done: #191919;
