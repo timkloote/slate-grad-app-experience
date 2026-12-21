@@ -274,16 +274,49 @@ import { initApplicantIds } from './applicant-id.js';
     const normalize = value => (value || '').trim().toLowerCase();
     const exported = normalize(root.dataset.current);
     const confirmed = exported && !exported.includes('{{') ? exported : '';
-    const selectedId = confirmed || normalize(new URLSearchParams(location.search).get('id'));
-    const current = selectedId
-      ? cards.find(card => normalize(card.dataset.guid) === selectedId)
-      : count === 1 ? cards[0] : null;
+    const staging = root.dataset.selection === 'export';
+    const requestedId = normalize(new URLSearchParams(location.search).get('id'));
+    const findCard = id => id ? cards.find(card => normalize(card.dataset.guid) === id) : null;
+    const requested = findCard(requestedId);
+    let current = findCard(confirmed);
+    if (!staging && !confirmed) current = requestedId ? requested : count === 1 ? cards[0] : null;
+
+    if (staging) {
+      const program = card => card?.querySelector('.apps-program, h3')?.textContent.trim() || '';
+      const page = document.querySelector('.nu-application-placeholder h2')?.textContent.trim();
+      const comparable = name => name && name !== 'Graduate application' && !name.includes('{{');
+      const differs = card => comparable(page) && comparable(program(card)) &&
+        normalize(page) !== normalize(program(card));
+      // Keep the page's Liquid output intact. A matching label alone cannot
+      // distinguish applications for the same program in different terms.
+      const conflict = differs(current);
+      if (conflict) current = null;
+      let message = '';
+      if (requestedId && !requested) {
+        message = 'The requested application is missing from the selector.';
+      } else if (requested && requested !== current) {
+        requested.classList.add('is-requested');
+        requested.querySelector('.apps-action').textContent = 'Requested application';
+        message = 'Requested ' + (program(requested) || 'application') + '. ';
+        if (differs(requested)) message += 'The placeholder returned ' + page + '. ';
+        message += confirmed && confirmed !== requestedId
+          ? 'Slate returned a different application ID.'
+          : 'The loaded application could not be verified.';
+      } else if (confirmed && !current) {
+        message = 'The application ID returned by Slate does not match the displayed information.';
+      }
+      if (message) {
+        const note = document.createElement('p');
+        note.className = 'apps-selection-note';
+        note.setAttribute('role', 'status');
+        note.textContent = message;
+        root.querySelector('.apps-toolbar').after(note);
+      }
+    }
     if (current) {
-      const selectedOnly = root.dataset.selection === 'export' && !confirmed;
       current.classList.add('is-active');
-      current.querySelector('.apps-link').setAttribute('aria-current', selectedOnly ? 'true' : 'page');
-      current.querySelector('.apps-action').textContent =
-        selectedOnly ? 'Selected application' : 'Current application';
+      current.querySelector('.apps-link').setAttribute('aria-current', 'page');
+      current.querySelector('.apps-action').textContent = 'Current application';
     }
     if (count === 1) return;
 
@@ -450,7 +483,8 @@ import { initApplicantIds } from './applicant-id.js';
     }).observe(list);
     // Leave room for the next application after Slate reloads the selection.
     // move() clamps the first and last windows to the available cards.
-    move(current ? cards.indexOf(current) - Math.floor((capacity() - 1) / 2) : 0);
+    const visibleCard = staging && requested ? requested : current;
+    move(visibleCard ? cards.indexOf(visibleCard) - Math.floor((capacity() - 1) / 2) : 0);
   }
 
   // 5. APPLICATION STARTUP

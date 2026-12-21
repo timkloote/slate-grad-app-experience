@@ -42,7 +42,8 @@ function compareApplications(root, apps) {
     app.querySelector('summary').textContent = 'Application ' + (i+1) + ' — ' + describe(app.fields);
   });
   const cards = [...document.querySelectorAll('.nu-selector .application-card')];
-  const active = cards.find(card => card.classList.contains('is-active'));
+  const requested = cards.find(card => card.classList.contains('is-requested'));
+  const active = requested || cards.find(card => card.classList.contains('is-active'));
   const read = selector => active.querySelector(selector)?.textContent.trim() || '';
   const selected = panel.dataset.example ? apps[0]?.fields : active && {
     program: read('.apps-program, h3') === 'Graduate application' ? '' : read('.apps-program, h3'),
@@ -57,7 +58,7 @@ function compareApplications(root, apps) {
   const candidates = apps.filter(app => matches(app.fields));
   const [cardLine,pageLine,result] = panel.querySelectorAll('p');
   const number = panel.dataset.example || cards.indexOf(active)+1;
-  cardLine.textContent = selected ? 'Selected card #' + number + ' — ' + describe(selected) : 'No active selector card detected.';
+  cardLine.textContent = selected ? (requested ? 'Requested card #' : 'Selected card #') + number + ' — ' + describe(selected) : 'No active selector card detected.';
   pageLine.textContent = 'Page — ' + describe(page) + (candidates.length === 1 ?
     ' (likely application #' + (apps.indexOf(candidates[0])+1) + ')' : ' (no unique match)');
   const conflicts = selected ? differences(selected) : [];

@@ -31,6 +31,7 @@ const environments = {
   },
 };
 const templates = {
+  'application-placeholder': 'application-placeholder/placeholder.html',
   'application-journey': 'application-journey/journey.html',
   'application-selector': 'application-selector/selector.html',
 };
@@ -52,6 +53,7 @@ function render(source, routes) {
 for (const [name, path] of Object.entries(templates)) {
   const source = await readFile(new URL('../' + path, import.meta.url), 'utf8');
   for (const [environment, routes] of Object.entries(environments)) {
+    if (name === 'application-placeholder' && environment === 'production') continue;
     let html = environment === 'staging' && name === 'application-journey'
       ? stagingJourney(source) : render(source, routes);
     if (name === 'application-selector' && environment === 'staging') {
@@ -70,4 +72,15 @@ for (const [name, path] of Object.entries(templates)) {
       await writeFile(output, html);
     }
   }
+}
+
+// Show the placeholder with a sample page-level program, without loading Slate.
+const placeholder = await readFile(new URL('../' + templates['application-placeholder'], import.meta.url), 'utf8');
+const preview = placeholder.replace('<head>', '<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="stylesheet" href="../dist/grad-admissions.css" />')
+  .replace(/<h2>.*<\/h2>/, '<h2>Cybersecurity – ALIGN</h2>');
+const previewFile = new URL('../application-placeholder/preview.html', import.meta.url);
+if (process.argv.includes('--check')) {
+  if (preview !== await readFile(previewFile, 'utf8')) throw new Error('Rebuild application placeholder preview');
+} else {
+  await writeFile(previewFile, preview);
 }

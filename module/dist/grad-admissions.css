@@ -3178,6 +3178,39 @@ footer ul {
   font-style: italic;
 }
 
+.nu-selector[data-selection=export] .apps-selection-note {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #975100;
+  color: #653800;
+  background: #fff5df;
+  overflow-wrap: anywhere;
+}
+.nu-selector[data-selection=export] #apps .is-requested .apps-link {
+  border-top-color: #975100;
+}
+.nu-selector[data-selection=export] #apps .is-requested .apps-link .apps-action {
+  color: #794000;
+}
+
+.nu-application-placeholder {
+  background: #f7f7f6;
+  border-left: 4px solid #c8102e;
+  padding: clamp(1rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+}
+.nu-application-placeholder h2 {
+  margin: 0 0 0.5rem;
+  font: 600 1.5rem/1.25 "ff-real-headline-pro", Arial, sans-serif;
+  color: #222;
+}
+.nu-application-placeholder p {
+  margin: 0;
+  max-width: 68ch;
+  color: #333;
+  font: 1rem/1.5 "ff-real-headline-pro-2", Arial, sans-serif;
+}
+
 :is(.nu-journey, .nu-journey-preview) {
   --tracker-ink: #191919;
   --tracker-done: #191919;

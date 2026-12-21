@@ -70,13 +70,13 @@
       const index = select.selectedIndex;
       const record = records[index];
       const summary = dialog.querySelector(".apps-data-summary");
-      summary.textContent = record ? `Row ${index + 1} of ${records.length}${cards[index].classList.contains("is-active") ? " \xB7 Selected card" : ""}` : "0 applications";
+      summary.textContent = record ? `Row ${index + 1} of ${records.length}${cards[index].classList.contains("is-active") ? " \xB7 Current application" : cards[index].classList.contains("is-requested") ? " \xB7 Requested application" : ""}` : "0 applications";
       tbody.replaceChildren();
       for (const [key, value] of Object.entries(record || {})) addRow("result." + key, value);
       addRow("current_application_guid", presence(root.dataset.current));
     }
     trigger.addEventListener("click", () => {
-      if (records.length) select.selectedIndex = Math.max(0, cards.findIndex((card) => card.classList.contains("is-active")));
+      if (records.length) select.selectedIndex = Math.max(0, cards.indexOf(root.querySelector(".is-requested") || root.querySelector(".is-active")));
       render();
       dialog.showModal();
       (records.length > 1 ? select : close).focus();
@@ -127,7 +127,8 @@
       app.querySelector("summary").textContent = "Application " + (i + 1) + " \u2014 " + describe(app.fields);
     });
     const cards = [...document.querySelectorAll(".nu-selector .application-card")];
-    const active = cards.find((card) => card.classList.contains("is-active"));
+    const requested = cards.find((card) => card.classList.contains("is-requested"));
+    const active = requested || cards.find((card) => card.classList.contains("is-active"));
     const read = (selector) => active.querySelector(selector)?.textContent.trim() || "";
     const selected = panel.dataset.example ? apps[0]?.fields : active && {
       program: read(".apps-program, h3") === "Graduate application" ? "" : read(".apps-program, h3"),
@@ -142,7 +143,7 @@
     const candidates = apps.filter((app) => matches(app.fields));
     const [cardLine, pageLine, result] = panel.querySelectorAll("p");
     const number = panel.dataset.example || cards.indexOf(active) + 1;
-    cardLine.textContent = selected ? "Selected card #" + number + " \u2014 " + describe(selected) : "No active selector card detected.";
+    cardLine.textContent = selected ? (requested ? "Requested card #" : "Selected card #") + number + " \u2014 " + describe(selected) : "No active selector card detected.";
     pageLine.textContent = "Page \u2014 " + describe(page) + (candidates.length === 1 ? " (likely application #" + (apps.indexOf(candidates[0]) + 1) + ")" : " (no unique match)");
     const conflicts = selected ? differences(selected) : [];
     panel.classList.toggle("has-conflict", Boolean(conflicts.length));
@@ -477,13 +478,43 @@
       const normalize = (value) => (value || "").trim().toLowerCase();
       const exported = normalize(root.dataset.current);
       const confirmed = exported && !exported.includes("{{") ? exported : "";
-      const selectedId = confirmed || normalize(new URLSearchParams(location.search).get("id"));
-      const current = selectedId ? cards.find((card) => normalize(card.dataset.guid) === selectedId) : count === 1 ? cards[0] : null;
+      const staging = root.dataset.selection === "export";
+      const requestedId = normalize(new URLSearchParams(location.search).get("id"));
+      const findCard = (id) => id ? cards.find((card) => normalize(card.dataset.guid) === id) : null;
+      const requested = findCard(requestedId);
+      let current = findCard(confirmed);
+      if (!staging && !confirmed) current = requestedId ? requested : count === 1 ? cards[0] : null;
+      if (staging) {
+        const program = (card) => card?.querySelector(".apps-program, h3")?.textContent.trim() || "";
+        const page = document.querySelector(".nu-application-placeholder h2")?.textContent.trim();
+        const comparable = (name) => name && name !== "Graduate application" && !name.includes("{{");
+        const differs = (card) => comparable(page) && comparable(program(card)) && normalize(page) !== normalize(program(card));
+        const conflict = differs(current);
+        if (conflict) current = null;
+        let message = "";
+        if (requestedId && !requested) {
+          message = "The requested application is missing from the selector.";
+        } else if (requested && requested !== current) {
+          requested.classList.add("is-requested");
+          requested.querySelector(".apps-action").textContent = "Requested application";
+          message = "Requested " + (program(requested) || "application") + ". ";
+          if (differs(requested)) message += "The placeholder returned " + page + ". ";
+          message += confirmed && confirmed !== requestedId ? "Slate returned a different application ID." : "The loaded application could not be verified.";
+        } else if (confirmed && !current) {
+          message = "The application ID returned by Slate does not match the displayed information.";
+        }
+        if (message) {
+          const note = document.createElement("p");
+          note.className = "apps-selection-note";
+          note.setAttribute("role", "status");
+          note.textContent = message;
+          root.querySelector(".apps-toolbar").after(note);
+        }
+      }
       if (current) {
-        const selectedOnly = root.dataset.selection === "export" && !confirmed;
         current.classList.add("is-active");
-        current.querySelector(".apps-link").setAttribute("aria-current", selectedOnly ? "true" : "page");
-        current.querySelector(".apps-action").textContent = selectedOnly ? "Selected application" : "Current application";
+        current.querySelector(".apps-link").setAttribute("aria-current", "page");
+        current.querySelector(".apps-action").textContent = "Current application";
       }
       if (count === 1) return;
       const paging = root.querySelector(".apps-paging");
@@ -637,7 +668,8 @@
         if (destination !== null) move(destination);
         else sync();
       }).observe(list);
-      move(current ? cards.indexOf(current) - Math.floor((capacity() - 1) / 2) : 0);
+      const visibleCard = staging && requested ? requested : current;
+      move(visibleCard ? cards.indexOf(visibleCard) - Math.floor((capacity() - 1) / 2) : 0);
     }
     function initApp() {
       initPortalColumns();

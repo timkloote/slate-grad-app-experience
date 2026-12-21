@@ -230,3 +230,18 @@
     .is-blank { color: #646d76; font-style: italic; }
   }
 }
+
+.nu-selector[data-selection="export"] {
+  .apps-selection-note {
+    margin: 0 0 1rem;
+    padding: .75rem 1rem;
+    border-left: 4px solid #975100;
+    color: #653800;
+    background: #fff5df;
+    overflow-wrap: anywhere;
+  }
+  #apps .is-requested .apps-link {
+    border-top-color: #975100;
+    .apps-action { color: #794000; }
+  }
+}

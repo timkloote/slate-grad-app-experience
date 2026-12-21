@@ -76,14 +76,14 @@ export function initSelectorInspector(root, cards) {
     const record = records[index];
     const summary = dialog.querySelector('.apps-data-summary');
     summary.textContent = record
-      ? `Row ${index+1} of ${records.length}${cards[index].classList.contains('is-active') ? ' · Selected card' : ''}`
+      ? `Row ${index+1} of ${records.length}${cards[index].classList.contains('is-active') ? ' · Current application' : cards[index].classList.contains('is-requested') ? ' · Requested application' : ''}`
       : '0 applications';
     tbody.replaceChildren();
     for (const [key,value] of Object.entries(record || {})) addRow('result.' + key,value);
     addRow('current_application_guid',presence(root.dataset.current));
   }
   trigger.addEventListener('click', () => {
-    if (records.length) select.selectedIndex = Math.max(0,cards.findIndex(card => card.classList.contains('is-active')));
+    if (records.length) select.selectedIndex = Math.max(0,cards.indexOf(root.querySelector('.is-requested') || root.querySelector('.is-active')));
     render();
     dialog.showModal();
     (records.length > 1 ? select : close).focus();

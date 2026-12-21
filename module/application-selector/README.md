@@ -6,7 +6,7 @@
 
 Edit [selector.html](selector.html) once and run `npm --prefix module run build`. The [route configuration](../build/portal-templates.js) produces two paste-ready HTML variants with the same shared stylesheet and script. Avoid editing generated files.
 
-- [Staging](../dist/staging/application-selector.html) targets `/portal/graduate_applicant_experience?id={{result.guid}}`. Confirm that the portal method accepts this parameter. Start links are informational until a separate start route is configured. With no Slate export, the card matching the URL ID reads “Selected application”. When Slate provides a matching current GUID, its card reads “Current application” and takes priority over the URL.
+- [Staging](../dist/staging/application-selector.html) targets `/portal/graduate_applicant_experience?id={{result.guid}}`. Confirm that the portal method accepts this parameter. Start links are informational until a separate start route is configured. With no Slate export, the card matching the URL ID reads “Requested application”. A request alone never sets the current state in staging. When Slate provides a matching current GUID, its card reads “Current application” and takes priority over the URL.
 - [Production](../dist/production/application-selector.html) preserves the original application status links and Application Management start links. The URL fallback below applies to this variant.
 
 ## Slate Sandbox setup
@@ -22,7 +22,7 @@ Edit [selector.html](selector.html) once and run `npm --prefix module run build`
 | `result.guid`, `result.college`, `result.program`, `result.status_label` | Fields from the supplied loop. Use an applicant-safe status that respects decision release. The link retains `/apply/?id={{result.guid}}&r=status`. Verify routing for drafts before including them. |
 | `result.campus`, `result.term`, `result.concentration` | Fields from the prior selector. Return display text. Include concentration only where relevant. Supply the desired Global Pathway display name per row in program. |
 | `result.status_detail` | Proposed optional second line. Supply an empty text export or remove the conditional block if unavailable. |
-| `current_application_guid` | Proposed page-level export for the selected record. Map to the actual field or set `data-current=""` to use the URL’s `id` when present. Without either, only a single eligible record is assumed current. A mismatched GUID leaves the selection unmarked. |
+| `current_application_guid` | Proposed page-level export for the selected record. Use the GUID of the application supplying the page program and checklist. Never echo the URL parameter. In production only, set `data-current=""` to use the URL’s `id` when present. Without either, only a single eligible record is assumed current. A mismatched GUID leaves the selection unmarked. |
 | `/apply/` | Application Management destination for both start links. Confirm the correct destination and when a new application is allowed. Apply any eligibility rule in Slate. |
 
 Use Slate’s text escaping for all displayed values. Verify names containing ampersands and quotes, and confirm the optional fields resolve without missing merge-field errors. Keep eligibility, access checks and release rules in Slate. The selector only reflects what it receives.

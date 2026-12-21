@@ -1,0 +1,17 @@
+.nu-application-placeholder {
+  background: #f7f7f6;
+  border-left: 4px solid #c8102e;
+  padding: clamp(1rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+  h2 {
+    margin: 0 0 .5rem;
+    font: 600 1.5rem/1.25 'ff-real-headline-pro', Arial, sans-serif;
+    color: #222;
+  }
+  p {
+    margin: 0;
+    max-width: 68ch;
+    color: #333;
+    font: 1rem/1.5 'ff-real-headline-pro-2', Arial, sans-serif;
+  }
+}
