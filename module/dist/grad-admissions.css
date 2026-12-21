@@ -3058,8 +3058,14 @@ footer ul {
   cursor: grabbing;
 }
 
-.nu-selector[data-inspect] #apps-heading {
-  margin-right: 0;
+.nu-selector[data-inspect] {
+  outline: 1px dashed #8995a1;
+  outline-offset: 4px;
+}
+.nu-selector[data-inspect] .apps-dev-tools {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1rem;
 }
 .nu-selector[data-inspect] .apps-data-trigger, .nu-selector[data-inspect] .apps-data-head button {
   background: white;
@@ -3075,7 +3081,8 @@ footer ul {
   background: #f1f3f6;
 }
 .nu-selector[data-inspect] .apps-data-trigger {
-  margin-right: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .nu-selector[data-inspect] .apps-data-trigger span {
   font: bold 15px monospace;

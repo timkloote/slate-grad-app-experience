@@ -76,7 +76,13 @@
     trigger.setAttribute("aria-haspopup", "dialog");
     trigger.setAttribute("aria-label", "View application selector data");
     trigger.innerHTML = '<span aria-hidden="true">{ }</span> Data';
-    if (!trigger.parentElement) root.querySelector("#apps-heading").after(trigger);
+    let tools = root.querySelector(".apps-dev-tools");
+    if (!tools) {
+      tools = document.createElement("div");
+      tools.className = "apps-dev-tools";
+      root.querySelector(".apps-toolbar").before(tools);
+    }
+    tools.append(trigger);
     const dialog = document.createElement("dialog");
     dialog.className = "apps-data-dialog";
     dialog.setAttribute("aria-labelledby", "apps-data-title");

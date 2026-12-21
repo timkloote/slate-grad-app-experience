@@ -172,7 +172,14 @@
 
 // The review control is enabled only by preview and staging markup.
 .nu-selector[data-inspect] {
-  #apps-heading { margin-right: 0; }
+  // Outline leaves the carousel width and container breakpoints intact.
+  outline: 1px dashed #8995a1;
+  outline-offset: 4px;
+  .apps-dev-tools {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 1rem;
+  }
   .apps-data-trigger, .apps-data-head button {
     background: white;
     color: #272b31;
@@ -185,7 +192,8 @@
     &:hover { background: #f1f3f6; }
   }
   .apps-data-trigger {
-    margin-right: auto;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     span { font: bold 15px monospace; color: #a31627; }
   }
   .apps-data-dialog {
