@@ -193,11 +193,36 @@
 }
 
 // The review control is enabled only by preview and staging markup.
+.apps-dev-header {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0 0 10px;
+  &:has([aria-checked="false"]) {
+    .apps-dev-title { display: none; }
+    + .nu-selector[data-inspect] {
+      outline: none;
+      .apps-dev-tools { display: none; }
+    }
+  }
+}
+.apps-dev-title {
+  margin: 0;
+  color: #272b31;
+  font: 600 15px/1.3 Arial, sans-serif;
+  span {
+    margin-right: 6px;
+    color: #5c636b;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+}
 .apps-dev-switch[role="switch"] {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 10px auto;
+  margin: 0 0 0 auto;
   padding: 6px 4px;
   border: 0;
   border-radius: 0;
@@ -236,10 +261,6 @@
     span { transition: background-color 220ms ease, box-shadow 180ms ease; }
     span::before { transition: transform 280ms cubic-bezier(.22, 1, .36, 1); }
   }
-  &[aria-checked="false"] + .nu-selector[data-inspect] {
-    outline: none;
-    .apps-dev-tools { display: none; }
-  }
 }
 .nu-selector[data-inspect] {
   // Outline leaves the carousel width and container breakpoints intact.
@@ -252,7 +273,12 @@
     align-items: center;
     flex-wrap: wrap;
     justify-content: flex-start;
+    width: fit-content;
+    max-width: 100%;
     margin-bottom: 1rem;
+    padding: 8px 12px;
+    background: #f4f5f7;
+    border: 1px solid #d5d9de;
     .apps-data-trigger:enabled, .apps-count-control select {
       box-sizing: border-box;
       width: var(--tool-width);

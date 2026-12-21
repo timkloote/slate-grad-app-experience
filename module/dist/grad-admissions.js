@@ -125,9 +125,11 @@
   // js/selector-inspector.js
   function initDevSwitch(root) {
     const key = "nu-selector:dev:" + root.dataset.inspect;
-    let toggle = root.previousElementSibling;
-    if (!toggle?.matches(".apps-dev-switch")) {
-      toggle = document.createElement("button");
+    if (!root.previousElementSibling?.matches(".apps-dev-header")) {
+      const header = document.createElement("div");
+      header.className = "apps-dev-header";
+      header.innerHTML = '<p class="apps-dev-title"><span>Module</span> Application selector</p>';
+      const toggle = document.createElement("button");
       toggle.type = "button";
       toggle.className = "apps-dev-switch";
       toggle.setAttribute("role", "switch");
@@ -147,7 +149,8 @@
         } catch {
         }
       });
-      root.before(toggle);
+      header.append(toggle);
+      root.before(header);
     }
   }
   function initSelectorInspector(root, cards) {
