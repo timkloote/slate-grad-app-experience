@@ -34,6 +34,8 @@ Upload or host the two files in `dist/` together. Add the following references o
 
 Use the same references across modules. The script includes the applicant ID helper. The existing Northeastern CDN libraries, Adobe Fonts and Northeastern font assets still require network access. Paste the corresponding generated Liquid HTML from `dist/staging/` or `dist/production/` into each Slate part. Register future templates in `build/portal-templates.js` and review any new routes before using them in Slate.
 
+Before launch, follow [Moving from staging to production](STAGING-TO-PRODUCTION.md). Staging runs on the separate `/portal/graduate_applicant_experience` portal, and production links use `/apply/`.
+
 ## Application selector
 
 Open [the local preview](application-selector/preview.html) or [the Slate setup notes](application-selector/README.md).

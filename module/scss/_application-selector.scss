@@ -355,7 +355,7 @@
     }
     .apps-data-body { padding: 18px 5%; }
     label, .apps-data-summary { font-weight: 600; }
-    select { display: block; width: 100%; margin: 6px 0; padding: 9px; border: 1px solid #929ba4; color: #20262d; background: white; font-size: 16px; }
+    select { display: block; width: 100%; margin: 6px 0; padding: 9px 3.25rem 9px 9px; border: 1px solid #929ba4; color: #20262d; background-color: white; font-size: 16px; }
     p { color: #535d68; font: 14px/1.45 Arial, sans-serif; margin: 10px 0; }
     table { table-layout: fixed; width: 100%; border-collapse: collapse; margin: 8px 0; }
     th, td { text-align: left; vertical-align: top; padding: 8px; font: 14px/1.4 Arial, sans-serif; overflow-wrap: anywhere; border-bottom: 1px solid #dde2e6; }
@@ -367,6 +367,18 @@
     }
     code { color: #134b79; background: none; font: 13px/1.45 monospace; user-select: all; }
     .is-blank { color: #646d76; font-style: italic; }
+  }
+  // The data dialog moves by its header and resizes from the lower-right corner.
+  .apps-data-dialog.is-movable {
+    inset: auto;
+    margin: 0;
+    min-width: min(320px, 94vw);
+    min-height: 200px;
+    resize: both;
+    box-shadow: 0 12px 40px rgb(12 17 23 / 28%);
+    .apps-data-head { cursor: move; touch-action: none; user-select: none; }
+    .apps-data-head button { cursor: pointer; }
+    &.is-dragging { opacity: .96; }
   }
 }
 

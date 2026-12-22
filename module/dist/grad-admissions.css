@@ -3297,10 +3297,10 @@ footer ul {
   display: block;
   width: 100%;
   margin: 6px 0;
-  padding: 9px;
+  padding: 9px 3.25rem 9px 9px;
   border: 1px solid #929ba4;
   color: #20262d;
-  background: white;
+  background-color: white;
   font-size: 16px;
 }
 .nu-selector[data-inspect] .apps-data-dialog p {
@@ -3349,6 +3349,25 @@ footer ul {
 .nu-selector[data-inspect] .apps-data-dialog .is-blank {
   color: #646d76;
   font-style: italic;
+}
+.nu-selector[data-inspect] .apps-data-dialog.is-movable {
+  inset: auto;
+  margin: 0;
+  min-width: min(320px, 94vw);
+  min-height: 200px;
+  resize: both;
+  box-shadow: 0 12px 40px rgba(12, 17, 23, 0.28);
+}
+.nu-selector[data-inspect] .apps-data-dialog.is-movable .apps-data-head {
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+.nu-selector[data-inspect] .apps-data-dialog.is-movable .apps-data-head button {
+  cursor: pointer;
+}
+.nu-selector[data-inspect] .apps-data-dialog.is-movable.is-dragging {
+  opacity: 0.96;
 }
 
 .nu-selector[data-selection=export] #apps .is-requested .apps-link {

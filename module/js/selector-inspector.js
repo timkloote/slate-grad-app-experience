@@ -66,7 +66,7 @@ export function initSelectorInspector(root, cards) {
   if (sample || root.dataset.inspect === 'staging') initDevSwitch(root);
 
   const dialog = document.createElement('dialog');
-  dialog.className = 'apps-data-dialog';
+  dialog.className = 'apps-data-dialog is-movable';
   dialog.setAttribute('aria-labelledby','apps-data-title');
   dialog.innerHTML = `
     <div class="apps-data-head">
@@ -132,11 +132,48 @@ export function initSelectorInspector(root, cards) {
     if (records.length) select.selectedIndex = Math.max(0,cards.indexOf(root.querySelector('.is-requested') || root.querySelector('.is-active')));
     render();
     dialog.showModal();
+    placeDialog(dialog);
     (records.length > 1 ? select : close).focus();
   });
   select.addEventListener('change',render);
   close.addEventListener('click',() => dialog.close());
   dialog.addEventListener('close',() => trigger.focus({preventScroll:true}));
+  dragDialog(dialog, dialog.querySelector('.apps-data-head'));
+}
+
+// Center the dialog the first time, then reopen it where it was left. Pinning
+// the top-left corner lets the resize handle track the pointer.
+function placeDialog(dialog) {
+  const { width, height } = dialog.getBoundingClientRect();
+  const left = dialog.style.left ? parseFloat(dialog.style.left) : (innerWidth - width) / 2;
+  const top = dialog.style.top ? parseFloat(dialog.style.top) : (innerHeight - height) / 2;
+  moveDialog(dialog, left, top);
+}
+
+function moveDialog(dialog, left, top) {
+  const { width, height } = dialog.getBoundingClientRect();
+  dialog.style.left = Math.round(Math.max(0, Math.min(left, innerWidth - width))) + 'px';
+  dialog.style.top = Math.round(Math.max(0, Math.min(top, innerHeight - height))) + 'px';
+}
+
+// Drag by the header. Buttons in the header still work as usual.
+function dragDialog(dialog, handle) {
+  handle.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || event.target.closest('button, select, input, a')) return;
+    const rect = dialog.getBoundingClientRect();
+    const offsetX = event.clientX - rect.left;
+    const offsetY = event.clientY - rect.top;
+    handle.setPointerCapture(event.pointerId);
+    dialog.classList.add('is-dragging');
+    const move = e => moveDialog(dialog, e.clientX - offsetX, e.clientY - offsetY);
+    const end = () => {
+      dialog.classList.remove('is-dragging');
+      handle.removeEventListener('pointermove', move);
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('lostpointercapture', end, { once: true });
+    event.preventDefault();
+  });
 }
 
 // Keep the count experiment local to the review selector. Only the standalone
