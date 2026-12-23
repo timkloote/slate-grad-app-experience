@@ -203,6 +203,7 @@
     + .nu-selector[data-inspect] {
       outline: none;
       .apps-dev-tools { display: none; }
+      > * { filter: none; }
     }
   }
 }
@@ -285,6 +286,18 @@
       min-height: 36px;
       height: 36px;
     }
+  }
+  // Leave the tools and data dialog in color so they stay easy to find.
+  &.is-grayscale > :not(.apps-dev-tools, .apps-data-dialog) { filter: grayscale(1); }
+  .apps-grayscale-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #272b31;
+    font: 600 14px/1.3 Arial, sans-serif;
+    cursor: pointer;
+    input { width: 18px; height: 18px; margin: 0; accent-color: var(--red); cursor: pointer; }
   }
   .apps-count-control {
     display: inline-flex;

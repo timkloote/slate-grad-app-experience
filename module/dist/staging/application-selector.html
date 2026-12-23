@@ -4,7 +4,6 @@
   </head>
   <body>
     <section class="nu-selector" data-inspect="staging" aria-labelledby="apps-heading" data-selection="export" data-current="{{current_application_guid}}">
-      <div class="apps-dev-tools"><button type="button" class="apps-data-trigger" aria-haspopup="dialog" disabled="disabled">Data unavailable — check grad-admissions.js</button><label class="apps-count-control">Applications <select disabled="disabled"><option>Update grad-admissions.js</option></select></label></div>
       <div class="apps-toolbar">
         <h2 id="apps-heading">Your applications</h2>
         <div class="apps-paging" hidden="hidden">
@@ -12,7 +11,7 @@
           <button type="button" aria-label="Previous applications" aria-controls="apps">&#8592;</button>
           <button type="button" aria-label="Next applications" aria-controls="apps">&#8594;</button>
         </div>
-        <span class="apps-preview-note">Start another application (preview only)</span>
+        <a class="apps-start" href="/apply/">+ Start another application</a>
       </div>
       <ul class="application-cards" id="apps" aria-labelledby="apps-heading">
         {% for result in {{apps}} %}
@@ -34,7 +33,7 @@
       <div class="apps-empty">
         <h3>Start your application</h3>
         <p>Choose the graduate program you’d like to apply to and begin your application.</p>
-        <span class="apps-preview-note">Start an application (preview only)</span>
+        <a href="/apply/">Start an application</a>
       </div>
     </section>
   </body>

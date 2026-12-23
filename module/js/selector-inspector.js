@@ -62,7 +62,7 @@ export function initSelectorInspector(root, cards) {
     root.querySelector('.apps-toolbar').before(tools);
   }
   tools.querySelector('.apps-count-control')?.remove();
-  tools.append(trigger);
+  tools.append(trigger, grayscaleControl(root));
   if (sample || root.dataset.inspect === 'staging') initDevSwitch(root);
 
   const dialog = document.createElement('dialog');
@@ -141,6 +141,23 @@ export function initSelectorInspector(root, cards) {
   dragDialog(dialog, dialog.querySelector('.apps-data-head'));
 }
 
+// Preview the module without color. The choice survives count changes and reloads.
+function grayscaleControl(root) {
+  const key = 'nu-selector:grayscale:' + root.dataset.inspect;
+  const label = document.createElement('label');
+  label.className = 'apps-grayscale-control';
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  try { input.checked = sessionStorage.getItem(key) === 'on'; } catch { /* Optional preference. */ }
+  root.classList.toggle('is-grayscale', input.checked);
+  input.addEventListener('change', () => {
+    root.classList.toggle('is-grayscale', input.checked);
+    try { sessionStorage.setItem(key, input.checked ? 'on' : 'off'); } catch { /* Page only. */ }
+  });
+  label.append(input, 'Grayscale');
+  return label;
+}
+
 // Center the dialog the first time, then reopen it where it was left. Pinning
 // the top-left corner lets the resize handle track the pointer.
 function placeDialog(dialog) {
@@ -193,7 +210,7 @@ export function initCountPreview(root, original, mount) {
   select.value = String(count);
   select.disabled = select.length < 2;
   label.append(select);
-  root.querySelector('.apps-dev-tools').append(label);
+  root.querySelector('.apps-data-trigger').after(label);
   select.addEventListener('change', () => {
     if (sample) {
       location.search = '?count=' + select.value;

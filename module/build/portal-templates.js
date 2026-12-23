@@ -21,7 +21,7 @@ function stagingJourney(source) {
 const environments = {
   staging: {
     status: '/portal/graduate_applicant_experience?id={{result.guid}}',
-    start: null, // No staging application creation route supplied.
+    start: '/apply/', // Application Management, the same as production.
     requireSelectionExport: true,
   },
   production: {
@@ -42,8 +42,9 @@ function render(source, routes) {
     .replace(/<a\b([^>]*)href="\/apply\/"([^>]*)>([^<]*)<\/a>/g, (link, before, after, text) =>
       routes.start ? `<a${before}href="${routes.start}"${after}>${text}</a>` :
         `<span class="apps-preview-note">${text.replace(/^\+ /, '')} (preview only)</span>`);
-  if (routes.requireSelectionExport && /href="\/apply(?:[/?"])/.test(html)) {
-    throw new Error('Unmapped live application link in staging template');
+  // Start links may open Application Management. Card links must stay in the staging portal.
+  if (routes.requireSelectionExport && /href="\/apply\/?\?/.test(html)) {
+    throw new Error('Unmapped live application status link in staging template');
   }
   return routes.requireSelectionExport
     ? html.replace('data-current=', 'data-selection="export" data-current=')
@@ -91,7 +92,7 @@ const panel = placeholder.split('<body>')[1].split('</body>')[0].trim();
 const connected = original.replace('class="nu-selector"', 'class="nu-selector nu-connected"')
   .replace('</ul>', '</ul>\n      ' + panel)
   .replace('<div class="apps-paging"', '<button type="button" class="apps-all" aria-haspopup="dialog" hidden="hidden">View all</button>\n        <div class="apps-paging"')
-  .replace(/        <span class="apps-preview-note">Start another application.*?<\/span>/, '');
+  .replace(/        <a class="apps-start"[^>]*>.*?<\/a>/, '');
 const [start,item,end] = connected.split('<body>')[1].split('</body>')[0].split(/{% for result in {{apps}} %}|{% endfor %}/);
 const local = `<!doctype html>
 <html lang="en">

@@ -186,7 +186,7 @@
       root.querySelector(".apps-toolbar").before(tools);
     }
     tools.querySelector(".apps-count-control")?.remove();
-    tools.append(trigger);
+    tools.append(trigger, grayscaleControl(root));
     if (sample || root.dataset.inspect === "staging") initDevSwitch(root);
     const dialog = document.createElement("dialog");
     dialog.className = "apps-data-dialog is-movable";
@@ -258,6 +258,27 @@
     dialog.addEventListener("close", () => trigger.focus({ preventScroll: true }));
     dragDialog(dialog, dialog.querySelector(".apps-data-head"));
   }
+  function grayscaleControl(root) {
+    const key = "nu-selector:grayscale:" + root.dataset.inspect;
+    const label = document.createElement("label");
+    label.className = "apps-grayscale-control";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    try {
+      input.checked = sessionStorage.getItem(key) === "on";
+    } catch {
+    }
+    root.classList.toggle("is-grayscale", input.checked);
+    input.addEventListener("change", () => {
+      root.classList.toggle("is-grayscale", input.checked);
+      try {
+        sessionStorage.setItem(key, input.checked ? "on" : "off");
+      } catch {
+      }
+    });
+    label.append(input, "Grayscale");
+    return label;
+  }
   function placeDialog(dialog) {
     const { width, height } = dialog.getBoundingClientRect();
     const left = dialog.style.left ? parseFloat(dialog.style.left) : (innerWidth - width) / 2;
@@ -302,7 +323,7 @@
     select.value = String(count);
     select.disabled = select.length < 2;
     label.append(select);
-    root.querySelector(".apps-dev-tools").append(label);
+    root.querySelector(".apps-data-trigger").after(label);
     select.addEventListener("change", () => {
       if (sample) {
         location.search = "?count=" + select.value;

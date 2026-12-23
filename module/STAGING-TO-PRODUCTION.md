@@ -11,9 +11,9 @@ The build produces both versions of every template from [build/portal-templates.
 | Link | Staging (now) | Production (launch) |
 | --- | --- | --- |
 | Application card | `/portal/graduate_applicant_experience?id={{result.guid}}` | `/apply/?id={{result.guid}}&amp;r=status` |
-| Start another application | None. Shows "(preview only)" text. | `/apply/` (Application Management) |
+| Start another application | `/apply/` (Application Management) | `/apply/` (Application Management) |
 
-- Staging's start link stays preview-only on purpose. If someone clicks a live `/apply/` link from the staging portal, they could create a real application. The build stops with an error if a live `/apply` link ends up in the staging selector.
+- The start links match the design in both versions. In staging, they open live Application Management, so testers should use synthetic accounts to avoid creating real applications. Card links must stay in the staging portal: the build stops with an error if an `/apply/?…` status link ends up in the staging selector.
 - `/apply/` matches the existing Application Management link in slate-modules module 56, "Unsubmitted Application Selector." The "Add Program(s) Request" form (modules 14, 15 and 18) adds programs to an existing application. It doesn't start a new one, so it isn't the right destination for this link.
 - Confirm in Slate when an applicant is allowed to start another application. The selector doesn't check eligibility.
 
@@ -21,7 +21,7 @@ The build produces both versions of every template from [build/portal-templates.
 
 The staging HTML adds the following. Production HTML from `dist/production/` doesn't include any of it, so pasting the production version removes it.
 
-- **Dev tools:** the Dev switch, the module title, the Data dialog and the Applications count control. These come from `data-inspect` in [build/selector-review.js](build/selector-review.js).
+- **Dev tools:** the Dev switch, the module title, the Data dialog, the Applications count control and the Grayscale toggle. None of this is in the HTML. The script builds it only when the selector has `data-inspect`, which [build/selector-review.js](build/selector-review.js) adds to staging markup. Production markup doesn't have the attribute.
 - **Auto-open:** when the staging portal has no ID and no current application export, it opens the first card once. In [js/grad-admissions.js](js/grad-admissions.js), this only runs on `/portal/graduate_applicant_experience` with `data-selection="export"`.
 - **Selected application preview:** in staging, a URL ID only previews a card as "Selected application." In production, the URL `id` can mark the current card when `data-current` is empty.
 - **Staging-only templates:** `application-placeholder.html`, `application-selector-connected.html` and `slate-cheat-sheet.html` have no production version. Remove the placeholder and the cheat sheet part from the live view. The cheat sheet is staff-only.
