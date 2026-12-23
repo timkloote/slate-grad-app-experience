@@ -3958,6 +3958,21 @@ footer ul {
   color: #184f87;
 }
 
+.nu-spacer {
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+}
+
+.part:has(.nu-spacer) {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
 /* ==========================================================================
    Slate content modules
 

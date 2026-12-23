@@ -34,7 +34,10 @@ const templates = {
   'application-placeholder': 'application-placeholder/placeholder.html',
   'application-journey': 'application-journey/journey.html',
   'application-selector': 'application-selector/selector.html',
+  spacer: 'spacer/spacer.html',
 };
+// Review and demo parts with no production version.
+const stagingOnly = new Set(['application-placeholder', 'spacer']);
 
 function render(source, routes) {
   const html = source
@@ -54,7 +57,7 @@ function render(source, routes) {
 for (const [name, path] of Object.entries(templates)) {
   const source = await readFile(new URL('../' + path, import.meta.url), 'utf8');
   for (const [environment, routes] of Object.entries(environments)) {
-    if (name === 'application-placeholder' && environment === 'production') continue;
+    if (stagingOnly.has(name) && environment === 'production') continue;
     let html = environment === 'staging' && name === 'application-journey'
       ? stagingJourney(source) : render(source, routes);
     if (name === 'application-selector' && environment === 'staging') {

@@ -62,6 +62,14 @@ The comparison reads the active selector card and compares available display fie
 
 The separate template reference lists field names and source folders. Possible additional exports are suggested aliases only. Confirm them against the linked query. Refresh its snapshot with `node module/build/index-fields.js` from the project root when the sibling slate-modules checkout changes, then rebuild. The regular build uses the checked-in snapshot.
 
+## Slate staging snapshot for the team
+
+[slate-demo/index.html](slate-demo/index.html) shows the Application selector with 14 rows captured from the staging portal, so the team can review it without a Slate login. The build fills the current staging template with [slate-demo/snapshot.json](slate-demo/snapshot.json), so the demo follows template changes. Application IDs are replaced and links stay on the page. To refresh the data, update the JSON from a synthetic account only and rebuild.
+
+## Spacer for demos
+
+Paste [the spacer part](dist/staging/spacer.html) above a module to push it down by one screen height, so a demo can open on a single module. It renders blank space only and clears the part's padding and border. It has no production version. Remove it before launch.
+
 ## Hide an experimental module
 
 Add `module-hide` to the outer Slate part's CSS classes, keeping layout classes such as `col-left module-hide`. Replace it with `module-show` or remove it to restore normal rendering. If both classes are present, hiding wins. The show class preserves the component's own display mode and HTML hidden state.

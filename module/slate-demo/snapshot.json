@@ -1,0 +1,21 @@
+{
+  "captured": "December 23, 2026",
+  "source": "Staging portal, Application selector part, synthetic test account",
+  "requested": 10,
+  "apps": [
+    { "college": "College of Professional Studies", "program": "", "concentration": "", "campus": "Toronto", "term": "Spring 2026" },
+    { "college": "College of Professional Studies", "program": "Analytics", "concentration": "No Concentration", "campus": "Online", "term": "Spring 2024" },
+    { "college": "College of Professional Studies", "program": "Applied AI", "concentration": "Conversational AI and Chatbots", "campus": "Toronto", "term": "Fall 2027" },
+    { "college": "Northeastern University London", "program": "Applied Artificial Intelligence ", "concentration": "No Concentration", "campus": "London", "term": "Fall 2026" },
+    { "college": "College of Science", "program": "Applied Physics and Engineering", "concentration": "Analysis-Modeling-and Computing", "campus": "Toronto", "term": "Fall 2023" },
+    { "college": "D'Amore-McKim School of Business", "program": "Business Administration", "concentration": "", "campus": "Online", "term": "Spring 2024" },
+    { "college": "School of Law", "program": "Business Law", "concentration": "No Concentration", "campus": "Online", "term": "Fall 2026" },
+    { "college": "Khoury College of Computer Sciences", "program": "Computer Science - ALIGN", "concentration": "No Concentration", "campus": "Boston", "term": "Spring 2027" },
+    { "college": "Khoury College of Computer Sciences", "program": "Cybersecurity - ALIGN", "concentration": "No Concentration", "campus": "", "term": "Fall 2026" },
+    { "college": "College of Professional Studies", "program": "Global Studies and International Relations", "concentration": "Conflict Resolution", "campus": "Boston", "term": "Spring 2026" },
+    { "college": "School of Law", "program": "Legal Studies", "concentration": "No Concentration", "campus": "Online", "term": "Fall 2025" },
+    { "college": "School of Law", "program": "Legal Studies", "concentration": "Human Resources Law", "campus": "Online", "term": "Spring 2025" },
+    { "college": "School of Law", "program": "LLM", "concentration": "General", "campus": "Boston", "term": "Fall 2025" },
+    { "college": "College of Engineering", "program": "Robotics", "concentration": "", "campus": "Seattle", "term": "Fall 2024" }
+  ]
+}

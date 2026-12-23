@@ -24,7 +24,7 @@ The staging HTML adds the following. Production HTML from `dist/production/` doe
 - **Dev tools:** the Dev switch, the module title, the Data dialog, the Applications count control and the Grayscale toggle. None of this is in the HTML. The script builds it only when the selector has `data-inspect`, which [build/selector-review.js](build/selector-review.js) adds to staging markup. Production markup doesn't have the attribute.
 - **Auto-open:** when the staging portal has no ID and no current application export, it opens the first card once. In [js/grad-admissions.js](js/grad-admissions.js), this only runs on `/portal/graduate_applicant_experience` with `data-selection="export"`.
 - **Selected application preview:** in staging, a URL ID only previews a card as "Selected application." In production, the URL `id` can mark the current card when `data-current` is empty.
-- **Staging-only templates:** `application-placeholder.html`, `application-selector-connected.html` and `slate-cheat-sheet.html` have no production version. Remove the placeholder and the cheat sheet part from the live view. The cheat sheet is staff-only.
+- **Staging-only templates:** `application-placeholder.html`, `application-selector-connected.html`, `slate-cheat-sheet.html` and `spacer.html` have no production version. Remove the placeholder, the cheat sheet and any spacer parts from the live view. The cheat sheet is staff-only.
 - **Sample journey:** the staging journey shows sample progress until Slate supplies `journey_path` and `journey_step`.
 
 ## Launch checklist

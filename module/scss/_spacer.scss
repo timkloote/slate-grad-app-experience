@@ -1,0 +1,15 @@
+// Demo-only blank space, one viewport tall, to push the modules below it out of view.
+// The non-breaking space keeps Slate's editor from removing an empty element.
+.nu-spacer {
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+}
+.part:has(.nu-spacer) {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
